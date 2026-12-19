@@ -1,0 +1,62 @@
+{
+  "intro": "Paste a JSON Web Token and see its header and payload decoded into readable claims. Known claims such as the issuer, subject and expiry time come with a short label, dates are shown as calendar values, and an expired token is flagged. Everything is read on your device, so tokens from real systems stay private.",
+  "steps": [
+    {
+      "title": "Paste the token",
+      "text": "Drop the whole string into the box. It has three parts separated by dots. A sample token is loaded at the start, so you can see the layout before pasting your own."
+    },
+    {
+      "title": "Check the header",
+      "text": "The left panel lists the algorithm, such as HS256 or RS256, and the token type. This tells you how the signature was made and which key your server must hold."
+    },
+    {
+      "title": "Read the payload claims",
+      "text": "The right panel lists each claim with a plain-language description. Time claims also show a human date, so you do not have to convert Unix seconds by hand."
+    },
+    {
+      "title": "Look at the expiry notice",
+      "text": "Above the panels a line says whether the token has passed its expiry time. An invalid string produces an error message instead of a decoded view."
+    }
+  ],
+  "details": [
+    {
+      "heading": "What a token contains",
+      "text": "A JWT is three Base64URL segments joined by dots. The first describes how the token was signed. The second carries the claims, which are plain statements such as who the user is and when the token stops being valid. The third is the signature that lets a server detect tampering.\n\nBecause the first two parts are only encoded and not encrypted, anybody holding the token can read them. This is by design, and it is the reason secrets should never be placed in claims."
+    },
+    {
+      "heading": "Decoding is not verifying",
+      "text": "This tool shows what a token says; it does not prove that the token is genuine. Checking a signature needs the secret or public key, and that check belongs on your server. A readable payload with a believable name tells you nothing about whether someone forged it.\n\nUse the decoded view for debugging: confirming the audience, spotting a missing role, or finding out why an expiry time is already in the past."
+    },
+    {
+      "heading": "Common claims worth knowing",
+      "text": "The subject names the user or account, the issuer names the system that created the token, and the audience names the service meant to accept it. Issued-at, not-before and expiry are all Unix timestamps in seconds. Applications add their own claims too, such as roles or tenant identifiers, and these appear in the list like any other."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Is it safe to paste a production token here?",
+      "a": "The decoding runs entirely in your browser and nothing is posted anywhere. Even so, a live token grants access until it expires, so prefer expired or test tokens when you can, and never share a decoded production token with other people."
+    },
+    {
+      "q": "Why does the page say my token is expired?",
+      "a": "It compares the exp claim with the current time on your device. If the claim is in the past, the notice appears. A wrong clock on your computer can trigger it falsely, so check the date shown beside the claim."
+    },
+    {
+      "q": "Can this tool tell me if the signature is valid?",
+      "a": "No. Validating a signature requires the signing secret or the issuer's public key, which this page never asks for. Do that check in your backend with a maintained library."
+    },
+    {
+      "q": "What does invalid token mean?",
+      "a": "The text could not be split into three dot-separated parts, or a part could not be decoded as Base64URL text containing JSON. Look for stray spaces, a missing segment or a Bearer prefix pasted along with the token."
+    },
+    {
+      "q": "Can I decode an encrypted token with this?",
+      "a": "Not usually. Encrypted tokens, called JWE, have five parts and hide the payload. This page is meant for ordinary signed tokens with three parts, where the contents are merely encoded."
+    }
+  ],
+  "related": [
+    "base64-string-converter",
+    "hmac-generator",
+    "token-generator"
+  ]
+}

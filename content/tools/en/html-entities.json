@@ -1,0 +1,62 @@
+{
+  "intro": "Escape special characters into HTML entities, or turn entities back into readable text. The left panel makes text safe to put inside a web page, converting ampersands, angle brackets and quotes. The right panel decodes numeric entities and about 140 named ones, such as the copyright sign and the euro symbol.",
+  "steps": [
+    {
+      "title": "Escape text",
+      "text": "Paste text that contains characters like less-than or ampersand into the first box. The escaped version appears underneath, ready to place inside HTML or an attribute value."
+    },
+    {
+      "title": "Copy the escaped result",
+      "text": "Use the copy button and paste the result into your template or content system. It will display as the original characters in the browser."
+    },
+    {
+      "title": "Unescape entities",
+      "text": "Paste text containing entities, such as &amp; or &#8364;, into the second box. The readable characters appear below."
+    },
+    {
+      "title": "Check unknown entities",
+      "text": "Any entity the page does not recognise is left exactly as it was, and invalid number codes are ignored instead of causing an error, so you can see which parts still need attention."
+    }
+  ],
+  "details": [
+    {
+      "heading": "Why escaping is needed",
+      "text": "In HTML, a few characters have a special job. The less-than sign opens a tag, the ampersand starts an entity and quotes end attribute values. If those characters appear in your content as plain text, the browser can misread the page or, worse, run text a visitor typed as code.\n\nEscaping replaces the five risky characters, ampersand, less-than, greater-than and both kinds of quote, with entities that always display as the character itself."
+    },
+    {
+      "heading": "Named and numeric entities",
+      "text": "An entity begins with an ampersand and ends with a semicolon. A named one uses a word, such as the copyright entity. A numeric one uses a decimal number or a hexadecimal number after a hash sign, for example the code for the euro sign, and can express any Unicode character.\n\nWith UTF-8 pages, you rarely need entities for ordinary letters. They remain useful for the five special characters and for invisible or hard-to-type characters."
+    },
+    {
+      "heading": "What the decoder supports",
+      "text": "The right panel knows the basic five, every entity for the Latin-1 range from the no-break space to y with diaeresis, and common typographic marks such as dashes, curly quotes, the ellipsis, arrows and the euro sign. Numbers are accepted in decimal and hexadecimal, as long as they are valid Unicode values.\n\nRare names from the full HTML list are left unchanged."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Which characters does the escape function change?",
+      "a": "Five: the ampersand, the less-than sign, the greater-than sign, the double quote and the single quote. Other characters, including accented letters and emoji, are left alone, because a page saved as UTF-8 can show them directly."
+    },
+    {
+      "q": "Is escaping enough to prevent cross-site scripting?",
+      "a": "It helps when you place untrusted text between tags or inside quoted attributes. It is not a complete defence, since the right escaping depends on context, such as scripts, styles and addresses. Use your framework's built-in output encoding."
+    },
+    {
+      "q": "Why was an entity left unchanged?",
+      "a": "The decoder only converts names it knows and numbers that are valid Unicode code points. A rare name, a misspelling or a huge number is returned as typed, so you can spot it instead of getting a wrong character or an error."
+    },
+    {
+      "q": "What is the difference between &nbsp; and a normal space?",
+      "a": "A no-break space looks like a space but stops the line from wrapping at that point and is not collapsed with neighbouring spaces. The decoder turns the entity into the actual no-break character, which looks like an ordinary space on screen."
+    },
+    {
+      "q": "Is anything uploaded?",
+      "a": "No. Both escaping and decoding are performed locally by the page, so whatever you paste, including snippets of private templates, stays on your own device and is never sent to any server."
+    }
+  ],
+  "related": [
+    "markdown-to-html",
+    "url-encoder-decoder",
+    "base64-string-converter"
+  ]
+}

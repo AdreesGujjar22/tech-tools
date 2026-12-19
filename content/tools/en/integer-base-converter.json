@@ -1,0 +1,70 @@
+{
+  "intro": "Convert a whole number between any two bases from 2 to 36, including binary, octal, decimal and hexadecimal. Large numbers are handled exactly with arbitrary-precision arithmetic, and common prefixes such as 0x, 0b and 0o, negative signs and spacing in the input are understood.",
+  "steps": [
+    {
+      "title": "Enter the number",
+      "text": "Type the value in the input. You may add 0x for hex, 0b for binary or 0o for octal, put a minus sign in front, and use spaces or underscores to group digits."
+    },
+    {
+      "title": "Set the source base",
+      "text": "Choose the base your number is written in. Digits above 9 are the letters a to z, so base 16 uses a to f and base 36 uses the whole alphabet."
+    },
+    {
+      "title": "Read the other bases",
+      "text": "The common bases appear together, and a custom field lets you pick any base from 2 to 36 for the answer."
+    },
+    {
+      "title": "Fix any digit error",
+      "text": "A message appears if a digit does not exist in the chosen base, for example the digit 2 in binary. Correct the number or switch the source base."
+    }
+  ],
+  "details": [
+    {
+      "heading": "How positional bases work",
+      "text": "In base ten each place is worth ten times the one to its right. Any other base follows the same idea with a different multiplier. The binary number 1011 is one eight, no four, one two and one one, which makes eleven. Hexadecimal packs four binary digits into each character, so a byte is always two hex characters, which is why programmers favour it for colours, memory addresses and hashes."
+    },
+    {
+      "heading": "Exact results for big numbers",
+      "text": "Ordinary JavaScript numbers lose accuracy above about nine quadrillion. This converter reads the digits into a BigInt instead, so a twenty-digit hex value converts to decimal without a rounding error. That matters for identifiers, 64-bit values, large keys and checksums, where a single wrong digit makes the answer useless."
+    },
+    {
+      "heading": "Prefixes, signs and grouping",
+      "text": "Source code often writes 0xFF, 0b1010 or 0o17. The matching prefix is accepted and removed for base 16, 2 and 8. A leading minus sign is kept, so negative numbers convert by magnitude and carry the sign across. Spaces and underscores are ignored, which lets you paste values like 1_000_000 or a binary number grouped in fours."
+    },
+    {
+      "heading": "Limits worth knowing",
+      "text": "Only whole numbers are supported, so a decimal point is rejected. Negative values are shown with a minus sign, not in two's complement, so to see how a byte stores minus one you must pick the width yourself and convert 255 or 4294967295 instead. Base 36 is the highest, because it uses up all ten digits and twenty-six letters."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Which bases are supported?",
+      "a": "Every base from 2 to 36. Digits go 0 to 9 and then a to z, so the highest digit in base 36 is z. Input is case-insensitive."
+    },
+    {
+      "q": "Can it convert negative numbers?",
+      "a": "Yes, with a leading minus sign. The magnitude is converted and the sign is carried to the result. It does not display two's complement, which depends on a fixed bit width."
+    },
+    {
+      "q": "Why does it say a digit is invalid?",
+      "a": "A digit must be smaller than the base. The number 102 contains a 2, which cannot exist in binary, so the tool reports an invalid digit for that base."
+    },
+    {
+      "q": "How large a number can I convert?",
+      "a": "There is no fixed limit that you will meet in practice. Digits are read into arbitrary-precision integers, so numbers with dozens of digits convert exactly, only slowing at extreme lengths."
+    },
+    {
+      "q": "Does it handle fractions such as 0.5?",
+      "a": "No. The tool is for whole numbers. Remove the fractional part first, or convert the integer and fractional parts separately by hand. Splitting the work this way keeps each part exact and easy to check."
+    },
+    {
+      "q": "Is my number logged anywhere?",
+      "a": "The arithmetic is done by script in the open tab, so values like keys or ids are not part of any request and are gone when you close the page."
+    }
+  ],
+  "related": [
+    "text-to-binary",
+    "roman-numeral-converter",
+    "ipv4-address-converter"
+  ]
+}

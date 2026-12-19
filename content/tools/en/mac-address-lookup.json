@@ -1,0 +1,70 @@
+{
+  "intro": "Clean up a MAC address into the format your device, router or script expects, and see which manufacturer prefix it starts with. Paste an address written with colons, hyphens, dots or no separator, choose a delimiter and letter case, and copy the result. A random address can be generated as well.",
+  "steps": [
+    {
+      "title": "Enter the address",
+      "text": "Type or paste a MAC address in any common style, such as 00:1B:63:84:45:E6 or 001b.6384.45e6. Characters that are not hexadecimal digits are ignored, and only the first twelve digits are used."
+    },
+    {
+      "title": "Choose the format",
+      "text": "Pick the delimiter that your system uses: colon for Linux and most tools, hyphen for Windows, dots in groups of four for Cisco equipment, or none. Then choose uppercase or lowercase letters."
+    },
+    {
+      "title": "Check the vendor",
+      "text": "The first six digits, the OUI, are compared with the built-in list of well-known prefixes. If the prefix is not in that list the page says the vendor is unknown, which does not mean the address is wrong."
+    },
+    {
+      "title": "Copy or generate",
+      "text": "Copy the formatted address, or generate a fresh random one for testing virtual machines and containers. Generated addresses are meant for lab use, not to impersonate real hardware."
+    }
+  ],
+  "details": [
+    {
+      "heading": "The structure of a MAC address",
+      "text": "A MAC address is a 48-bit identifier, written as twelve hexadecimal digits. The first half, 24 bits, is the organisationally unique identifier assigned by the IEEE to a manufacturer. The second half is chosen by that manufacturer to be unique for each device. Taken together the two halves should identify one network interface in the world, which is why the address is also called a hardware or physical address."
+    },
+    {
+      "heading": "Notation differs by platform",
+      "text": "The same address has several accepted spellings. Linux, macOS and many tools use colons between each pair of digits. Windows displays hyphens. Cisco routers and switches group digits in fours separated by dots. Some inventory tools and databases keep the plain twelve digits. Converting by hand invites mistakes such as a dropped digit, so a formatter that normalises the input first is safer when you edit an access control list."
+    },
+    {
+      "heading": "What the vendor lookup can and cannot say",
+      "text": "This page carries a short built-in sample of well-known prefixes, such as Apple and Raspberry Pi. The official registry holds tens of thousands of entries and changes constantly, so many real addresses will show as unknown here. Check the IEEE public listing for a complete answer. Also note that phones now often use random private addresses, which belong to no manufacturer at all."
+    },
+    {
+      "heading": "Special bits in the first byte",
+      "text": "Two bits in the first byte carry meaning. When the lowest bit is set the address is multicast, meant for a group of devices, and not for a single interface. When the second-lowest bit is set the address is locally administered, assigned by software or an administrator rather than a manufacturer. Virtual machines, containers and phone privacy features usually produce locally administered addresses, so the vendor of such an address cannot be looked up."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Which separator should I use?",
+      "a": "Use whatever the target system documents. Colons are the norm on Linux and in most configuration files, hyphens are shown by Windows, and dot-separated groups of four digits are used by Cisco. The digits themselves are identical in every style."
+    },
+    {
+      "q": "Why does my device show an unknown vendor?",
+      "a": "The built-in table is only a sample of manufacturer prefixes. The address may be valid and belong to a company that is missing from it, or it may be a random private address that has no manufacturer."
+    },
+    {
+      "q": "Is a random MAC address safe to use?",
+      "a": "For a virtual machine or test container, yes, as long as it is unique on your network. Two devices with the same address on one network segment cause intermittent connection problems."
+    },
+    {
+      "q": "Does letter case matter?",
+      "a": "No. Upper and lower case describe the same hexadecimal digits, and the case option only changes how the text looks. Pick the one your configuration files use so that searches match."
+    },
+    {
+      "q": "What happens if I enter fewer than twelve digits?",
+      "a": "The formatter groups whatever digits you give it, and the vendor lookup works once six digits are present. A complete address needs twelve digits, so anything shorter is only a partial value."
+    },
+    {
+      "q": "Is the address I type sent to a server?",
+      "a": "No. Formatting and the vendor check happen locally in your browser, so the hardware addresses of your devices never leave your machine. Nothing is requested from a registry online either, because the sample list is built into the page."
+    }
+  ],
+  "related": [
+    "ipv4-address-converter",
+    "ipv6-ula-generator",
+    "integer-base-converter"
+  ]
+}

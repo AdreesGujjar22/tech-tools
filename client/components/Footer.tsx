@@ -1,5 +1,7 @@
 import { Link } from "@/lib/router-compat";
-import { Github, Twitter, Globe, Heart } from "lucide-react";
+import { Github, Twitter, Linkedin, Heart } from "lucide-react";
+import { getSocialLinks } from "@/lib/social-links";
+import { ANALYTICS_ENABLED, CONSENT_OPEN_EVENT } from "@/lib/analytics";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 
@@ -7,6 +9,8 @@ export default function Footer() {
   const t = useTranslations("Footer");
   const catalog = useTranslations("ToolCatalog");
   const routes = useTranslations("Routes");
+  const socialLinks = getSocialLinks();
+  const consent = useTranslations("Consent");
   return (
     <footer className="relative bg-gradient-to-b from-[#F0F7F0] to-white border-t border-[#C5DCC9] overflow-hidden">
       {/* Background visual accents */}
@@ -35,33 +39,25 @@ export default function Footer() {
             <p className="text-[#4A6857] text-sm max-w-sm leading-relaxed">
               {t("description")}
             </p>
-            <div className="flex items-center gap-3 pt-2">
-              <a
-                href="https://github.com"
-                target="_blank"
-                rel="noreferrer"
-                className="w-9 h-9 flex items-center justify-center rounded-xl bg-[#E8F0E8] border border-[#C5DCC9] text-[#4A6857] hover:text-[#10A968] hover:border-[#10A968] hover:bg-[#D4E8D8] transition-all duration-200"
-                aria-label="GitHub"
-              >
-                <Github className="w-5 h-5" />
-              </a>
-              <a
-                href="https://twitter.com"
-                target="_blank"
-                rel="noreferrer"
-                className="w-9 h-9 flex items-center justify-center rounded-xl bg-[#E8F0E8] border border-[#C5DCC9] text-[#4A6857] hover:text-[#10A968] hover:border-[#10A968] hover:bg-[#D4E8D8] transition-all duration-200"
-                aria-label="Twitter"
-              >
-                <Twitter className="w-5 h-5" />
-              </a>
-              <a
-                href="/"
-                className="w-9 h-9 flex items-center justify-center rounded-xl bg-[#E8F0E8] border border-[#C5DCC9] text-[#4A6857] hover:text-[#10A968] hover:border-[#10A968] hover:bg-[#D4E8D8] transition-all duration-200"
-                aria-label="Website"
-              >
-                <Globe className="w-5 h-5" />
-              </a>
-            </div>
+            {socialLinks.length > 0 && (
+              <div className="flex items-center gap-3 pt-2">
+                {socialLinks.map(({ kind, url }) => {
+                  const Icon = kind === "github" ? Github : kind === "twitter" ? Twitter : Linkedin;
+                  return (
+                    <a
+                      key={kind}
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer me"
+                      className="w-9 h-9 flex items-center justify-center rounded-xl bg-[#E8F0E8] border border-[#C5DCC9] text-[#4A6857] hover:text-[#10A968] hover:border-[#10A968] hover:bg-[#D4E8D8] transition-all duration-200"
+                      aria-label={t(`social.${kind}`)}
+                    >
+                      <Icon className="w-5 h-5" />
+                    </a>
+                  );
+                })}
+              </div>
+            )}
           </div>
 
           {/* Column 2: Quick Links */}
@@ -158,12 +154,12 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/iloveimg/image-converter" className="text-[#4A6857] hover:text-[#10A968] text-sm transition-colors duration-200">
+                <Link to="/iloveimg/image-to-jpg" className="text-[#4A6857] hover:text-[#10A968] text-sm transition-colors duration-200">
                   {catalog("Image.imageToJpg.name")}
                 </Link>
               </li>
               <li>
-                <Link to="/iloveimg/background-remover" className="text-[#4A6857] hover:text-[#10A968] text-sm transition-colors duration-200">
+                <Link to="/iloveimg/remove-background" className="text-[#4A6857] hover:text-[#10A968] text-sm transition-colors duration-200">
                   {catalog("Image.removeBackground.name")}
                 </Link>
               </li>
@@ -183,6 +179,15 @@ export default function Footer() {
             <Link to={routes("terms")} className="text-[#4A6857] hover:text-[#10A968] transition-colors duration-200">
               {t("termsConditions")}
             </Link>
+            {ANALYTICS_ENABLED && (
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new Event(CONSENT_OPEN_EVENT))}
+                className="text-[#4A6857] hover:text-[#10A968] transition-colors duration-200"
+              >
+                {consent("settings")}
+              </button>
+            )}
           </div>
         </div>
       </div>

@@ -1,0 +1,70 @@
+{
+  "intro": "Paste a docker run command and get a docker-compose.yml service for it. Ports, volumes, environment variables, restart policy, networks, labels and capabilities are mapped to their Compose keys, and anything that only makes sense on the command line is listed in a comment at the top.",
+  "steps": [
+    {
+      "title": "Paste the command",
+      "text": "Copy your docker run line, including multi-line commands that end each row with a backslash. A leading sudo or the word docker is accepted, and quoted values keep their spaces."
+    },
+    {
+      "title": "Read the generated service",
+      "text": "The service gets a name taken from --name, or from the image when no name is given. Check the image tag, published ports and mounted paths against what you intended."
+    },
+    {
+      "title": "Review the note at the top",
+      "text": "Flags such as -d and --rm have no Compose key, because they describe how a single command is started. They appear in a short comment so you know what was left out."
+    },
+    {
+      "title": "Save and start it",
+      "text": "Put the YAML in a file called docker-compose.yml and run docker compose up -d in the same folder. Named volumes and networks are declared at the bottom of the file."
+    }
+  ],
+  "details": [
+    {
+      "heading": "Flag to key mapping",
+      "text": "The -p option becomes ports, -v becomes volumes, -e becomes environment and --env-file becomes env_file. A --name value turns into container_name, --restart into restart, and -u, -w and -h into user, working_dir and hostname. Capability flags become cap_add and cap_drop, --label becomes a labels map, and -m and --cpus become mem_limit and cpus. Whatever follows the image name is treated as the container command, in a list so that spaces survive."
+    },
+    {
+      "heading": "Networks and named volumes",
+      "text": "A value such as --network host is written as network_mode, since Compose treats host networking differently from a user network. A named network is listed under the service and declared as external at the end of the file, because docker run only ever attaches to a network that already exists. A volume source with no slash, like data:/var/lib/mysql, is a named volume, and it gets an entry in the top-level volumes section so Compose creates it."
+    },
+    {
+      "heading": "What has no Compose equivalent",
+      "text": "Detached mode, automatic removal with --rm, signal proxying and similar switches control one invocation and not the stored definition. Compose handles detaching through docker compose up -d, and a throwaway container is started with docker compose run --rm. Less common options such as --ulimit or --log-opt are not converted but are named in the top comment so you can add them by hand under the right key."
+    },
+    {
+      "heading": "Check the result before relying on it",
+      "text": "A converter cannot know your environment. Relative paths in volumes resolve from the folder that holds the Compose file, not from where you ran the original command. Secrets typed on the command line end up in the file, so move them into an env file that stays out of version control. Run docker compose config to let Docker validate the final YAML."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Why is detach missing from the YAML?",
+      "a": "Detached mode is a choice made when you start the stack, not part of a service definition. Run docker compose up -d to get the same result. A made-up detach key would be rejected by Compose, so the converter lists the flag in a comment instead."
+    },
+    {
+      "q": "How is --restart converted?",
+      "a": "The value is copied to the restart key, for example unless-stopped or always. The word no is quoted in the YAML, because an unquoted no would be read as a boolean false by some parsers."
+    },
+    {
+      "q": "What happens to a multi-line command with backslashes?",
+      "a": "Line continuations are joined before parsing, so a command spread over several lines is handled the same as one long line. Single and double quotes keep values that contain spaces together."
+    },
+    {
+      "q": "Does it create the volumes and networks sections?",
+      "a": "Yes. Any volume source without a slash is added as a named volume, and any named network is declared as external. Bind mounts that start with a dot, slash or tilde need no declaration."
+    },
+    {
+      "q": "Can I convert a command that starts a service stack?",
+      "a": "This tool creates one service from one docker run command. For several containers, convert each command and put the resulting services under the same services key in one file."
+    },
+    {
+      "q": "Are my environment variables sent anywhere?",
+      "a": "The command is parsed by script inside this tab. Passwords and tokens in -e values are never part of a request, though they will appear in the YAML, so handle that file with care."
+    }
+  ],
+  "related": [
+    "json-yaml-converter",
+    "yaml-prettify",
+    "crontab-generator"
+  ]
+}

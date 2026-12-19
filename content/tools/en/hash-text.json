@@ -1,0 +1,62 @@
+{
+  "intro": "Type or paste any text and this page shows its hash under eight algorithms at once: MD5, SHA-1, SHA-224, SHA-256, SHA-384, SHA-512, SHA3-512 and RIPEMD-160. Choose how the result is written (hexadecimal, Base64, Base64url or binary) and copy any row. The hashing is done by JavaScript on this page, so the text you enter is not sent to a server.",
+  "steps": [
+    {
+      "title": "Enter your text",
+      "text": "Paste or type into the text box. All eight digests update with every keystroke, and an empty box shows the hash of an empty string."
+    },
+    {
+      "title": "Choose the output format",
+      "text": "Hexadecimal is the usual choice for checksums and release notes. Base64 is shorter, Base64url swaps + and / for - and _ so the value can sit safely in a URL or a token, and binary prints every bit."
+    },
+    {
+      "title": "Copy the row you need",
+      "text": "Each algorithm has its own copy button. Compare the copied value with the one published by a download page or an API to confirm that both sides hashed the same input."
+    },
+    {
+      "title": "Check the exact input",
+      "text": "A hash covers every character, including spaces and line breaks, and the text is encoded as UTF-8 first. The words abc and abc followed by a space give completely different results."
+    }
+  ],
+  "details": [
+    {
+      "heading": "Which algorithm should you pick?",
+      "text": "SHA-256 and SHA-512 are the safe general-purpose choices today. SHA3-512 follows a different internal design, which is why some specifications ask for it.\n\nMD5 and SHA-1 are broken for security: researchers can construct two different inputs with the same hash, so neither belongs in signatures, certificates or anything an attacker could tamper with. They are still common for jobs without an adversary, such as spotting accidental file damage or matching an old checksum. RIPEMD-160 is best known from Bitcoin address generation."
+    },
+    {
+      "heading": "How long is each digest?",
+      "text": "MD5 gives 128 bits (32 hexadecimal characters). SHA-1 and RIPEMD-160 give 160 bits (40 characters). SHA-224 gives 224 bits (56), SHA-256 gives 256 bits (64) and SHA-384 gives 384 bits (96). SHA-512 and SHA3-512 both give 512 bits (128 characters)."
+    },
+    {
+      "heading": "A hash is not encryption",
+      "text": "The same text always produces the same hash, and the hash cannot be turned back into the text. Storing passwords needs more than a plain hash, because attackers hash millions of guesses per second. Use a slow, salted function such as bcrypt for that, and an HMAC when you need a hash that also proves who made it."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Why does another tool give a different hash for the same text?",
+      "a": "Check three things. A trailing space or line break changes everything. This page hashes the UTF-8 bytes of what you type, and a tool using another character encoding will disagree. Finally, hexadecimal and Base64 look unrelated even when they describe the same bytes, so compare using the same output format."
+    },
+    {
+      "q": "Is MD5 safe to use?",
+      "a": "Not for security. Collisions can be produced in seconds on an ordinary computer, so MD5 cannot prove that a file is untouched against someone who wants to fool you. It remains fine when nobody is attacking, for example to find duplicate files or to notice a damaged download."
+    },
+    {
+      "q": "Can a hash be reversed to get the text back?",
+      "a": "No. A hash is a one-way fingerprint. Short or common inputs, such as simple passwords, can still be found by hashing candidate guesses and comparing the results, which is the reason password storage uses salted, deliberately slow algorithms."
+    },
+    {
+      "q": "What is the difference between SHA-256 and SHA3-512?",
+      "a": "SHA-256 is the 256-bit member of the SHA-2 family. SHA3-512 produces 512 bits with the Keccak design chosen in the SHA-3 competition and standardised in 2015 as FIPS 202. Both are considered secure. SHA-2 is supported almost everywhere, so use SHA-256 unless a specification asks for something else."
+    },
+    {
+      "q": "Does the text I type leave my browser?",
+      "a": "No. What you type stays on this page: the digests are calculated here by code that runs in your browser, with one open-source hashing library behind every algorithm."
+    }
+  ],
+  "related": [
+    "bcrypt-generator",
+    "hmac-generator",
+    "token-generator"
+  ]
+}

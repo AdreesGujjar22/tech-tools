@@ -1,0 +1,70 @@
+{
+  "intro": "Check an International Bank Account Number and see its parts. The validator confirms the country, the length, the account format for supported countries and the two check digits, then splits the IBAN into bank identifier and account details. Spaces and hyphens in the input are ignored.",
+  "steps": [
+    {
+      "title": "Paste the IBAN",
+      "text": "Type or paste the account number with or without spaces, for example DE89 3704 0044 0532 0130 00. Lower case letters are accepted and changed to capitals for the check."
+    },
+    {
+      "title": "Read the result",
+      "text": "A green message says the IBAN is valid. Otherwise the page lists each problem it found, such as an unknown country, a wrong length or a failed checksum."
+    },
+    {
+      "title": "Inspect the parts",
+      "text": "Country, check digits, the basic bank account number and, for several countries, the bank identifier and the account itself are shown separately."
+    },
+    {
+      "title": "Fix a failed check",
+      "text": "Compare the digits with the source, because one wrong character is the usual cause. Pay attention to the letter O and the digit 0, and to I and 1."
+    }
+  ],
+  "details": [
+    {
+      "heading": "How an IBAN is built",
+      "text": "An IBAN starts with a two-letter country code, followed by two check digits, then the basic bank account number, or BBAN, whose layout depends on the country. The total length is fixed for each country: Germany uses 22 characters, Norway 15 and Malta 31, for example. The format was made so that payments cross borders without manual corrections."
+    },
+    {
+      "heading": "The mod 97 check",
+      "text": "The check digits come from a calculation defined in ISO 7064. The first four characters are moved to the end, each letter becomes a number from 10 for A to 35 for Z, and the resulting long number must leave a remainder of 1 when divided by 97. The tool performs this exactly, using the remainder step by step so that no huge number is needed. It catches all single-digit mistakes and nearly all swapped neighbours."
+    },
+    {
+      "heading": "What a valid result means",
+      "text": "Valid means that the number is well formed. It does not mean that the account exists, is open or belongs to the named person. Banks and payment processors do that check when the payment is made. Use this page to catch typos early in a form or spreadsheet, and rely on your bank for confirmation of the account holder."
+    },
+    {
+      "heading": "Country specific rules",
+      "text": "The tool knows the length for each IBAN country, and applies a stricter character pattern for the largest markets such as Germany, France, the United Kingdom, Spain, Italy and the Netherlands. For other countries it checks the length and the checksum only. Some countries outside the IBAN scheme, such as the United States and Canada, do not use IBANs and show as an unknown country."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Does a valid IBAN prove the account exists?",
+      "a": "No. The checks are about format and the mod 97 checksum only. The bank is the only party that can confirm that an account is open, so a payment can still fail after a valid result."
+    },
+    {
+      "q": "Why does it say wrong length?",
+      "a": "Each country has a fixed IBAN length, and the number you gave is shorter or longer. A missing or extra digit is the likely cause, so compare it with the original document."
+    },
+    {
+      "q": "Are spaces allowed in the input?",
+      "a": "Yes. Spaces and hyphens are removed before checking, so you can paste an IBAN as printed in groups of four. The tool then shows it in a normalised form."
+    },
+    {
+      "q": "Do US accounts have an IBAN?",
+      "a": "No. The United States, Canada and a few other countries use other systems, such as routing and account numbers, so their numbers are shown as an unknown country."
+    },
+    {
+      "q": "Which errors does the check digit catch?",
+      "a": "It detects every single wrong character and most cases where two adjacent characters are swapped. It cannot catch every error, which is why the bank still verifies the account."
+    },
+    {
+      "q": "Is my IBAN stored or shared?",
+      "a": "Validation is a calculation done inside your tab. The number is not sent to a server and is not stored, so you can test real account numbers without leaving a trace."
+    }
+  ],
+  "related": [
+    "phone-parser",
+    "email-normalizer",
+    "text-statistics"
+  ]
+}

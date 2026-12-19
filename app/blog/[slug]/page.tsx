@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { jsonLd } from "@/lib/json-ld";
 import { notFound } from "next/navigation";
 
 import { BlogPostReader } from "./BlogPostReader";
-import { getLocalizedAlternates } from "@/lib/server-locale";
+import { composeMetadata, getLocalizedAlternates } from "@/lib/server-locale";
 import { getBlogBySlug, toPlainText } from "@/lib/blog-server";
 
 const BASE_URL = (
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   // Unknown slug: keep it out of the index instead of serving a generic page.
   if (!post) {
     return {
-      title: "Article not found | Tech Tools",
+      title: { absolute: "Article not found | Tech Tools" },
       description: "This article is no longer available.",
       robots: { index: false, follow: true },
       alternates,
@@ -35,35 +36,18 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     post.seoDescription || post.excerpt || toPlainText(post.content) || "Guides and tutorials from Tech Tools.";
   const image = post.featuredImage || DEFAULT_OG_IMAGE;
 
-  return {
+  return composeMetadata({
+    routePath: `/blog/${slug}`,
     title,
     description,
-    keywords: post.seoKeywords || post.tags?.join(", "),
-    alternates,
-    robots: {
-      index: true,
-      follow: true,
-      "max-snippet": -1,
-      "max-image-preview": "large",
-      "max-video-preview": -1,
-    },
-    openGraph: {
-      title,
-      description,
-      type: "article",
-      url: alternates.canonical,
+    ogType: "article",
+    images: [{ url: image, width: 1200, height: 630 }],
+    openGraphExtra: {
       publishedTime: post.createdAt || undefined,
       modifiedTime: post.updatedAt || post.createdAt || undefined,
       tags: post.tags,
-      images: [{ url: image, width: 1200, height: 630, alt: title }],
     },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [image],
-    },
-  };
+  });
 }
 
 export default async function Page({ params }: PageProps) {
@@ -92,14 +76,13 @@ export default async function Page({ params }: PageProps) {
       name: "Tech Tools",
       logo: { "@type": "ImageObject", url: `${BASE_URL}/images/web-logo.png` },
     },
-    keywords: post.seoKeywords || post.tags?.join(", "),
   };
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(articleSchema) }}
       />
       {/* initialPost ships the article inside the server-rendered HTML so
           crawlers index the real content instead of a loading spinner. */}

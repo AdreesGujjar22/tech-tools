@@ -1,0 +1,70 @@
+{
+  "intro": "Find an emoji and copy it with one click. Browse by category or type a word such as smile, heart, flag or pizza into the search box, and click the emoji to put it on your clipboard, ready to paste into a message, a document or a web page.",
+  "steps": [
+    {
+      "title": "Search or browse",
+      "text": "Type a word in the search box, or choose a category such as smileys, hearts or hands. The search looks at a list of names and keywords for each emoji."
+    },
+    {
+      "title": "Click to copy",
+      "text": "Click an emoji and it is copied. A short confirmation shows that it reached your clipboard."
+    },
+    {
+      "title": "Paste it",
+      "text": "Paste into any app with Ctrl+V or Cmd+V. The emoji arrives as text, so it works in documents, chat, code comments and web forms."
+    },
+    {
+      "title": "Try another word",
+      "text": "If nothing matches, search with a simpler or related word, for example happy instead of delighted. The page tells you when there are no results."
+    }
+  ],
+  "details": [
+    {
+      "heading": "Emoji are text",
+      "text": "An emoji is a Unicode character, like a letter. When you copy it, you copy that character, and the app you paste into decides how to draw it. That is why the same emoji looks different on an iPhone, on Windows and in a web browser. The meaning stays the same, but the artwork belongs to each platform."
+    },
+    {
+      "heading": "Flags, skin tones and joined emoji",
+      "text": "Some emoji are built from several characters. A country flag is two regional indicator letters, a skin tone is a modifier character after a hand, and family emoji are joined by invisible joiner characters. They copy as a single unit. If one appears as separate pieces after pasting, the app or font does not know that combination yet."
+    },
+    {
+      "heading": "Where emoji can cause trouble",
+      "text": "Older databases that use a limited character set may reject or garble emoji, since most need four bytes in UTF-8. Screen readers speak each emoji by its official name, so a row of them can be tiresome to listen to. Use them sparingly in links, subject lines and file names, and avoid them for important meaning that has no text alternative."
+    },
+    {
+      "heading": "Looking up the code",
+      "text": "If you need to know exactly which character you copied, paste it into the text to Unicode tool on this site. It shows each code point, which helps when you debug an emoji that behaves oddly in a database, a spreadsheet or a regular expression."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Why does an emoji look different on my friend's phone?",
+      "a": "Each system company draws its own artwork for the same Unicode character. The character you send is identical, but their device displays its own version."
+    },
+    {
+      "q": "Why do I see a box instead of an emoji?",
+      "a": "The font on that device does not include the emoji, which is common with very new ones on older systems. Updating the operating system usually adds the missing symbols."
+    },
+    {
+      "q": "Can I search in a language other than English?",
+      "a": "The keywords are in English. Try simple English words like love, happy, food, car or the name of a country. Browsing by category works with no language at all."
+    },
+    {
+      "q": "Does clicking really copy to my clipboard?",
+      "a": "Yes, on a secure page the browser allows the page to write to the clipboard when you click. If your browser blocks it, select the emoji by hand and copy it with the keyboard."
+    },
+    {
+      "q": "Are emoji safe to use in usernames or file names?",
+      "a": "They often work but cause problems in some systems, including older software, certain file systems and URLs. For anything technical, plain letters and digits are the safer choice."
+    },
+    {
+      "q": "Does the page track which emoji I copy?",
+      "a": "No. The list is part of the page, the search runs in your browser, and the copy action is local. Nothing about your choices is transmitted or stored."
+    }
+  ],
+  "related": [
+    "text-to-unicode",
+    "html-entities",
+    "string-obfuscator"
+  ]
+}

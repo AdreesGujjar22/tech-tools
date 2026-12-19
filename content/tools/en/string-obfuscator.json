@@ -1,0 +1,70 @@
+{
+  "intro": "Turn a string into four disguised forms: hexadecimal bytes, a String.fromCharCode call, HTML numeric entities and a Base64 decoder expression. They make text harder to read at a glance and are handy for hiding an email address from simple scrapers. They are not encryption and offer no real secrecy.",
+  "steps": [
+    {
+      "title": "Type the text to disguise",
+      "text": "Enter an email address, a phrase or a snippet in the input. The four results are refreshed whenever the text changes."
+    },
+    {
+      "title": "Pick the form that fits",
+      "text": "Choose HTML entities for a web page, a fromCharCode call for a script, a Base64 expression for code that decodes at runtime, or hex bytes for a quick reference list."
+    },
+    {
+      "title": "Copy with the button",
+      "text": "Next to every result sits a small copy button. The icon changes to a check mark for a moment to show the text reached your clipboard."
+    },
+    {
+      "title": "Test it where you will use it",
+      "text": "Paste the result in the real page or script and look at the output. Your build tools, template engines or content security policy might treat inline code differently, so a short test saves trouble."
+    }
+  ],
+  "details": [
+    {
+      "heading": "The four output styles",
+      "text": "Hex lists each UTF-8 byte as two digits, which is the form shown by debuggers and network tools. The fromCharCode style is a JavaScript expression that rebuilds the text from numbers. HTML entities write each character as &#number; and browsers display the original text on screen. The Base64 style wraps the encoded value in a call that decodes it, and non-ASCII input receives a TextDecoder wrapper so accents and emoji survive."
+    },
+    {
+      "heading": "Hiding an email from scrapers",
+      "text": "Simple bots look for the pattern name@example.com in a page's source. Writing the address as numeric entities shows readers the correct text, because a browser decodes them before display, while a plain text search of the HTML finds nothing. Better scrapers decode entities too, so treat this as a small filter that removes the laziest bots, not as a guarantee. A contact form is the stronger choice."
+    },
+    {
+      "heading": "Why this is not security",
+      "text": "Every one of these forms can be reversed in seconds, by hand or with this site's other converters. Obfuscation raises the effort for a casual reader and nothing more. Never use it for passwords, API keys, personal data or licence checks, because anything shipped to the browser can be read there. Keep secrets on a server, and use proper encryption when you must store them."
+    },
+    {
+      "heading": "Using the output safely",
+      "text": "Do not run the Base64 expression on text you did not create. Code that decodes and uses a string at runtime hides its intent, so security scanners and reviewers will flag it, and a content security policy may block it. Keep disguised snippets short and documented, and prefer plain text when readability matters for maintenance."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Is obfuscated text secure?",
+      "a": "No. It is only rewritten in another notation, and each form can be decoded immediately. Use it to avoid the most naive scrapers, never to protect a secret."
+    },
+    {
+      "q": "Which output works best for an email on a web page?",
+      "a": "The HTML entities form. A browser shows the plain address to visitors while the page source holds only numbers. It works inside a link too, in both the href and the visible text."
+    },
+    {
+      "q": "Why does the Base64 result contain atob?",
+      "a": "The function atob decodes Base64 in a browser, so the expression returns your original text when it runs. If the input has non-ASCII characters, a TextDecoder step is added so the result is correct."
+    },
+    {
+      "q": "Do emoji and accented letters work?",
+      "a": "Yes. Hex uses UTF-8 bytes, the character code form uses UTF-16 units that JavaScript expects, and entities use full code points, so each style rebuilds the same text when it is read."
+    },
+    {
+      "q": "Can search engines read text written as entities?",
+      "a": "Search engines decode entities when they render a page, so they see the normal text. That is why this method hides content from basic bots and not from the major crawlers."
+    },
+    {
+      "q": "Is the text I enter stored or transmitted?",
+      "a": "The four results are produced by code running in your tab. The input is never part of a network request, so a private address stays on your device."
+    }
+  ],
+  "related": [
+    "html-entities",
+    "base64-string-converter",
+    "text-to-unicode"
+  ]
+}

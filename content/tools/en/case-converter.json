@@ -1,0 +1,62 @@
+{
+  "intro": "Type or paste any text and see it rewritten at once in fourteen styles: lowercase, uppercase, camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE, dot.case, path/case, Title Case, sentence case and more. Each result has its own copy button. It is built for renaming variables, files, headings and database columns.",
+  "steps": [
+    {
+      "title": "Enter your text",
+      "text": "Type a phrase, a variable name or a whole heading into the box. It starts with a sample sentence so you can see every style filled in."
+    },
+    {
+      "title": "Scan the list of results",
+      "text": "Every format is shown at once under its name. You do not need to choose one first, which makes it easy to compare several naming styles side by side."
+    },
+    {
+      "title": "Copy the one you need",
+      "text": "Press the copy button next to the result. Paste it into your code, a file name, a URL or a document."
+    },
+    {
+      "title": "Adjust the source if needed",
+      "text": "If the split is not where you wanted it, add spaces or underscores between words in the input. The converter splits on them and on changes from lowercase to uppercase."
+    }
+  ],
+  "details": [
+    {
+      "heading": "How the words are found",
+      "text": "The tool first breaks the text into words. It splits at spaces, hyphens, underscores, dots, slashes and other punctuation, and also between a lowercase letter or digit and a following capital, so myVariableName becomes my, Variable and Name. Then it joins them the way the chosen style requires.\n\nBecause the splitting is the same for all styles, converting from one style to another works in a single step."
+    },
+    {
+      "heading": "Where each style is used",
+      "text": "camelCase is common for variables and functions in JavaScript and Java, and PascalCase for classes and components. snake_case is the habit in Python, Ruby and SQL columns. kebab-case suits URLs, CSS classes and file names. CONSTANT_CASE marks constants and environment variables.\n\nFollowing the convention of the language you write in makes code easier to read for everyone else."
+    },
+    {
+      "heading": "Edge cases to know",
+      "text": "Runs of capitals are not split inside, so a name like XMLHttpRequest becomes XMLHttp and Request, not XML, Http and Request. Add a separator by hand if you need that division.\n\nLetters from other languages, with accents or in other scripts, are kept, and lowercasing and uppercasing follow the browser's locale rules. The alternating style is meant for jokes and is not a standard naming style."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Which case should I use for URLs?",
+      "a": "Lowercase words separated by hyphens, as in kebab-case, is the common choice. Search engines treat hyphens as word separators, and lowercase avoids duplicate pages caused by capital letters. Underscores are usually read as part of one word."
+    },
+    {
+      "q": "What is the difference between camelCase and PascalCase?",
+      "a": "Both join words without separators and capitalise each word's first letter. camelCase starts with a lowercase letter, as in userAccountId, and PascalCase starts with a capital, as in UserAccountId. Many languages use PascalCase for types and camelCase for values."
+    },
+    {
+      "q": "Why is my acronym split strangely?",
+      "a": "The converter breaks text where a lowercase letter or digit meets a capital. Consecutive capitals stay together, so HTTPServer yields HTTPServer as a single word. Insert a space or underscore where you want a break and the result will follow it."
+    },
+    {
+      "q": "Does it work with non-English letters?",
+      "a": "Yes. Accented letters and other scripts are kept in place, and case changes use the browser's rules for letters that have both forms. Scripts without capital letters, such as Chinese, pass through unchanged."
+    },
+    {
+      "q": "Is my text uploaded?",
+      "a": "No. All the conversions run in your browser as you type, and nothing is sent to a server. Internal variable names and draft headings stay on your own device."
+    }
+  ],
+  "related": [
+    "slugify-string",
+    "text-statistics",
+    "numeronym-generator"
+  ]
+}

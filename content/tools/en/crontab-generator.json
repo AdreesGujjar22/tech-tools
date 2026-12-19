@@ -1,0 +1,62 @@
+{
+  "intro": "Build a cron schedule from five fields, or type the whole expression, and read a plain-English description of when it will run. Numbers, ranges, lists, step values and month or weekday names are accepted, along with shortcuts such as @daily. A wrong entry is flagged before you paste it into a crontab.",
+  "steps": [
+    {
+      "title": "Start from the expression",
+      "text": "The box begins with 40 * * * *, meaning minute 40 of every hour. Type your own expression into it, or change the individual fields below and watch the expression rebuild."
+    },
+    {
+      "title": "Fill in the five fields",
+      "text": "The order is minute, hour, day of month, month and weekday. A star means every value. Use a dash for a range, a comma for a list and a slash for a step, such as */10."
+    },
+    {
+      "title": "Read the explanation",
+      "text": "A sentence under the fields describes the schedule in words. If it says the expression is invalid, a value is out of range or a field is missing."
+    },
+    {
+      "title": "Copy it into your scheduler",
+      "text": "Paste the expression in front of the command in your crontab, or into the schedule field of your CI service. Check which time zone that system uses."
+    }
+  ],
+  "details": [
+    {
+      "heading": "What each field accepts",
+      "text": "Minutes run from 0 to 59, hours from 0 to 23, days of the month from 1 to 31, months from 1 to 12 or JAN to DEC, and weekdays from 0 to 7 or SUN to SAT, where both 0 and 7 mean Sunday.\n\nA step such as */15 means every fifteenth value. 9-17 means from 9 through 17. A list like 1,15 combines separate values. A question mark is accepted in the day fields as another way of writing a star."
+    },
+    {
+      "heading": "The day-of-month and weekday rule",
+      "text": "When both the day-of-month and the weekday field are restricted, standard cron runs the job when either one matches, not only when both do. An expression such as 0 9 13 * 5 therefore fires on every 13th and on every Friday.\n\nThis surprises many people. To get a Friday the 13th, schedule daily and test the date inside the script."
+    },
+    {
+      "heading": "Limits of the five-field format",
+      "text": "This page covers classic Unix cron. Some schedulers add a seconds field or special symbols, such as L for the last day, W for the nearest weekday or a hash for the nth weekday. Those belong to other dialects and are rejected here.\n\nAlso remember that cron uses the time zone of the machine it runs on, so a server set to UTC runs your 9 o'clock job at 9 UTC."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What does */5 mean in the minute field?",
+      "a": "It means every fifth minute: 0, 5, 10 and so on up to 55. The step counts from the start of the range, so */7 gives 0, 7, 14 and continues to 56, and then restarts at 0 in the next hour."
+    },
+    {
+      "q": "Why is my expression marked invalid?",
+      "a": "Common reasons are a value out of range, such as minute 60 or hour 24, a missing field, a range written backwards, or syntax from another scheduler such as a seconds field or the letter L. Fix the field and the message disappears."
+    },
+    {
+      "q": "How do I run a job every weekday at 9 am?",
+      "a": "Use 0 9 * * 1-5. That is minute 0, hour 9, any day of the month, any month, and Monday through Friday. The explanation line confirms the reading before you paste it into your crontab."
+    },
+    {
+      "q": "Which time zone does the schedule use?",
+      "a": "The time zone of the system that runs it. Cron has no zone setting of its own. Check the server clock and zone, and convert if you think in local time. Some cloud schedulers let you choose a zone separately."
+    },
+    {
+      "q": "Does this page run or store my jobs?",
+      "a": "No. It only builds and explains the text of the schedule inside your browser. Nothing is scheduled, and nothing is uploaded. You must place the expression into a crontab or a scheduler yourself."
+    }
+  ],
+  "related": [
+    "chmod-calculator",
+    "regex-tester",
+    "docker-run-to-docker-compose-converter"
+  ]
+}

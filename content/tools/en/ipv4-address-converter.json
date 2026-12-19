@@ -1,0 +1,70 @@
+{
+  "intro": "Convert an IPv4 address between dotted decimal, a single decimal number, hexadecimal, octal and binary. For example 192.168.1.1 is also 3232235777, 0xC0A80101 and a 32-digit binary string. Enter it in any of the five forms and all the others appear together.",
+  "steps": [
+    {
+      "title": "Select the input form",
+      "text": "Choose dotted, decimal, hex, octal or binary to tell the tool how to read what you type. The form must match the value."
+    },
+    {
+      "title": "Type the address",
+      "text": "Enter 192.168.1.1 for dotted form, or the matching number in the other forms. Prefixes 0x, 0o and 0b are optional for hex, octal and binary."
+    },
+    {
+      "title": "Read all five forms",
+      "text": "The result lists dotted, decimal, hexadecimal padded to eight digits, octal and a 32-bit binary string, each ready to copy."
+    },
+    {
+      "title": "Correct invalid input",
+      "text": "An error appears when an octet is above 255, a part is missing, the number exceeds 4294967295, or the digits do not fit the selected form."
+    }
+  ],
+  "details": [
+    {
+      "heading": "One number in four pieces",
+      "text": "An IPv4 address is a 32-bit number. The dotted form writes it as four bytes, called octets, each from 0 to 255. Multiplying the first octet by 16,777,216, the second by 65,536 and the third by 256, then adding the fourth, gives the plain decimal number. Routers, databases and firewalls often store addresses this way because comparing and sorting one integer is faster than comparing four."
+    },
+    {
+      "heading": "Why other notations matter",
+      "text": "Hexadecimal appears in packet captures and low-level code, where 0xC0A80101 is easy to split into its bytes C0, A8, 01 and 01. Binary shows exactly which bits belong to a network prefix, which helps when you work out subnet masks by hand. Octal is rare today but still turns up in some old tools and in security write-ups about address obfuscation."
+    },
+    {
+      "heading": "Strict dotted parsing",
+      "text": "Some systems accept odd forms such as 1.2.3 or an octet written with a leading zero, and different programs read them differently, because a leading zero can mean octal. That ambiguity has been used in attacks on URL filters. This tool refuses such forms in dotted mode, so every accepted address has four plain decimal parts and a single clear meaning."
+    },
+    {
+      "heading": "Working with ranges and masks",
+      "text": "Once an address is a number, a prefix is just a bit mask. The decimal form of a mask like 255.255.255.0 is 4294967040, and ANDing it with an address gives the network. For full network maths, such as the first and last host in a block, use the IPv4 subnet calculator on this site, which builds on the same 32-bit view."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is 192.168.1.1 as a single number?",
+      "a": "It is 3232235777. The calculation is 192 times 16,777,216, plus 168 times 65,536, plus 1 times 256, plus 1. Browsers can open some addresses written this way."
+    },
+    {
+      "q": "Why is 01.2.3.4 rejected?",
+      "a": "A leading zero can mean octal in some programs, so the same text may be read as two different addresses. The converter requires plain decimal octets to avoid any ambiguity."
+    },
+    {
+      "q": "What is the largest valid number?",
+      "a": "4294967295, which is 255.255.255.255 or 0xFFFFFFFF. A value one higher does not fit into 32 bits and is reported as invalid. Anything above it needs more than four octets."
+    },
+    {
+      "q": "Do I need the 0x prefix for hexadecimal?",
+      "a": "No, it is optional. Both C0A80101 and 0xC0A80101 are read the same way. The same holds for 0b in binary and 0o in octal. Only the digits themselves are used."
+    },
+    {
+      "q": "Does this work for IPv6?",
+      "a": "No, IPv6 addresses have 128 bits and a different layout. This page covers only the 32-bit IPv4 format. To make private IPv6 prefixes, use the ULA generator."
+    },
+    {
+      "q": "Are the addresses I enter recorded?",
+      "a": "Conversion happens in the page itself. No address is sent to a server, so internal network numbers stay inside your browser. Closing the tab clears everything you entered."
+    }
+  ],
+  "related": [
+    "ipv4-subnet-calculator",
+    "ipv4-range-expander",
+    "ipv6-ula-generator"
+  ]
+}

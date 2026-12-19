@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import SEO from "@/components/SEO";
 import JsBarcode from "jsbarcode";
 import { Download, Share2, Copy, Sparkles, RefreshCw, Layers, Sliders, Check, ImageIcon, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/Button";
@@ -133,7 +132,7 @@ export default function BarcodeGenerator() {
       document.body.removeChild(a);
     };
     
-    img.src = "data:image/svg+xml;base64," + btoa(svgData);
+    img.src = "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(svgData)));
   };
 
   const copyToClipboard = async () => {
@@ -148,11 +147,6 @@ export default function BarcodeGenerator() {
 
   return (
     <div className="min-h-screen bg-transparent text-foreground">
-      <SEO
-        title={t("title")}
-        description={t("description")}
-        keywords="barcode generator, create barcode, barcode maker, CODE128, EAN13, UPC"
-      />
 
       <main className="pt-32 pb-20 px-6">
         <div className="max-w-[1280px] mx-auto">

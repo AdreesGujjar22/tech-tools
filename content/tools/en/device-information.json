@@ -1,0 +1,70 @@
+{
+  "intro": "See what your browser reports about your screen and connection: screen width and height, device pixel ratio, colour depth, touch support and whether you are online. It is useful for testing responsive layouts, checking a new monitor or phone, and for support requests that ask for device details.",
+  "steps": [
+    {
+      "title": "Open the page",
+      "text": "The values are read as soon as the page loads, so nothing needs to be typed. A short loading message appears until the browser has answered."
+    },
+    {
+      "title": "Read the screen values",
+      "text": "Screen width and height are measured in CSS pixels, not the physical pixels of the panel. Device pixel ratio tells you how many physical pixels make up one CSS pixel."
+    },
+    {
+      "title": "Check touch and connection",
+      "text": "Touch support says whether the browser sees a touch screen. Online shows the browser's idea of whether a network connection exists."
+    },
+    {
+      "title": "Test another window or device",
+      "text": "Resize the window, rotate a phone, move to another monitor or open the page on another device and reload it to see the values change."
+    }
+  ],
+  "details": [
+    {
+      "heading": "CSS pixels and physical pixels",
+      "text": "A modern phone may have a panel of 1170 by 2532 physical pixels but report a width of 390. Browsers scale the page so text stays readable, and the device pixel ratio, here 3, is the factor between the two. Designers use it to decide when to serve larger images. A ratio of 1 is typical for standard monitors and 2 for many laptops with sharp displays."
+    },
+    {
+      "heading": "Colour depth",
+      "text": "Colour depth is the number of bits used for each pixel. A value of 24 means eight bits for each of red, green and blue, which gives about sixteen million colours. Some browsers always report 24 even on screens that can show more, so treat this number as a rough indication only, not as a measurement of the display's real quality."
+    },
+    {
+      "heading": "Touch detection and its limits",
+      "text": "The browser reports touch when it sees touch points or touch events. Laptops with touch screens, tablets with keyboards and phones all report yes, while a desktop without a touch screen reports no. Do not use this as the only way to choose a design, because many devices have both touch and a mouse, and a layout that works for both is more reliable."
+    },
+    {
+      "heading": "What this page does not collect",
+      "text": "The values stay in the tab and are shown only to you. The page does not send your screen details to a server, and it does not try to fingerprint your device. If a support team asks for this information, copy it into your message yourself. Browsers may also round or hide values for privacy, which is why two browsers on one machine can disagree."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Why does my phone report a small screen width?",
+      "a": "The width is given in CSS pixels, which are larger than physical pixels on a sharp display. A phone with a 1170 pixel wide panel and a ratio of 3 reports a width of 390."
+    },
+    {
+      "q": "What is device pixel ratio?",
+      "a": "It is the number of physical screen pixels used for one CSS pixel. A value of 2 means each CSS pixel is drawn using a two by two block of physical pixels, giving sharper text and images."
+    },
+    {
+      "q": "Why is colour depth always 24?",
+      "a": "Most browsers report 24 bits no matter what the display can do, so the number is a convention rather than a precise measurement. It is correct for ordinary standard colour screens."
+    },
+    {
+      "q": "Is touch support reliable?",
+      "a": "It is a good hint that a touch screen is present, but not a guarantee about how the person is using the device. Design layouts that work with both touch and mouse input."
+    },
+    {
+      "q": "Does this page send my screen details anywhere?",
+      "a": "No. The browser values are read and displayed in the tab only. Nothing is stored or transmitted, so you can copy them manually if a support team asks."
+    },
+    {
+      "q": "Why do values change when I resize the window?",
+      "a": "The screen figures describe the whole display, while a window can be any size inside it. If you rotate a tablet or move the page to another monitor, reload to read the new values."
+    }
+  ],
+  "related": [
+    "user-agent-parser",
+    "keycode-info",
+    "color-converter"
+  ]
+}

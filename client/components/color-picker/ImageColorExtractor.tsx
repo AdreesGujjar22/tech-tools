@@ -42,9 +42,11 @@ export function ImageColorExtractor() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    canvas.width = img.width;
-    canvas.height = img.height;
-    ctx.drawImage(img, 0, 0);
+    // Work on a reduced copy (at most 200 px on the long side): the colour counts are the same in proportion and large photos no longer freeze the tab.
+    const scale = Math.min(1, 200 / Math.max(img.width, img.height));
+    canvas.width = Math.max(1, Math.round(img.width * scale));
+    canvas.height = Math.max(1, Math.round(img.height * scale));
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
 
     const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
     const pixels = imageData.data;
@@ -58,9 +60,9 @@ export function ImageColorExtractor() {
 
       if (a < 128) continue;
 
-      const roundedR = Math.round(r / 10) * 10;
-      const roundedG = Math.round(g / 10) * 10;
-      const roundedB = Math.round(b / 10) * 10;
+      const roundedR = Math.min(255, Math.round(r / 10) * 10);
+      const roundedG = Math.min(255, Math.round(g / 10) * 10);
+      const roundedB = Math.min(255, Math.round(b / 10) * 10);
 
       const hex = rgbToHex(roundedR, roundedG, roundedB);
       colorMap.set(hex, (colorMap.get(hex) || 0) + 1);

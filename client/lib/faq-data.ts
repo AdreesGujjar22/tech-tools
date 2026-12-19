@@ -1,4 +1,5 @@
 import type { FaqItem } from "@/components/FaqSection";
+import { TOOL_CONTENT_IDS } from "@/lib/tool-content-ids";
 
 const GENERAL_FAQS: Record<string, FaqItem[]> = {
   en: [
@@ -200,6 +201,9 @@ const SPECIFIC_FAQS: Record<string, Record<string, FaqItem[]>> = {
 export function getFaqsForRoute(path: string, locale = "en"): FaqItem[] {
   const normalizedLocale = (GENERAL_FAQS[locale] ? locale : "en") as keyof typeof GENERAL_FAQS;
   const cleanPath = path.replace(/^\/(?:de|en|es|fr|id|it|nl|pt|tr)(?=\/|$)/, "").replace(/^\//, "") || "home";
+
+  // Tools with their own written content show that content (and its FAQ) instead.
+  if (TOOL_CONTENT_IDS.includes(cleanPath)) return [];
 
   const specific = SPECIFIC_FAQS[cleanPath]?.[normalizedLocale] || SPECIFIC_FAQS[cleanPath]?.en;
   if (specific && specific.length > 0) {

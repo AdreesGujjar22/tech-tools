@@ -1,0 +1,62 @@
+{
+  "intro": "Tick read, write and execute boxes for the owner, the group and everyone else, and see the matching octal number, the symbolic string and a ready-to-run chmod command. It works in both directions, so you can decode a mode like 640 by setting the boxes. The page starts at the common value 755.",
+  "steps": [
+    {
+      "title": "Set the owner permissions",
+      "text": "Use the first row of the grid for the user who owns the file. Read lets them see content, write lets them change it, and execute lets them run it as a program."
+    },
+    {
+      "title": "Set group and others",
+      "text": "The second row applies to members of the file's group, and the third applies to every other account on the system. Give these only what they truly need."
+    },
+    {
+      "title": "Read the three outputs",
+      "text": "The octal notation shows three digits, the symbolic notation shows nine letters with a leading dash for a regular file, and the sample command combines the number with a file name."
+    },
+    {
+      "title": "Copy the command",
+      "text": "Use the copy button and paste the command into your terminal after replacing the example file name with your own path."
+    }
+  ],
+  "details": [
+    {
+      "heading": "How the digits are built",
+      "text": "Each permission has a value: read is 4, write is 2 and execute is 1. Add the ones that are allowed to get one digit per class. Read plus write plus execute makes 7, read plus execute makes 5, and read alone makes 4.\n\nThe three digits are written in the order owner, group, others. So 755 gives the owner everything and gives the others the right to read and run."
+    },
+    {
+      "heading": "Values you meet most often",
+      "text": "644 is typical for ordinary files: the owner edits, everyone reads. 755 suits programs and folders. 600 keeps a file private to its owner, as an SSH private key requires. 777 gives every account full control and is nearly always a mistake.\n\nWhen something fails with a permission error, widening the mode to 777 hides the cause and opens a security hole. Find the real owner problem instead."
+    },
+    {
+      "heading": "Files compared with directories",
+      "text": "On a directory, read permits listing the names, write permits adding or removing entries, and execute permits entering it and reaching the items inside. A folder without execute is therefore unusable even if it is readable.\n\nSpecial bits, setuid, setgid and the sticky bit, add a fourth leading digit. They are outside what this calculator sets."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What does chmod 755 mean?",
+      "a": "The owner can read, write and execute; the group and all other users can read and execute but not change the file. It is the usual choice for scripts, programs and public directories. In symbolic form it appears as rwxr-xr-x."
+    },
+    {
+      "q": "Why is 777 considered dangerous?",
+      "a": "It lets every account on the machine modify and run the file. On a shared server or a web host, another user or a hijacked process could replace it with malicious content. Grant only the access that is needed, and fix ownership instead."
+    },
+    {
+      "q": "What is the difference between octal and symbolic notation?",
+      "a": "They describe the same permissions. Octal packs them into three digits, for example 640, while symbolic spells out nine letters, such as rw-r-----. Command-line chmod accepts both, and the calculator shows them side by side."
+    },
+    {
+      "q": "Does the calculator apply the change to my files?",
+      "a": "No. It only computes the numbers and the command text in your browser. You run the command yourself in a terminal on your own system, and nothing from this page touches your files."
+    },
+    {
+      "q": "Are setuid, setgid and sticky bits covered?",
+      "a": "No. The tool handles the nine standard read, write and execute bits. Special bits need a fourth digit in front, such as 4755 for setuid or 1777 for a sticky shared folder, which you would add by hand."
+    }
+  ],
+  "related": [
+    "crontab-generator",
+    "regex-tester",
+    "docker-run-to-docker-compose-converter"
+  ]
+}

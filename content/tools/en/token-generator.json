@@ -1,0 +1,58 @@
+{
+  "intro": "Make a random string of 1 to 512 characters from the character groups you tick: uppercase letters, lowercase letters, digits and punctuation. It suits API keys, session secrets, invite codes and test data. The string is drawn in your browser from the system's secure random source and appears as soon as you change a setting.",
+  "steps": [
+    {
+      "title": "Choose the length",
+      "text": "Move the length control anywhere from 1 to 512. It starts at 64, which is plenty for an API secret. Shorter values fit human-typed codes."
+    },
+    {
+      "title": "Tick the character groups",
+      "text": "Uppercase, lowercase and digits are on at the start; punctuation is off. Switch off any group your destination rejects, since some config files and URLs dislike symbols."
+    },
+    {
+      "title": "Read the token and copy it",
+      "text": "A fresh token shows up each time a setting changes. Press the copy button to put it on the clipboard, or press refresh for a different token with the same settings."
+    },
+    {
+      "title": "Store it somewhere private",
+      "text": "Paste the value straight into your secrets manager or environment file. Avoid sending it through chat or email, where copies linger."
+    }
+  ],
+  "details": [
+    {
+      "heading": "How much randomness a token carries",
+      "text": "Each character adds a fixed amount of unpredictability, and it depends on how many symbols could have been picked. Letters and digits together give 62 possibilities per position, about 5.95 bits each. A 32-character token therefore holds roughly 190 bits, and the default 64 characters hold about 380.\n\nAdding punctuation widens the pool, so a shorter token can reach the same strength. Dropping a group does the opposite, which you can offset by adding length."
+    },
+    {
+      "heading": "Why the source of randomness matters",
+      "text": "Tokens guard access, so an attacker must not be able to guess them. Ordinary pseudo-random functions in JavaScript are built for speed and can be predicted after observing some outputs. This page asks the browser's cryptographic generator for its numbers instead, and it discards values that would favour some characters over others, so every allowed character is equally likely."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How long should an API token be?",
+      "a": "For machine-to-machine secrets, 32 characters drawn from letters and digits already give about 190 bits, far beyond any guessing attack. Using 40 to 64 adds comfortable margin and costs nothing. Codes that people must type by hand can be much shorter if they expire quickly."
+    },
+    {
+      "q": "Can two people ever get the same token?",
+      "a": "In theory yes, in practice no. With 64 characters from a 62-symbol pool there are more possible tokens than atoms on Earth, so the chance of a repeat is negligible. Even a 16-character token has about 95 bits of space."
+    },
+    {
+      "q": "Is a token the same thing as a password?",
+      "a": "They overlap, but the purpose differs. A password is something a person remembers and types, while a token is a machine-held secret. Tokens can be long and unreadable. For human logins, use the password generator, which has options tuned for that."
+    },
+    {
+      "q": "Which symbols does the punctuation option add?",
+      "a": "A set of common marks such as dots, commas, slashes, quotes, brackets, at signs and plus signs. Some of these need escaping inside shell commands, JSON strings or URLs, so keep punctuation off when the token will travel through such places."
+    },
+    {
+      "q": "Are the generated tokens saved or logged?",
+      "a": "No. The random values are produced by code running in your own browser tab and are never submitted to a server. Close the tab and nothing remains, so copy the token first."
+    }
+  ],
+  "related": [
+    "password-generator",
+    "uuid-generator",
+    "hmac-generator"
+  ]
+}

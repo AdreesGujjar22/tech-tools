@@ -1,0 +1,62 @@
+{
+  "intro": "Turn a password into a bcrypt hash with a cost factor from 4 to 14, or paste a stored hash and a candidate password to test whether they belong together. Bcrypt is deliberately slow, which is what makes stolen password databases hard to crack. Both actions run in your browser tab.",
+  "steps": [
+    {
+      "title": "Type the text to hash",
+      "text": "Enter a password or any test string in the left panel. The hash appears as you type, and an empty field produces no output."
+    },
+    {
+      "title": "Select the cost rounds",
+      "text": "The dropdown runs from 4 to 14. Each extra step doubles the work. A higher number protects better but makes each page update slower, so test the speed on your own device."
+    },
+    {
+      "title": "Copy the hash",
+      "text": "The result starts with a marker such as $2a$ followed by the round count, a salt and the hash itself. Use the copy button and store the whole string in your database."
+    },
+    {
+      "title": "Verify a hash",
+      "text": "In the right panel enter a password and a stored hash. The page tells you whether they match, which is handy for debugging a failed login."
+    }
+  ],
+  "details": [
+    {
+      "heading": "Why bcrypt is slow on purpose",
+      "text": "General hashes such as SHA-256 are built to be quick, which helps attackers who can try billions of guesses per second on graphics cards. Bcrypt repeats an expensive key setup step many times, and the cost factor sets the repetition count as a power of two.\n\nRaising the cost by one doubles the time for you and for an attacker alike. A common practice is to choose the highest value your login page can bear without a noticeable delay, then raise it as hardware improves."
+    },
+    {
+      "heading": "What is inside the hash string",
+      "text": "A bcrypt result carries everything needed to check it later. The prefix names the version, the next two digits give the cost, then comes a 22-character random salt and the 31-character hash. The salt is new for every call, so hashing the same password twice produces different strings.\n\nThat is why you cannot compare two hashes directly. You must feed the password and the stored string to a verify function, as the right-hand panel does."
+    },
+    {
+      "heading": "Limits to be aware of",
+      "text": "Bcrypt reads at most the first 72 bytes of a password and ignores the remainder. Very long passphrases, or text with many multi-byte characters, can hit that ceiling. Some teams pre-hash long input; others switch to Argon2 for new projects."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Which number of rounds should I choose?",
+      "a": "Many guides suggest 10 to 12 for web logins today. Pick the largest value that keeps a single check comfortably under a few hundred milliseconds on your production servers, then review it every year or two."
+    },
+    {
+      "q": "Why do I get a different hash every time for the same password?",
+      "a": "Each run creates a fresh random salt and stores it inside the result. Different salts give different strings, yet each one still verifies against the original password. Use the verify panel to prove it."
+    },
+    {
+      "q": "Is my password sent to a server for hashing?",
+      "a": "No. The hashing uses a JavaScript bcrypt library that runs in the page, so the text never leaves your device. Still, use throwaway test strings and not your real account passwords."
+    },
+    {
+      "q": "Can a bcrypt hash be reversed?",
+      "a": "No, it is one-way. Attackers can only guess candidate passwords and hash each one. Strong, unique passwords and a high cost factor make that guessing impractical."
+    },
+    {
+      "q": "Why does the page slow down at high rounds?",
+      "a": "Each increase doubles the computation, and the hash is recalculated while you type. Round 14 takes many times longer than round 10. Lower the setting while testing, then choose your final cost for production."
+    }
+  ],
+  "related": [
+    "password-generator",
+    "hash-text",
+    "password-strength-analyser"
+  ]
+}

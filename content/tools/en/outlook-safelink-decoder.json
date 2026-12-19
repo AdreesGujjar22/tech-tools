@@ -1,0 +1,70 @@
+{
+  "intro": "Paste a long Outlook SafeLink address and get the real destination back. Microsoft 365 rewrites links in email so they pass through safelinks.protection.outlook.com for scanning. This tool reads the url parameter and shows the original address, so you can see where a link really goes before you click it.",
+  "steps": [
+    {
+      "title": "Copy the link from the email",
+      "text": "Right-click the link in Outlook and copy its address. It will start with a regional host such as nam02.safelinks.protection.outlook.com and contain a very long query."
+    },
+    {
+      "title": "Paste it into the input",
+      "text": "The decoder checks that the host belongs to the SafeLinks service. Links with any other host are refused, which prevents confusing results from lookalike addresses."
+    },
+    {
+      "title": "Read the original address",
+      "text": "The destination appears in the output exactly as the sender wrote it, including any percent-encoded characters that were part of the real address."
+    },
+    {
+      "title": "Decide before you open",
+      "text": "Check the domain name carefully, then copy the clean address if you need it for a ticket or a report. Never enter passwords on a page you reached through an unexpected link."
+    }
+  ],
+  "details": [
+    {
+      "heading": "What SafeLinks does",
+      "text": "When an organisation uses Microsoft Defender for Office 365, URLs in incoming messages are replaced by a long address on a Microsoft host. Clicking it first asks Microsoft to check the destination against its threat data, and then redirects you. The original address travels in the url parameter, together with a data field holding tracking details, a signature and a reserved value."
+    },
+    {
+      "heading": "Why decode it",
+      "text": "The rewritten link hides the real site, so you cannot judge it by eye. People also paste wrapped links into documents and chats, where they look odd, may expire, and can expose internal tenant details. Decoding lets you share the plain link and shows whether the destination is the company you expected, which is the main step in spotting a phishing attempt."
+    },
+    {
+      "heading": "How the decoding works",
+      "text": "The address is read as a URL and the url parameter is extracted, which removes the single layer of encoding that Outlook added. Nothing is decoded a second time, since that would damage original addresses which themselves contain codes such as %20 for a space or %26 for an ampersand. Links copied from HTML with &amp; between parameters are repaired first."
+    },
+    {
+      "heading": "Limits and safe habits",
+      "text": "The tool does not visit the link and does not judge whether it is safe. It only reveals the address the sender intended. A decoded address can still lead to a harmful site, so check spelling of the domain, be wary of urgent requests, and report doubtful mail to your security team. Only addresses on safelinks.protection.outlook.com are accepted."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Is decoding the link safe?",
+      "a": "Yes. The tool only reads the text of the address and never opens the destination. That is different from clicking the link, which visits the site."
+    },
+    {
+      "q": "Why does it say this is not an Outlook SafeLink?",
+      "a": "The host must end in safelinks.protection.outlook.com. Links from other services, or addresses where that text is part of a longer, different domain, are refused on purpose."
+    },
+    {
+      "q": "Does a decoded link prove the site is safe?",
+      "a": "No. You still have to judge the domain yourself. A harmful page can sit behind a normal looking address, so do not enter credentials unless you trust the site."
+    },
+    {
+      "q": "Why does my decoded address still contain percent codes?",
+      "a": "Those codes were part of the original address, for example %20 for a space in a file name. They are kept so the link still works when you paste it in a browser."
+    },
+    {
+      "q": "What is in the other parts of the long link?",
+      "a": "The data and sdata fields hold tracking details and a signature that Microsoft uses to validate the click. The reserved field is unused. Only the url parameter contains the destination."
+    },
+    {
+      "q": "Is the link I paste uploaded for scanning?",
+      "a": "The address is parsed in your tab and nothing is sent to Microsoft or to this site, so pasting an internal link does not reveal it to anyone."
+    }
+  ],
+  "related": [
+    "url-parser",
+    "url-encoder-decoder",
+    "user-agent-parser"
+  ]
+}

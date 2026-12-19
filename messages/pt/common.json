@@ -17,6 +17,7 @@
       "downloadFile": "Baixar Arquivo",
       "getStarted": "Começar",
       "learnMore": "Saiba Mais",
+      "loading": "Carregando…",
       "new": "Novo",
       "open": "Abrir",
       "process": "Processar",
@@ -89,6 +90,37 @@
       "help": "Ajuda FAQ"
     }
   },
+  "ErrorPage": {
+    "badge": "Algo deu errado",
+    "title": "Não foi possível carregar esta página",
+    "description": "A ferramenta encontrou um problema inesperado. Tente novamente ou volte à página inicial e escolha outra ferramenta.",
+    "retry": "Tentar novamente",
+    "home": "Ir para a página inicial"
+  },
+  "NotFound": {
+    "title": "Página Não Encontrada",
+    "description": "Desculpe, a página que você procura não existe ou foi movida. Vamos levar você de volta ao caminho certo.",
+    "backHome": "Voltar ao Início",
+    "goHome": "Ir para o Início",
+    "goBack": "Voltar",
+    "goToTools": "Ir para as Ferramentas",
+    "exploreTools": "Explore Nossas Ferramentas",
+    "imageTools": "Ferramentas de Imagem",
+    "pdfTools": "Ferramentas de PDF",
+    "allTools": "Todas as Ferramentas"
+  },
+  "Consent": {
+    "title": "Suas escolhas de privacidade",
+    "text": "Usamos o Google Analytics para entender quais ferramentas são usadas. Os cookies de análise só são gravados se você aceitar.",
+    "accept": "Aceitar análise",
+    "reject": "Recusar",
+    "settings": "Escolhas de privacidade"
+  },
+  "ToolContent": {
+    "howTo": "Como usar {tool}",
+    "faq": "Perguntas frequentes",
+    "related": "Ferramentas relacionadas"
+  },
   "Footer": {
     "description": "Ferramentas online rápidas, seguras e modernas para desenvolvedores e criadores. Processamento 100% no seu navegador.",
     "aboutUs": "Sobre Nós",
@@ -106,6 +138,7 @@
     "termsConditions": "Termos e Condições",
     "social": {
       "github": "GitHub",
+      "linkedin": "LinkedIn",
       "twitter": "Twitter",
       "website": "Site"
     }
@@ -120,6 +153,7 @@
     "title": "Todas as Suas Ferramentas Tecnológicas Essenciais em Um Só Lugar",
     "description": "Ferramentas online rápidas, gratuitas e modernas para desenvolvedores, estudantes e criadores. Tudo projetado para velocidade e simplicidade.",
     "startTools": "Começar",
+    "aboutLink": "Sobre o Tech Tools",
     "intro": "Geradores de QR, testes de velocidade, conversores de imagem, seletores de cor e ferramentas para desenvolvedores — tudo no seu navegador, com segurança.",
     "previewAlt": "Prévia do código QR gerado com TechTools",
     "encoded": "Criptografado com AES-256",

@@ -28,8 +28,9 @@ export function validateIban(raw: string) {
   if (bbanRules[country] && !bbanRules[country].test(bban)) errors.push("Wrong BBAN format");
   if (!/^\d{2}$/.test(checkDigits)) errors.push("Checksum is not a number");
   if (!errors.some((error) => ["Invalid IBAN format", "No IBAN country", "Wrong IBAN length", "Wrong BBAN format", "Checksum is not a number"].includes(error))) {
+    // ISO 7064 mod 97-10: letters become two digits (A=10 ... Z=35), so each character is read as one or two digits.
     let remainder = 0;
-    for (const char of `${bban}${country}${checkDigits}`) { const value = /[A-Z]/.test(char) ? char.charCodeAt(0) - 55 : Number(char); remainder = (remainder * 10 + value) % 97; }
+    for (const char of `${bban}${country}${checkDigits}`) { const digits = /[A-Z]/.test(char) ? String(char.charCodeAt(0) - 55) : char; for (const digit of digits) remainder = (remainder * 10 + Number(digit)) % 97; }
     if (remainder !== 1) errors.push("Wrong IBAN checksum");
   }
   const bankLength = bankIdentifierLength[country] || 0;

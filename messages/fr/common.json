@@ -17,6 +17,7 @@
       "downloadFile": "Télécharger le Fichier",
       "getStarted": "Commencer",
       "learnMore": "En Savoir Plus",
+      "loading": "Chargement…",
       "new": "Nouveau",
       "open": "Ouvrir",
       "process": "Traiter",
@@ -115,6 +116,18 @@
     "signIn": "Se Connecter",
     "signOut": "Se Déconnecter"
   },
+  "Consent": {
+    "title": "Vos choix de confidentialité",
+    "text": "Nous utilisons Google Analytics pour savoir quels outils sont utilisés. Les cookies de mesure d’audience ne sont déposés que si vous acceptez.",
+    "accept": "Accepter la mesure d’audience",
+    "reject": "Refuser",
+    "settings": "Choix de confidentialité"
+  },
+  "ToolContent": {
+    "howTo": "Comment utiliser {tool}",
+    "faq": "Questions fréquentes",
+    "related": "Outils associés"
+  },
   "Footer": {
     "description": "Des outils en ligne rapides, sécurisés et modernes pour les développeurs, créateurs et tâches numériques quotidiennes. Entièrement isolés dans le contexte de votre navigateur pour une confidentialité optimale.",
     "aboutUs": "À Propos",
@@ -132,6 +145,7 @@
     "termsConditions": "Conditions Générales",
     "social": {
       "github": "GitHub",
+      "linkedin": "LinkedIn",
       "twitter": "Twitter",
       "website": "Site Web"
     }
@@ -146,6 +160,7 @@
     "title": "Tous Vos Outils Technologiques Essentiels au Même Endroit",
     "description": "Des outils en ligne rapides, gratuits et modernes pour les développeurs, étudiants et créateurs. Tout est conçu pour la rapidité et la simplicité.",
     "startTools": "Commencer",
+    "aboutLink": "À propos de Tech Tools",
     "intro": "Générateurs de QR, tests de vitesse, convertisseurs d'image, sélecteurs de couleurs, outils pour développeurs — tout dans votre navigateur, en toute sécurité.",
     "previewAlt": "Aperçu du code QR généré avec TechTools",
     "encoded": "Chiffré en AES-256",
@@ -384,7 +399,7 @@
       },
       "contact": {
         "question": "Comment puis-je contacter le support technique ?",
-        "answer": "Utilisez simplement notre page de formulaire de contact ou écrivez directement à support@techtools.dev pour de l'aide concernant des opérations en masse, des licences API ou pour signaler des bugs."
+        "answer": "Utilisez simplement notre page de formulaire de contact ou écrivez directement à support@ilovetechtools.com pour de l'aide concernant des opérations en masse, des licences API ou pour signaler des bugs."
       }
     }
   },
@@ -458,6 +473,13 @@
         }
       }
     }
+  },
+  "ErrorPage": {
+    "badge": "Un problème est survenu",
+    "title": "Impossible de charger cette page",
+    "description": "L’outil a rencontré un problème inattendu. Réessayez ou revenez à l’accueil pour choisir un autre outil.",
+    "retry": "Réessayer",
+    "home": "Retour à l’accueil"
   },
   "NotFound": {
     "title": "Page Introuvable",

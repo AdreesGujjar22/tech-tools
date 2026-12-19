@@ -2,7 +2,6 @@
 
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import SEO from "@/components/SEO";
 import { Shield, Lock, Eye, Server, RefreshCw } from "lucide-react";
 import { useTranslations } from "next-intl";
 import FaqSection from "@/components/FaqSection";
@@ -13,11 +12,6 @@ export default function Privacy() {
   const faqs = getFaqsForRoute("unknown-slug");
   return (
     <div className="min-h-screen bg-transparent text-foreground">
-      <SEO
-        title={t("meta.title")}
-        description={t("meta.description")}
-        keywords={t("meta.keywords")}
-      />
 
       <main className="pt-32 pb-20 px-6">
         <div className="max-w-[800px] mx-auto space-y-8">

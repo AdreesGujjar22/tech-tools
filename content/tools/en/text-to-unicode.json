@@ -1,0 +1,70 @@
+{
+  "intro": "See the Unicode code point behind every character, or turn code points back into text. Output comes as U+0041 notation or as escape sequences such as \\u00E9 and \\u{1F600} that you can paste straight into JavaScript, JSON or CSS. Pairs of surrogates are understood when decoding.",
+  "steps": [
+    {
+      "title": "Enter some text",
+      "text": "Type or paste characters into the input. It can mix letters, accents, symbols and emoji, and each character is handled as a whole even when it needs two UTF-16 units."
+    },
+    {
+      "title": "Choose the notation",
+      "text": "Pick code point format for readable U+ values, which suit documentation and bug reports, or escape format for strings you will place into source code and JSON files."
+    },
+    {
+      "title": "Decode when you need it",
+      "text": "Paste a mix of U+1F600, \\u0041 and \\u{1F600} tokens into the reverse box. Each recognised token becomes its character, while text around the tokens stays as written."
+    },
+    {
+      "title": "Copy the answer",
+      "text": "Use the copy button for the output. Values that cannot be real characters, such as a lone surrogate, stay as typed so you can see which token was rejected."
+    }
+  ],
+  "details": [
+    {
+      "heading": "Code points and characters",
+      "text": "Unicode gives every character a number, called a code point, usually written in hexadecimal with a U+ prefix. Capital A is U+0041, the e with an acute accent is U+00E9, and the grinning face emoji is U+1F600. The standard defines numbers up to U+10FFFF, which is just over a million possible slots. A code point is an identity, not a storage format, so UTF-8 and UTF-16 each store it in their own way."
+    },
+    {
+      "heading": "Escape sequences by language",
+      "text": "JavaScript, JSON and Java write a four-digit escape as \\u00E9. Characters above U+FFFF need either a surrogate pair of two escapes or the braced form \\u{1F600}, which modern JavaScript, Rust and Python-style syntaxes accept. JSON has no braced form, so for JSON an emoji must be written as the pair. This tool decodes both styles, and it joins a pair of escapes (the values D83D and DE00 for the grinning face) back into one character."
+    },
+    {
+      "heading": "Why one symbol can be several code points",
+      "text": "Some characters you see are built from more than one code point. An e with an accent can be a single precomposed value or the letter e followed by a combining accent. Flags use two regional indicator letters, and many emoji join several others with an invisible joiner, U+200D. The list this tool prints shows every piece, which is exactly what you need when two strings look equal but compare as different."
+    },
+    {
+      "heading": "Spotting invisible characters",
+      "text": "Zero-width spaces, byte order marks and non-breaking spaces cause surprising bugs in code, URLs and spreadsheets. Paste the suspicious text and look for values like U+200B, U+FEFF or U+00A0. Anything printed there that you did not type is the culprit, and you can remove it in your editor by searching for the matching escape."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the difference between U+1F600 and \\u{1F600}?",
+      "a": "They describe the same character. U+1F600 is the standard notation used when writing about Unicode, while \\u{1F600} is the escape form that source code in JavaScript and several other languages accepts."
+    },
+    {
+      "q": "Why does an emoji appear as two escapes in some outputs?",
+      "a": "JSON and older JavaScript store characters above U+FFFF as a surrogate pair, two sixteen-bit escapes in a row. The decoder here recognises such a pair and returns a single emoji."
+    },
+    {
+      "q": "Can I convert a whole paragraph?",
+      "a": "Yes. Each character is listed in order with a space between values, so long text simply produces a long list. Line breaks appear as U+000A and tabs as U+0009."
+    },
+    {
+      "q": "What happens with an invalid code point?",
+      "a": "Numbers above U+10FFFF and lone surrogate values are not characters, so the decoder leaves those tokens exactly as you typed them rather than inventing a symbol."
+    },
+    {
+      "q": "Will it show combining accents separately?",
+      "a": "Yes, every code point is listed on its own. A letter with a combining mark gives two entries, which helps you see whether text is in composed or decomposed form."
+    },
+    {
+      "q": "Is my text sent to a server for lookup?",
+      "a": "No lookup table is needed on a server, because JavaScript in your browser already knows every code point. The text stays in the tab and nothing is transmitted."
+    }
+  ],
+  "related": [
+    "text-to-binary",
+    "html-entities",
+    "string-obfuscator"
+  ]
+}

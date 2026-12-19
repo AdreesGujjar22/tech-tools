@@ -1,0 +1,62 @@
+{
+  "intro": "Drop in any file to get its Base64 data URI, or paste a Base64 string to turn it back into a file you can download. The page guesses the type from the data URI header, keeps the original file name, and handles pictures, PDFs, fonts and anything else. Nothing is uploaded, so private documents stay on your device.",
+  "steps": [
+    {
+      "title": "Choose a file",
+      "text": "Drag a file onto the drop area or click it to browse. The Base64 text appears in the box straight away, starting with a header that names the file type."
+    },
+    {
+      "title": "Copy the encoded text",
+      "text": "Use the copy button to place the whole data URI on your clipboard. Paste it into CSS, an HTML image tag, a JSON field or an email template."
+    },
+    {
+      "title": "Or paste Base64 to decode",
+      "text": "Paste either a full data URI or a bare Base64 payload into the box. Line breaks are tolerated, which helps with text copied from emails or certificates."
+    },
+    {
+      "title": "Download the file",
+      "text": "Press the download button to save the decoded file. The name comes from the earlier upload when there was one, and a bare payload falls back to a generic name with a .bin ending."
+    }
+  ],
+  "details": [
+    {
+      "heading": "When embedding a file makes sense",
+      "text": "A data URI places the file bytes directly inside a page or stylesheet, which saves one network request. That helps for tiny icons, a logo in an HTML email, or a font used by a single component.\n\nFor anything larger than a few kilobytes it backfires. Base64 inflates data by about a third, the text cannot be cached apart from the page that contains it, and browsers must decode it before showing it. Keep big images as ordinary files."
+    },
+    {
+      "heading": "Anatomy of a data URI",
+      "text": "The text begins with the word data, a colon, the media type such as image/png, a semicolon and the word base64, then a comma and the payload. The media type tells the browser how to treat the bytes.\n\nWhen you paste only the payload, no type is known. The page then uses the generic octet-stream type, and the extension box is how you tell it what ending the downloaded file should have."
+    },
+    {
+      "heading": "Spotting a bad payload",
+      "text": "A valid payload contains only letters, digits, plus, slash and up to two trailing equals signs. A length that leaves one stray character at the end is impossible. If you see the invalid-data message, look for spaces inside the text, a truncated copy, or characters from the URL-safe alphabet."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Is there a file size limit?",
+      "a": "The page sets no limit of its own, but everything sits in your browser's memory. Files of several megabytes work on most computers, while very large ones can slow or freeze the tab, because the encoded text is a third bigger than the file."
+    },
+    {
+      "q": "Are my files uploaded to a server?",
+      "a": "No. The browser reads the file locally and builds the text on your device. That makes the page suitable for contracts, scans and other documents you would rather not hand to a third party."
+    },
+    {
+      "q": "Why does my decoded file not open?",
+      "a": "The bytes may have been cut off during copying, or the file ending is wrong. Set the extension to the real type, for example pdf or png, before downloading, and make sure the whole string was pasted."
+    },
+    {
+      "q": "What is the difference between this and the Base64 text converter?",
+      "a": "The text converter turns words into Base64 and back, treating them as UTF-8 characters. This page works with raw file bytes and produces data URIs, so use it for images, archives and documents."
+    },
+    {
+      "q": "Can I decode a Base64 image to see it?",
+      "a": "Yes. Paste the data URI, download the file and open it with any viewer. Alternatively, paste the same data URI into your browser address bar, which shows many image and PDF types directly."
+    }
+  ],
+  "related": [
+    "base64-string-converter",
+    "qr-generator",
+    "jwt-parser"
+  ]
+}

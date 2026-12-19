@@ -2,7 +2,8 @@ import React from "react";
 import { notFound } from "next/navigation";
 import { IMAGE_TOOLS } from "@/components/image-tools/toolsData";
 import type { Metadata } from "next";
-import { buildCatalogToolMetadata } from "@/lib/server-locale";
+import { buildCatalogToolMetadata, resolveCatalogCopy } from "@/lib/server-locale";
+import ToolSchema from "@/components/ToolSchema";
 
 const toolLoaders = {
   "compress-image": () => import("@/components/image-tools/CompressImage"),
@@ -60,6 +61,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
   }
 
   const Tool = (await loadTool()).default;
+  const copy = await resolveCatalogCopy("Image", toolId.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase()));
   const isConverter = toolId in converterProps;
   const StandaloneTool = Tool as React.ComponentType;
   const ConverterTool = Tool as React.ComponentType<{
@@ -70,6 +72,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
 
   return (
     <main id="image-tool-workspace" className="min-h-screen bg-white text-[#2D4D35]">
+      <ToolSchema routePath={`/iloveimg/${toolId}`} description={copy.description} />
       <div className="py-8 lg:py-12">
         {isConverter ? (
           <ConverterTool toolId={toolId} {...converterProps[toolId as keyof typeof converterProps]} />

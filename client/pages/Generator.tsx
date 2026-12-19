@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import SEO from "@/components/SEO";
 import FaqSection from "@/components/FaqSection";
 import { getFaqsForRoute } from "@/lib/faq-data";
 import QRCode from "qrcode";
@@ -77,11 +76,6 @@ export default function Generator() {
 
   return (
     <div className="min-h-screen bg-transparent text-foreground">
-      <SEO
-        title={t("title")}
-        description={t("metaDescription")}
-        keywords={t("metaKeywords")}
-      />
 
       <main className="pt-0 pb-20 px-6">
         {/* H1 Header Section */}

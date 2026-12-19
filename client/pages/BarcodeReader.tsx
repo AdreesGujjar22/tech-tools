@@ -2,7 +2,6 @@
 
 import { BrowserMultiFormatReader } from "@zxing/browser";
 import { ChangeEvent, DragEvent, useEffect, useRef, useState } from "react";
-import SEO from "@/components/SEO";
 import { Barcode, Camera, CheckCircle2, Clipboard, Copy, FileImage, ImageUp, LoaderCircle, RotateCcw, ScanLine, Square, Upload, XCircle } from "lucide-react";
 import { useTranslations } from "next-intl";
 
@@ -189,7 +188,6 @@ export default function BarcodeReader() {
 
   return (
     <div className="min-h-screen bg-transparent text-foreground">
-      <SEO title={t("title")} description={t("description")} keywords="QR reader, barcode scanner, scan QR image, webcam barcode scanner" />
       <main className="pt-32 pb-20 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">

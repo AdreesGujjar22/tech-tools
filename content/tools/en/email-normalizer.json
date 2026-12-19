@@ -1,0 +1,70 @@
+{
+  "intro": "Turn many spellings of an email address into one canonical form. Paste one address per line to remove plus tags, strip dots from Gmail names, fold googlemail.com into gmail.com and lower-case the domain. Each result also shows the provider and whether the domain is a known disposable service.",
+  "steps": [
+    {
+      "title": "Paste the addresses",
+      "text": "Put one email address on each line. Leading and trailing spaces are removed, and empty lines are skipped."
+    },
+    {
+      "title": "Read the normalised address",
+      "text": "Each line shows the cleaned address, plus its local part, domain and provider. Lines that are not valid addresses are marked as invalid so you can find them."
+    },
+    {
+      "title": "Check the disposable flag",
+      "text": "A yes in the disposable column means the domain belongs to a temporary mailbox service, which is a common sign of throwaway sign-ups."
+    },
+    {
+      "title": "Copy the cleaned list",
+      "text": "Use the copy button for any row. Compare normalised forms when you look for duplicate accounts, but keep the original text for sending mail."
+    }
+  ],
+  "details": [
+    {
+      "heading": "Plus tags and dots",
+      "text": "Gmail ignores everything after a plus sign in the local part and ignores all dots, so john.doe+shop@gmail.com, johndoe@gmail.com and j.o.h.n.d.o.e@gmail.com reach the same inbox. The addresses googlemail.com and gmail.com are also the same mailbox. Outlook, Hotmail, Live and MSN support plus tags but treat dots as significant, so only the tag is removed for them."
+    },
+    {
+      "heading": "Why providers are treated differently",
+      "text": "There is no universal rule. The email standard says the local part is case-sensitive and every character matters, and most providers choose their own behaviour. Yahoo, for instance, uses a different mechanism for disposable addresses and does not ignore plus tags, so its addresses are left as typed. For an unknown domain the tool changes only the case of the domain, which is always safe."
+    },
+    {
+      "heading": "Good uses and bad uses",
+      "text": "Normalising helps to spot one person signing up many times with variations of one address, and to clean a mailing list before an import. It is a bad idea to send mail to the normalised address in place of the original, because the user chose that spelling, and a plus tag often drives their own filters. Store both: the address as entered, and the normalised copy for lookups."
+    },
+    {
+      "heading": "Validation is deliberately modest",
+      "text": "The tool requires one at sign, a local part without spaces and a domain with at least one dot and no empty parts. It does not check that the domain has a mail server, and it will accept unusual but legal addresses. For a real verification, send a message with a confirmation link, which is the only proof that someone can read the mailbox."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Are john.doe@gmail.com and johndoe@gmail.com the same?",
+      "a": "Yes, Gmail removes dots from the part before the at sign when delivering mail, so both reach one inbox. The normaliser reflects this by dropping the dots for Gmail and Googlemail addresses."
+    },
+    {
+      "q": "Why are plus tags removed?",
+      "a": "A tag such as +news only sorts mail into labels for the recipient, and the message still arrives at the base address. Removing it lets you recognise repeat sign-ups from one person."
+    },
+    {
+      "q": "Why is my Yahoo address unchanged?",
+      "a": "Yahoo does not treat plus signs as tags, so removing one could produce a different, wrong address. For providers whose rules are not known to be safe, only the domain is lower-cased."
+    },
+    {
+      "q": "What counts as a disposable email?",
+      "a": "Domains of services that hand out short-lived inboxes, such as mailinator.com, are flagged from a built-in list. The list is not complete, so a no does not guarantee a permanent address."
+    },
+    {
+      "q": "Can I use the result to send emails?",
+      "a": "Send to the address the person gave you. The normalised version is meant for comparing and de-duplicating, since it may drop parts the user purposely typed."
+    },
+    {
+      "q": "Are my addresses uploaded when I paste a list?",
+      "a": "No upload takes place. The cleaning is done by a script in the tab, so a customer list pasted here is not transmitted and is gone when you close the page."
+    }
+  ],
+  "related": [
+    "iban-validator",
+    "case-converter",
+    "regex-tester"
+  ]
+}

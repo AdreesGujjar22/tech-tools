@@ -1,0 +1,62 @@
+{
+  "intro": "Compute a keyed hash of a message with a secret you supply. Choose SHA-256, SHA-512, SHA-384, SHA-1 or MD5 and get the result as hexadecimal or Base64. It is the same calculation webhook providers use to sign requests, so you can reproduce a signature and see why yours differs.",
+  "steps": [
+    {
+      "title": "Enter the message",
+      "text": "Type or paste the exact text that was signed. Every character counts, including line breaks and trailing spaces, because one changed byte gives a completely different result."
+    },
+    {
+      "title": "Enter the secret key",
+      "text": "The key field is required. Use the shared secret from your provider's dashboard. Text is read as UTF-8, so the bytes match what most server libraries use."
+    },
+    {
+      "title": "Pick the algorithm and output format",
+      "text": "SHA-256 is the usual choice for webhooks. Select Hexadecimal or Base64 to match the way your service prints its signature."
+    },
+    {
+      "title": "Generate and compare",
+      "text": "Press the generate button and compare the output with the value you received. If they differ, recheck the message bytes and the key before blaming the algorithm."
+    }
+  ],
+  "details": [
+    {
+      "heading": "What a keyed hash proves",
+      "text": "A plain hash only shows that data has not changed if you trust where the hash came from. An HMAC mixes in a secret, so only someone who knows the key can produce the matching value. A receiver recalculates it and compares. A match shows that the sender held the key and that the message was not altered on the way.\n\nThe key is never sent along with the message, which is what separates an HMAC from simply attaching a checksum."
+    },
+    {
+      "heading": "Why signatures often fail to match",
+      "text": "Nearly every mismatch comes from the input and not the maths. The provider may sign the raw request body while your framework hands you re-serialised JSON with different spacing. Some schemes sign a timestamp plus a dot plus the body. Others ask you to decode the key from hex first.\n\nTry the simplest form here, then adjust until your output equals the reference value from the provider's documentation."
+    },
+    {
+      "heading": "Choosing an algorithm",
+      "text": "SHA-256 and the stronger SHA-2 sizes remain sound for message authentication. MD5 and SHA-1 are listed because older integrations still use them. HMAC construction is less vulnerable to the collision attacks that broke those hashes, yet new systems should still choose SHA-256 or better."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the difference between HMAC and a normal hash?",
+      "a": "A normal hash takes only data, so anyone can recompute it. An HMAC also takes a secret key, so only holders of that key can produce or check the value. That is what makes it useful for proving a message came from a trusted sender."
+    },
+    {
+      "q": "Does my secret key leave the browser?",
+      "a": "No. The calculation runs in the page with code that stays on your device, and neither the key nor the message is submitted anywhere. Even so, avoid entering live production secrets on any shared or borrowed computer."
+    },
+    {
+      "q": "Why is a key required?",
+      "a": "With an empty key the result would be a poorly protected checksum. The tool therefore refuses to run until you enter a key, and shows an error message if you try."
+    },
+    {
+      "q": "Which output format should I choose, hex or Base64?",
+      "a": "Choose whichever your counterpart prints. Both carry identical information. Hexadecimal is twice as long as the raw bytes and is common in GitHub-style webhooks, while Base64 is shorter and often appears in HTTP headers."
+    },
+    {
+      "q": "Is HMAC-MD5 still acceptable?",
+      "a": "It is not known to be broken for authentication, but it is outdated and gets flagged by security audits. Keep it only to talk to legacy systems that demand it, and use SHA-256 for anything you control."
+    }
+  ],
+  "related": [
+    "hash-text",
+    "jwt-parser",
+    "token-generator"
+  ]
+}

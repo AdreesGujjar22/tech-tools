@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import SEO from "@/components/SEO";
 import { useTranslations } from "next-intl";
 import { Copy, Search, Sparkles, Check, Heart, Smile, TrendingUp, Activity, Utensils, Lightbulb, Trophy, Rocket, Flag, Hash } from "lucide-react";
 
@@ -188,11 +187,6 @@ export default function EmojiPicker() {
 
   return (
     <div className="min-h-screen bg-transparent text-foreground">
-      <SEO
-        title={t("title")}
-        description={t("description")}
-        keywords="emoji picker, emoji copier, emoji search, emojis, emoticons"
-      />
 
       <main className="pt-32 pb-20 px-6">
         <div className="max-w-[1280px] mx-auto">
@@ -200,7 +194,7 @@ export default function EmojiPicker() {
           <div className="mb-12 text-center max-w-2xl mx-auto space-y-4">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[rgba(76,215,246,0.15)] bg-white">
               <Sparkles className="w-4 h-4 text-[#10A968]" />
-              <span className="text-[#10A968] text-xs font-semibold tracking-wider uppercase">{t("premium")}</span>
+              <span className="text-[#10A968] text-xs font-semibold tracking-wider uppercase">{t("badge")}</span>
             </div>
             <h1 className="text-4xl lg:text-5xl font-bold leading-tight gradient-text">
               {t("title")}

@@ -1,13 +1,8 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import ToolLoadingFallback from "@/components/ToolLoadingFallback";
+import Bip39Generator from "@/pages/Bip39Generator";
 
-const Bip39Generator = dynamic(() => import("@/pages/Bip39Generator"), {
-  loading: () => <ToolLoadingFallback />,
-  ssr: false,
-});
-
+// Rendered on the server, so the first HTML has the tool's heading and text.
 export default function Page() {
   return <Bip39Generator />;
 }

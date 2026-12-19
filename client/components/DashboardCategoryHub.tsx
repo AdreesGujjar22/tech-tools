@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Check, Copy, Heart, Search, ChevronRight } from "lucide-react";
 import { Link, useLocation, stripLocalePrefix } from "@/lib/router-compat";
-import SEO from "@/components/SEO";
 import FaqSection from "@/components/FaqSection";
 import { getFaqsForRoute } from "@/lib/faq-data";
 import { dashboardBySlug } from "@/lib/dashboards-config";
@@ -62,13 +61,6 @@ export default function DashboardCategoryHub({ slug }: { slug: string }) {
 
   return (
     <main className="min-h-screen bg-transparent pb-20 pt-4 text-foreground">
-      <SEO
-        title={t(`${category.titleKey}.title`)}
-        description={t(`${category.titleKey}.description`)}
-        keywords={`${category.titleKey} tools dashboard, developer utilities`}
-        categoryName={category.title}
-        isDashboard={true}
-      />
 
       {/* Header Section */}
       <section className="border-b border-[#C5DCC9] bg-gradient-to-b from-[#F0F7F0] via-white to-transparent px-6 py-16">

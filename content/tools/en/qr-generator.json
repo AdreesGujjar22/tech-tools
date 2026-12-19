@@ -1,0 +1,62 @@
+{
+  "intro": "Create a QR code for a web address, plain text, an email address or any short message, then style it with your own colours and download it as a PNG image. A live preview updates while you type, and size and border controls let you prepare codes for screens, stickers or print.",
+  "steps": [
+    {
+      "title": "Enter the content",
+      "text": "Type or paste a link or text into the content box. Shorter content gives a simpler pattern that scans more reliably from far away."
+    },
+    {
+      "title": "Set the colours",
+      "text": "Choose a foreground and a background colour. Keep the code dark on a light background, because scanners look for strong contrast."
+    },
+    {
+      "title": "Adjust size and border",
+      "text": "The size slider runs from 120 to 800 pixels. The quiet-zone slider adds a blank edge of 0 to 10 modules around the code, which scanners need to find it."
+    },
+    {
+      "title": "Download or share",
+      "text": "Press the download button to save a PNG file, or use the share button on devices that support it. Print a test copy and scan it before you commit to a large print run."
+    }
+  ],
+  "details": [
+    {
+      "heading": "How much a code can hold",
+      "text": "A QR code stores text as a grid of black and white squares. The more characters you add, the more squares are needed and the denser the grid becomes. Dense codes need more pixels or a bigger printed size to scan well.\n\nA link of around 30 characters makes a coarse pattern that phone cameras read in a flash. A paragraph of text creates a fine grid that suffers from small print sizes and glare."
+    },
+    {
+      "heading": "Static codes never expire",
+      "text": "Everything is written straight into the image. There is no redirect service in the middle, no account, no tracking and no subscription that can lapse. As long as the destination link works, the code works.\n\nThe flip side is that you cannot edit a printed code later. If the address may change, point it at a page you control and update that page instead."
+    },
+    {
+      "heading": "Printing tips",
+      "text": "Leave the blank border in place and do not crop it. Do not invert the colours, as many scanners fail on light patterns over a dark background. For print, export the largest size, which keeps squares sharp, and test with at least two different phones."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Do these QR codes expire?",
+      "a": "No. The content is encoded directly in the picture, with no intermediate server, so the image stays valid indefinitely. Only the destination you encode can go offline."
+    },
+    {
+      "q": "What colours scan reliably?",
+      "a": "A dark foreground on a clearly lighter background. Black on white is safest. Pale colours on white, or inverted light-on-dark codes, often fail on older phones and some scanner apps."
+    },
+    {
+      "q": "What is the quiet zone?",
+      "a": "It is the empty margin around the pattern. Scanners use it to separate the code from its surroundings. Keep at least two modules of border, which is the starting value here."
+    },
+    {
+      "q": "Which size should I download for print?",
+      "a": "Use the largest setting for anything printed, because larger source images stay sharp when scaled. For a screen, 300 pixels is enough. Always scan a printed test."
+    },
+    {
+      "q": "Is the content I enter uploaded?",
+      "a": "No. The image is drawn in your browser from the text you typed, so private links, Wi-Fi details and short notes are not submitted anywhere."
+    }
+  ],
+  "related": [
+    "wifi-qr-code-generator",
+    "url-parser",
+    "url-encoder-decoder"
+  ]
+}

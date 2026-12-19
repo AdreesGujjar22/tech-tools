@@ -1,26 +1,21 @@
 import type { Metadata } from "next";
+import { jsonLd } from "@/lib/json-ld";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import Script from "next/script";
 import { headers } from "next/headers";
 import "@/global.css";
 import Providers from "@/components/Providers";
 import { loadMessages } from "../messages";
+import { getRouteNamespaces } from "@/lib/route-namespaces";
 import { getLocalizedAlternates, getRequestLocale } from "@/lib/server-locale";
+import { buildBreadcrumbTrail } from "@/lib/breadcrumbs";
+import { getSocialLinks } from "@/lib/social-links";
+import { ANALYTICS_ENABLED, CONSENT_KEY, GA_ID } from "@/lib/analytics";
+import { getBlogBySlug } from "@/lib/blog-server";
+import { htmlLangFor, ogLocales as openGraphLocales } from "@/lib/locale-codes";
 
 const BASE_URL =
   (process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXT_PUBLIC_APP_URL || "https://www.ilovetechtools.com").replace(/\/$/, "");
-
-const openGraphLocales = {
-  de: "de_DE",
-  en: "en_US",
-  es: "es_ES",
-  fr: "fr_FR",
-  id: "id_ID",
-  it: "it_IT",
-  nl: "nl_NL",
-  pt: "pt_BR",
-  tr: "tr_TR",
-} as const;
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -40,11 +35,15 @@ export async function generateMetadata(): Promise<Metadata> {
       template: "%s | Tech Tools",
     },
     description: siteMetadata.description,
-    keywords: siteMetadata.keywords,
 
     // <-- 2. Google Search Console Verification added here
     verification: {
       google: "OV20fZCUF7uLzykR-5TucUuS0yktGuZz2D3tRi-2dAg",
+      // Bing Webmaster Tools: set NEXT_PUBLIC_BING_VERIFICATION to the code Bing shows you
+      // (or skip it and import the site from Google Search Console instead).
+      ...(process.env.NEXT_PUBLIC_BING_VERIFICATION
+        ? { other: { "msvalidate.01": process.env.NEXT_PUBLIC_BING_VERIFICATION } }
+        : {}),
     },
 
     icons: {
@@ -86,71 +85,90 @@ export default async function RootLayout({
   children: React.ReactNode;
 }) {
   const locale = await getRequestLocale();
-  const loaded = await loadMessages(locale, ["meta"]);
+  const loaded = await loadMessages(locale, ["meta", "common"]);
   const siteMetadata = (loaded.Metadata as Record<string, { title: string; description: string; keywords: string }>).site;
   const localizedUrl = `${BASE_URL}/${locale}`;
+  // Both blocks share one Organization through its @id, so Google sees a single entity.
+  const organizationId = `${BASE_URL}/#organization`;
   const siteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: siteMetadata.title,
+    "@id": `${localizedUrl}#website`,
+    name: "Tech Tools",
+    alternateName: "ilovetechtools.com",
     description: siteMetadata.description,
     url: localizedUrl,
-    inLanguage: locale,
-    publisher: {
-      "@type": "Organization",
-      name: "Tech Tools",
-      url: BASE_URL,
-      logo: `${BASE_URL}/images/web-logo.png`,
-    },
-    potentialAction: {
-      "@type": "SearchAction",
-      target: {
-        "@type": "EntryPoint",
-        urlTemplate: `${BASE_URL}/${locale}/tools?q={search_term_string}`,
-      },
-      "query-input": "required name=search_term_string",
-    },
+    inLanguage: htmlLangFor(locale),
+    publisher: { "@id": organizationId },
   };
 
+  const sameAs = getSocialLinks().map((item) => item.url);
   const organizationSchema = {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": organizationId,
     name: "Tech Tools",
+    alternateName: "ilovetechtools.com",
     url: BASE_URL,
-    logo: `${BASE_URL}/images/web-logo.png`,
+    logo: {
+      "@type": "ImageObject",
+      url: `${BASE_URL}/images/web-logo.png`,
+      width: 1151,
+      height: 351,
+    },
     description: siteMetadata.description,
+    ...(sameAs.length ? { sameAs } : {}),
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer support",
+      email: "support@ilovetechtools.com",
+      availableLanguage: ["en", "de", "es", "fr", "id", "it", "nl", "pt-BR", "tr"],
+    },
   };
 
-  // Breadcrumb trail built from the current path, so every deep page ships
-  // structured data Google can use in search results.
+  // One BreadcrumbList per page, built here (see client/lib/breadcrumbs.ts).
   const pathname = (await headers()).get("x-pathname") || "/";
-  const crumbs = pathname.split("/").filter(Boolean);
-  const breadcrumbSchema = crumbs.length
+  let blogTitle: string | undefined;
+  if (/^\/blog\/[^/]+$/.test(pathname)) {
+    try {
+      blogTitle = (await getBlogBySlug(pathname.split("/")[2]))?.title;
+    } catch {
+      blogTitle = undefined;
+    }
+  }
+  const crumbs = buildBreadcrumbTrail(pathname, loaded as Record<string, any>, blogTitle);
+  const breadcrumbSchema = crumbs.length > 1
     ? {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: `${BASE_URL}/${locale}/` },
-          ...crumbs.map((segment, index) => ({
-            "@type": "ListItem",
-            position: index + 2,
-            name: segment.replace(/-/g, " ").replace(/\b\w/g, (character) => character.toUpperCase()),
-            item: `${BASE_URL}/${locale}/${crumbs.slice(0, index + 1).join("/")}`,
-          })),
-        ],
+        itemListElement: crumbs.map((crumb, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: crumb.name,
+          item: `${BASE_URL}/${locale}${crumb.path}`,
+        })),
       }
     : null;
 
+  // Load this route's translations on the server so the first HTML already
+  // contains the page text. The key must equal what LocaleProvider computes in
+  // the browser: "<locale>:<path including the language prefix>".
+  const isAdminRoute = pathname === "/admin" || pathname.startsWith("/admin/");
+  const initialMessages = isAdminRoute
+    ? undefined
+    : ((await loadMessages(locale, getRouteNamespaces(pathname))) as Record<string, any>);
+  const initialKey = `${locale}:/${locale}${pathname === "/" ? "" : pathname}`;
+
   return (
-    <html lang={locale} suppressHydrationWarning className={`${jakarta.variable} bg-background`}>
+    <html lang={htmlLangFor(locale)} suppressHydrationWarning className={`${jakarta.variable} bg-background`}>
       <head>
         <link rel="icon" type="image/png" href="/images/fav-icon.png" />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteSchema) }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(siteSchema) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(organizationSchema) }} />
         {breadcrumbSchema ? (
           <script
             type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+            dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbSchema) }}
           />
         ) : null}
         <script
@@ -169,24 +187,35 @@ export default async function RootLayout({
         />
       </head>
       <body suppressHydrationWarning className="bg-background text-foreground font-sans">
-        <Providers>{children}</Providers>
+        <Providers initialMessages={initialMessages} initialKey={initialKey}>
+          {children}
+        </Providers>
 
-        {/* <-- 3. Google Analytics (gtag.js) components added before body close */}
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-KPHLTKW84R"
-          strategy="afterInteractive"
-        />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-
-            gtag('config', 'G-KPHLTKW84R', {
-              page_path: window.location.pathname,
-            });
-          `}
-        </Script>
+        {/* Google Analytics with Consent Mode v2: everything starts "denied"; the visitor's saved
+            choice (see ConsentBanner) is read before the first hit. Page views are sent by
+            AnalyticsPageViews, so the automatic one is switched off. */}
+        {ANALYTICS_ENABLED && (
+          <>
+            <Script id="google-analytics" strategy="afterInteractive">
+              {`
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                var stored = null;
+                try { stored = window.localStorage.getItem(${JSON.stringify(CONSENT_KEY)}); } catch (e) {}
+                gtag('consent', 'default', {
+                  ad_storage: 'denied',
+                  ad_user_data: 'denied',
+                  ad_personalization: 'denied',
+                  analytics_storage: stored === 'granted' ? 'granted' : 'denied',
+                  wait_for_update: 500
+                });
+                gtag('js', new Date());
+                gtag('config', ${JSON.stringify(GA_ID)}, { send_page_view: false });
+              `}
+            </Script>
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
+          </>
+        )}
       </body>
     </html>
   );

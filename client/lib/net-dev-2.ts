@@ -1,14 +1,18 @@
 export type MacDelimiter = ":" | "-" | "." | "";
 export type MacCase = "uppercase" | "lowercase";
 
+// A small built-in sample of well-known manufacturer prefixes (OUIs). The full IEEE registry has tens of thousands.
 const ouiVendors: Record<string, string> = {
   "001C42": "Parallels, Inc.",
   "001B63": "Apple, Inc.",
   "3C5A37": "Google, Inc.",
   "B827EB": "Raspberry Pi Foundation",
-  "DC:A6:32": "Raspberry Pi Foundation",
-  "F0:18:98": "Apple, Inc.",
-  "FC:FB:FB": "Apple, Inc.",
+  "DCA632": "Raspberry Pi Trading Ltd",
+  "E45F01": "Raspberry Pi Trading Ltd",
+  "D83ADD": "Raspberry Pi Trading Ltd",
+  "2CCF67": "Raspberry Pi Trading Ltd",
+  "F01898": "Apple, Inc.",
+  "FCFBFB": "Apple, Inc.",
 };
 
 export function normalizeMac(value: string) {
@@ -26,8 +30,7 @@ export function lookupMacVendor(value: string) {
   const hex = normalizeMac(value);
   if (hex.length < 6) return { oui: hex, vendor: "" };
   const oui = hex.slice(0, 6);
-  const colonOui = oui.match(/.{2}/g)!.join(":");
-  return { oui, vendor: ouiVendors[oui] || ouiVendors[colonOui] || "Unknown vendor" };
+  return { oui, vendor: ouiVendors[oui] || "Unknown vendor" };
 }
 
 function randomHex(length: number) {
@@ -65,4 +68,12 @@ export function randomPorts(quantity: number, min: number, max: number) {
   const count = Math.min(quantity, max - min + 1);
   while (ports.size < count) ports.add(Math.floor(Math.random() * (max - min + 1)) + min);
   return [...ports].sort((a, b) => a - b);
+}
+
+/** Reads the two flag bits in the first byte of a MAC address. */
+export function analyzeMac(value: string) {
+  const hex = normalizeMac(value);
+  if (hex.length < 2) return { complete: false, multicast: false, locallyAdministered: false };
+  const first = parseInt(hex.slice(0, 2), 16);
+  return { complete: hex.length === 12, multicast: (first & 1) === 1, locallyAdministered: (first & 2) === 2 };
 }

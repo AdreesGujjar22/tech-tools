@@ -1,0 +1,70 @@
+{
+  "intro": "Create a placeholder image as clean SVG code. Set the width, height, background colour, text colour, font size and your own label, then copy the SVG, copy it as a data URI for an image tag, or download the file. The default label shows the size, for example 600x350.",
+  "steps": [
+    {
+      "title": "Set the size",
+      "text": "Enter the width and height in pixels. The values are limited to 1 through 10,000 so a typing slip cannot create an unusable file."
+    },
+    {
+      "title": "Choose the colours",
+      "text": "Pick a background and a text colour with the colour inputs. Hex values are required, so the output cannot carry stray code into the image."
+    },
+    {
+      "title": "Add text and font size",
+      "text": "Leave the text empty to show the width and height, or write your own label such as Hero image. Adjust the font size until the label fits comfortably."
+    },
+    {
+      "title": "Copy or download",
+      "text": "Copy the raw SVG for a file, the data URI for an img tag or CSS, or press download for a file. Turn off exact size to let the image scale to its container."
+    }
+  ],
+  "details": [
+    {
+      "heading": "Why use an SVG placeholder",
+      "text": "While a design is built, real photos are often missing. A placeholder keeps the layout stable and shows the intended proportions. An SVG file is only a few hundred bytes, scales without blur and needs no request to an external image service, which also avoids tracking and outages. You can replace it later with the final picture without changing the layout."
+    },
+    {
+      "heading": "Exact size or flexible",
+      "text": "With exact size on, the SVG has fixed width and height attributes, so it renders at precisely those pixels. With it off, only the viewBox is present, and the image scales to whatever space the page gives it while keeping the proportions. Choose flexible output for responsive layouts and exact output for email templates or fixed slots."
+    },
+    {
+      "heading": "Using the data URI",
+      "text": "A data URI embeds the whole image in the address, so it can go straight into an img src attribute or a CSS background without a separate file. It increases the size of your HTML or CSS, so use it for small placeholders and not for large images. The SVG text is encoded as UTF-8 and Base64, which handles accented letters in the label."
+    },
+    {
+      "heading": "Safe output",
+      "text": "The label is escaped so that characters such as less than, ampersand and quotation marks are shown as text and cannot break the markup. Colours must be hex values, and anything else falls back to a neutral grey and dark grey. Width and height are limited to a sensible range, which means the file you download always opens correctly."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I use the data URI?",
+      "a": "Paste it into an image tag as the src, for example an img element with src set to the copied text, or into a CSS background-image url. It works without any extra file."
+    },
+    {
+      "q": "Why are only hex colours accepted?",
+      "a": "A strict format keeps the output predictable and stops unwanted code from entering the SVG through a colour field. Convert other colour formats to hex first with the colour converter on this site."
+    },
+    {
+      "q": "What happens with very large sizes?",
+      "a": "Width and height are capped at 10,000 pixels, and an empty or invalid value becomes a safe default. This prevents files that browsers cannot draw."
+    },
+    {
+      "q": "Can I use non-English text in the label?",
+      "a": "Yes. The label is stored as normal text, and the data URI is encoded as UTF-8, so accents and many scripts display correctly. The monospace font used depends on the viewer's system."
+    },
+    {
+      "q": "Does SVG work in email?",
+      "a": "Many email programs block or ignore SVG, so use it for websites and apps. For newsletters, export a PNG from the SVG instead. A PNG is accepted almost everywhere."
+    },
+    {
+      "q": "Is my label sent to a server?",
+      "a": "The SVG is built by a script in your tab and nothing is uploaded. The download is made from the same data, so even unreleased project names stay private."
+    }
+  ],
+  "related": [
+    "color-converter",
+    "color-picker",
+    "html-entities"
+  ]
+}

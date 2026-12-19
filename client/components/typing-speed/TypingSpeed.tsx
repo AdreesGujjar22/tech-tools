@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 
 export default function TypingSpeed() {
   const t = useTranslations("Tools.TypingSpeed");
+  const about = useTranslations("About.tools.typing");
   useEffect(() => {
     // inject script only once
     const script = document.createElement("script");
@@ -24,11 +25,15 @@ export default function TypingSpeed() {
   return (
     <main className="min-h-screen bg-gradient-to-b from-[#F0F7F0] via-white to-transparent">
       <div className="py-8 lg:py-12">
+        <header className="mx-auto mb-6 max-w-3xl px-4 text-center">
+          <h1 className="text-3xl font-bold text-[#1F3A26] sm:text-4xl">{about("name")}</h1>
+          <p className="mt-3 text-base text-[#4A6857]">{about("description")}</p>
+        </header>
         <div
           className="typing-speed-container text-[#2D4D35]"
           dangerouslySetInnerHTML={{
             __html: `
-<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;500&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;500&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 
 <style>
   .typing-speed-container {
@@ -434,7 +439,7 @@ export default function TypingSpeed() {
       <svg class="tb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> ${t("time")}
     </button>
     <button class="tb-btn" id="mode-words" onclick="setMode('words')">
-      <svg class="tb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7h16M4 12h16M4 17h16"></polyline></svg> ${t("words")}
+      <svg class="tb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg> ${t("words")}
     </button>
     <button class="tb-btn" id="mode-quote" onclick="setMode('quote')">
       <svg class="tb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-4-4-7-4s-4 2.75-4 4c0 5 4 1 4 8s0 7-4 7z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-4-4-7-4s-4 2.75-4 4c0 5 4 1 4 8s0 7-4 7z"></path></svg> ${t("quote")}
@@ -525,7 +530,7 @@ export default function TypingSpeed() {
 </main>
 </div>
 
-<script id="typing-script">
+<script id="typing-script" type="text/plain">
 (function() {
   // ─── WORD BANKS ───────────────────────────────────────────────
   const wordBanks = {

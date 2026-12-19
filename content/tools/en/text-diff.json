@@ -1,0 +1,62 @@
+{
+  "intro": "Paste an original text and a changed one and see them compared line by line. Each row is marked as the same, added, removed or modified, so you can find out what changed between two drafts, config files or lists. The comparison runs in your browser and nothing is uploaded.",
+  "steps": [
+    {
+      "title": "Paste the original",
+      "text": "Put the earlier version in the left box. It is preloaded with two example lines so that you can see the result before pasting your own."
+    },
+    {
+      "title": "Paste the changed text",
+      "text": "Place the newer version in the right box. The comparison starts straight away and updates after every edit to either side."
+    },
+    {
+      "title": "Read the comparison table",
+      "text": "Each row shows the left line, the right line and a status. Same means identical, added exists only on the right, removed exists only on the left, and modified means a line was replaced."
+    },
+    {
+      "title": "Copy what you need",
+      "text": "Use the copy control to take the result away, for example into a review comment or a change log."
+    }
+  ],
+  "details": [
+    {
+      "heading": "How lines are matched",
+      "text": "The tool finds the longest run of lines that appear in both texts in the same order, using the classic longest common subsequence method. Lines in that run are marked the same. What remains on the left is removed and what remains on the right is added.\n\nWhen a removed line is directly followed by an added one, the pair is shown as a single modified row, which is easier to read than two separate rows."
+    },
+    {
+      "heading": "Line by line, not word by word",
+      "text": "The comparison treats each line as one unit. If a single word changes inside a long line, the whole line is reported as modified. For prose that is written as long paragraphs, put each sentence on its own line first, and the differences become much more precise.\n\nWhitespace counts. A trailing space or a different indent makes two lines unequal."
+    },
+    {
+      "heading": "Good uses",
+      "text": "Check what a colleague changed in a document, compare two versions of a configuration file, confirm that a list was sorted without losing items, or see how a template differs between environments. For structured data such as JSON, format both sides first or use the JSON diff, which ignores spacing and key order."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Why is a whole line marked as modified for one changed word?",
+      "a": "The comparison works on complete lines. Any difference inside a line, even one character or a trailing space, makes the line unequal, so it is reported as modified. Split long text into shorter lines for finer results."
+    },
+    {
+      "q": "Does the order of lines matter?",
+      "a": "Yes. The method looks for lines that appear in the same order in both texts. A line moved to another place shows up as removed in its old position and added in its new one, not as a move."
+    },
+    {
+      "q": "Are blank lines and spaces compared?",
+      "a": "Yes, exactly as typed. Empty lines count as lines, and trailing spaces or tabs make otherwise equal lines different. Clean up whitespace first if you only care about the visible words."
+    },
+    {
+      "q": "Is there a size limit?",
+      "a": "No fixed limit, but the matching needs memory proportional to the product of the two line counts. Texts of a few thousand lines are fine, while tens of thousands of lines on each side may slow or freeze the browser tab."
+    },
+    {
+      "q": "Is my text uploaded for comparison?",
+      "a": "No. The matching is done by script on your own device and neither text is sent anywhere. Contracts, source code and private notes can be compared safely."
+    }
+  ],
+  "related": [
+    "json-diff",
+    "text-statistics",
+    "markdown-to-html"
+  ]
+}

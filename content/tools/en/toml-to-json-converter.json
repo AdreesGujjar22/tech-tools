@@ -1,0 +1,62 @@
+{
+  "intro": "Paste a TOML configuration and get the same data as formatted JSON. The converter follows the TOML 1.0 rules, so tables, nested tables, arrays of tables, inline tables, multi-line strings and dates are all read correctly. A syntax error is reported instead of producing a partial result.",
+  "steps": [
+    {
+      "title": "Paste the TOML",
+      "text": "Put the contents of a config file into the input. Tools such as Cargo, Poetry and many static site generators use this format."
+    },
+    {
+      "title": "Read the JSON result",
+      "text": "The output shows the data with two-space indentation. Square-bracket sections become nested objects, and double-bracket sections become arrays of objects."
+    },
+    {
+      "title": "Check the types",
+      "text": "Strings, integers, floats, booleans and arrays keep their types. Dates and times are written as text in ISO form, since JSON has no date type."
+    },
+    {
+      "title": "Handle errors",
+      "text": "If the page says the syntax is invalid, look for an unquoted string value, a duplicate key, a table defined twice or a missing closing bracket. Fix it and the result returns."
+    }
+  ],
+  "details": [
+    {
+      "heading": "The pieces of TOML",
+      "text": "A TOML file is a list of key and value pairs. Section headers in single brackets start a table, which is an object, and dots in the header nest it. Headers in double brackets add one more entry to a list of tables. Inline tables put a small object inside curly braces on a single line.\n\nValues can be strings in several quote styles, numbers with underscores or prefixes, booleans, dates and arrays."
+    },
+    {
+      "heading": "Strictness is deliberate",
+      "text": "TOML was designed to be unambiguous. Defining the same key twice, mixing types in a way the specification forbids, or writing a table header twice is an error and not a silent override. The parser reports these instead of guessing what you meant.\n\nA comment starting with a hash sign is ignored, but a hash inside a quoted string is just a character."
+    },
+    {
+      "heading": "Dates and null",
+      "text": "TOML has native date and time values, which JSON lacks. They are written out as ISO 8601 text in the result. TOML has no null at all, so no null values appear.\n\nBecause TOML numbers can be integers or floats, a value written as 1.0 stays a float in the source, though in JSON text it becomes 1."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Why does the converter reject my file?",
+      "a": "TOML is stricter than it looks. Typical mistakes are strings without quotes, the same key or table defined twice, a trailing comma in an inline table, or mixing a table and an array of tables with the same name. The message points to the cause."
+    },
+    {
+      "q": "How are arrays of tables converted?",
+      "a": "Each double-bracket header adds an object to an array under that name. Two headers named products produce a products array with two objects, in the order they appear in the file."
+    },
+    {
+      "q": "What happens to dates?",
+      "a": "Dates, times and date-time values are converted to ISO text, because JSON cannot store them natively. A date-time with an offset or the Z suffix becomes a full ISO string. Parse it back into a date in your own code."
+    },
+    {
+      "q": "Does it keep my comments?",
+      "a": "No. Comments are ignored when reading TOML, and JSON has no way to hold them. Keep the original file as your source, since the JSON version cannot be turned back into the same commented TOML."
+    },
+    {
+      "q": "Is my configuration sent anywhere?",
+      "a": "No. A parser running in your browser reads the text, and nothing is transmitted. Config files with tokens, paths or internal hostnames stay on your device, though you should still avoid pasting live secrets."
+    }
+  ],
+  "related": [
+    "toml-to-yaml-converter",
+    "json-to-toml-converter",
+    "yaml-to-json-toml"
+  ]
+}

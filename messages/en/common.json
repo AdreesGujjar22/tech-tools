@@ -17,6 +17,7 @@
       "downloadFile": "Download File",
       "getStarted": "Get Started",
       "learnMore": "Learn More",
+      "loading": "Loading…",
       "new": "New",
       "open": "Open",
       "process": "Process",
@@ -115,6 +116,18 @@
     "signIn": "Sign In",
     "signOut": "Sign Out"
   },
+  "Consent": {
+    "title": "Your privacy choices",
+    "text": "We use Google Analytics to understand which tools people use. It stores analytics cookies only if you accept.",
+    "accept": "Accept analytics",
+    "reject": "Reject",
+    "settings": "Privacy choices"
+  },
+  "ToolContent": {
+    "howTo": "How to use {tool}",
+    "faq": "Frequently asked questions",
+    "related": "Related tools"
+  },
   "Footer": {
     "description": "Fast, secure, and modern online tools for developers, creators, and daily digital workloads. Sandboxed entirely inside your browser context for ultimate privacy configuration.",
     "aboutUs": "About Us",
@@ -132,6 +145,7 @@
     "termsConditions": "Terms & Conditions",
     "social": {
       "github": "GitHub",
+      "linkedin": "LinkedIn",
       "twitter": "Twitter",
       "website": "Website"
     }
@@ -146,6 +160,7 @@
     "title": "All Your Essential Tech Tools in One Place",
     "description": "Fast, free, and modern online tools for developers, students, and creators. Everything is designed for speed and simplicity.",
     "startTools": "Start Tools",
+    "aboutLink": "About Tech Tools",
     "intro": "QR generators, speed tests, image converters, color pickers, and developer tools — all securely in your browser.",
     "previewAlt": "QR Code preview generated with TechTools",
     "encoded": "AES-256 Encoded",
@@ -384,7 +399,7 @@
       },
       "contact": {
         "question": "How can I contact technical support?",
-        "answer": "Simply use our Contact Us form page or reach out directly via support@techtools.dev for assistance with bulk operations, API licenses, or reporting bugs."
+        "answer": "Simply use our Contact Us form page or reach out directly via support@ilovetechtools.com for assistance with bulk operations, API licenses, or reporting bugs."
       }
     }
   },
@@ -458,6 +473,13 @@
         }
       }
     }
+  },
+  "ErrorPage": {
+    "badge": "Something went wrong",
+    "title": "We couldn’t load this page",
+    "description": "The tool ran into an unexpected problem. Try again, or return to the home page and choose another tool.",
+    "retry": "Try again",
+    "home": "Go home"
   },
   "NotFound": {
     "title": "Page Not Found",

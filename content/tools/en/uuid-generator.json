@@ -1,0 +1,58 @@
+{
+  "intro": "Generate up to 50 UUIDs at a time in any of five forms: nil, version 1 (time-based), version 3 (MD5 of a name), version 4 (random) and version 5 (SHA-1 of a name). For versions 3 and 5 you pick a namespace and type the name. The values are created in your browser and copied with one click.",
+  "steps": [
+    {
+      "title": "Pick a version",
+      "text": "Version 4 is preselected and is the right choice when you just need a unique identifier. Choose 1 for values that contain the time, 3 or 5 when the same input must always give the same UUID, and NIL for the all-zero placeholder."
+    },
+    {
+      "title": "Set the quantity",
+      "text": "Enter a number from 1 to 50. Every UUID appears on its own line, ready to paste into a script, a test fixture or a SQL insert."
+    },
+    {
+      "title": "For versions 3 and 5, add a namespace and a name",
+      "text": "Pick DNS, URL, OID or X.500, then type the name, for example a domain or a record key. The same namespace and name always return the same UUID."
+    },
+    {
+      "title": "Copy or refresh",
+      "text": "The copy button copies the whole list at once. The refresh button makes a new batch of random or time-based values; versions 3 and 5 stay the same because nothing about their input has changed."
+    }
+  ],
+  "details": [
+    {
+      "heading": "What the five versions do",
+      "text": "Version 1 combines a timestamp, counted in 100-nanosecond steps since 15 October 1582, with a clock sequence and a node value. Here the node is random instead of a real network address, so the UUID does not reveal your device.\n\nVersions 3 and 5 hash the namespace together with the name. Version 3 uses MD5 and version 5 uses SHA-1, so version 5 is the better pick for new work. Version 4 fills 122 of its 128 bits with random data and uses the remaining six to mark the version and variant. The nil UUID is all zeros."
+    },
+    {
+      "heading": "How unlikely is a duplicate?",
+      "text": "A random version 4 UUID has 122 random bits, which is about 5.3 times 10 to the power of 36 possible values. You would have to generate roughly one billion UUIDs every second for about 85 years before the chance of a single repeat reached 50 percent, so in practice you can treat them as unique without checking a central list."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Which UUID version should I use for database keys?",
+      "a": "Version 4 works everywhere and is the usual default. Its randomness scatters new rows across an index, which can slow very large tables. Time-ordered formats such as UUID version 7 or ULID avoid that, but this tool does not generate them. Version 1 contains the time, yet its fastest-changing bits come first, so the values do not sort by creation time as text."
+    },
+    {
+      "q": "Are UUIDs secret?",
+      "a": "No. A random UUID is hard to guess, but it was never designed to be a secret, so do not use one as a password, API key or session token. Use the Token Generator for values that must stay private."
+    },
+    {
+      "q": "Why does a version 5 UUID stay the same every time?",
+      "a": "It is calculated from the namespace and the name, not from chance. The same pair gives the same UUID on any computer, which is useful for deriving a stable identifier from existing data such as a URL. Changing a single character of the name changes the whole UUID."
+    },
+    {
+      "q": "Is a UUID the same as a GUID?",
+      "a": "Yes. GUID is Microsoft's name for the same 128-bit identifier. Windows tools often show it in capitals and inside braces, for example {F81D4FAE-7DEC-11D0-A765-00A0C91E6BF6}, and the value can be used interchangeably."
+    },
+    {
+      "q": "Does this page store or send the UUIDs?",
+      "a": "No. Versions 1 and 4 use your browser's cryptographic random generator, versions 3 and 5 hash the namespace and name you typed, and nothing is sent to a server by the tool."
+    }
+  ],
+  "related": [
+    "token-generator",
+    "hash-text",
+    "password-generator"
+  ]
+}

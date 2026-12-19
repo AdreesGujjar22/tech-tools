@@ -1,3 +1,4 @@
+import bcrypt from "bcryptjs";
 export type ParsedUrl = {
   origin: string;
   protocol: string;
@@ -54,8 +55,13 @@ export function createBasicAuth(username: string, password: string) {
   return {
     encoded,
     header: `Authorization: Basic ${encoded}`,
-    htpasswd: `${username}:${encoded}`,
   };
+}
+
+// A real htpasswd entry: user name, a colon, then a bcrypt hash of the password (Apache and nginx accept the $2y$ form).
+export function createHtpasswdLine(username: string, password: string) {
+  if (!username || !password) return "";
+  return `${username}:${bcrypt.hashSync(password, 10).replace(/^\$2[ab]\$/, "$2y$")}`;
 }
 
 function escapeHtml(value: string) {
@@ -88,5 +94,9 @@ export function generateOpenGraphTags(values: OpenGraphValues) {
     ["name", "twitter:image", values.image],
     ["name", "twitter:creator", values.twitterCreator],
   ].filter(([, , content]) => content.trim());
-  return tags.map(([attribute, name, content]) => `<meta ${attribute}="${escapeHtml(name)}" content="${escapeHtml(content)}">`).join("\n");
+  const head = [
+    values.title.trim() ? `<title>${escapeHtml(values.title)}</title>` : "",
+    values.url.trim() ? `<link rel="canonical" href="${escapeHtml(values.url)}">` : "",
+  ].filter(Boolean);
+  return [...head, ...tags.map(([attribute, name, content]) => `<meta ${attribute}="${escapeHtml(name)}" content="${escapeHtml(content)}">`)].join("\n");
 }

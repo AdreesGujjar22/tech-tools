@@ -1,0 +1,70 @@
+{
+  "intro": "Spell any word the way pilots and radio operators do: Alpha, Bravo, Charlie. Type text to get its NATO phonetic spelling, or paste a spelled-out message to read it back as normal text. It covers all 26 letters, the digits with the aviation Niner, and common punctuation.",
+  "steps": [
+    {
+      "title": "Type the text to spell",
+      "text": "Enter a name, code, licence plate or reference number. Letters are matched without regard to case, so lowercase and capitals give the same result."
+    },
+    {
+      "title": "Read the phonetic words",
+      "text": "Every character becomes its code word in order, separated by spaces. The digits use Zero, One, Two and so on, with Niner for 9, as the standard specifies."
+    },
+    {
+      "title": "Decode a spelled message",
+      "text": "Switch to the reverse box and paste words like Hotel Echo Lima Lima Oscar. The words are matched ignoring capitals and turned into letters again."
+    },
+    {
+      "title": "Copy or read it aloud",
+      "text": "Copy the output into a chat, an email or a support ticket. When you read it over the phone, say the code words slowly and pause at each space."
+    }
+  ],
+  "details": [
+    {
+      "heading": "Why the alphabet exists",
+      "text": "Letters such as B, D, E and P sound alike on a noisy line, and so do M and N. In the 1950s the International Civil Aviation Organization settled on one set of words that are understood across many languages and accents. Militaries, airlines, ships, police radio and customer support teams use it today. Each word was tested for clarity, which is why odd spellings such as Juliett and Alfa appear in the official version."
+    },
+    {
+      "heading": "Numbers and pronunciation",
+      "text": "Digits get their own words so that five and nine, or three and tree, cannot be confused. Official pronunciations include fife for five, tree for three and niner for nine, though the tool prints the plain spelling for readability. When you say a number aloud, give each digit separately, so 2025 is Two Zero Two Five rather than a single large number."
+    },
+    {
+      "heading": "Punctuation and symbols",
+      "text": "The formal alphabet defines letters and digits only. For everyday use this tool also supplies words for the symbols people spell out most, such as At, Period, Hyphen, Underscore, Slash and Hash. That helps when you read an email address or a password hint over the phone. Characters with no entry, such as accented letters, pass through unchanged so you can see what still needs a manual description."
+    },
+    {
+      "heading": "When spelling helps most",
+      "text": "Use it to read out booking references, serial numbers, surnames, wifi keys and licence plates to someone who cannot see your screen. Spell the part that is easy to mishear, not the whole message. Ask the listener to repeat the result back to you, because the confirmation is what makes this method reliable."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Is it Juliet or Juliett?",
+      "a": "The official spelling is Juliett with two t letters, so French speakers do not drop the final sound. Many people write Juliet, but this tool uses the standard form and decodes either one."
+    },
+    {
+      "q": "Why is nine called Niner?",
+      "a": "Nine sounds like the German word nein, and it can be confused with five on a poor line. Niner was added so the digit stands out when it is spoken."
+    },
+    {
+      "q": "Does it work for lowercase text?",
+      "a": "Yes. Case is ignored while matching, so abc and ABC both give Alpha Bravo Charlie. Capital letters are not marked in any special way in the output."
+    },
+    {
+      "q": "What does the tool do with letters like é or ñ?",
+      "a": "They are not part of the standard alphabet, so they are kept unchanged in the output. Describe them in words, for example e with acute, when you read the result to someone."
+    },
+    {
+      "q": "Can I decode a message that uses other separators?",
+      "a": "Words are split on spaces, matching what this tool writes. If your text uses commas or dashes between words, replace them with spaces first, and the reverse box will recognise the words."
+    },
+    {
+      "q": "Does this tool keep a copy of what I spell?",
+      "a": "No. Spelling is calculated by the page itself, there is no request to a server, and nothing you enter is stored once you leave the tab."
+    }
+  ],
+  "related": [
+    "text-to-binary",
+    "text-to-unicode",
+    "case-converter"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "intro": "Compare how fast several pieces of JavaScript run. Add a snippet for each approach, choose the number of iterations, and the page runs them and ranks them by total time, operations per second and how much slower each one is than the fastest. It is a quick way to settle a small performance argument.",
+  "steps": [
+    {
+      "title": "Add your snippets",
+      "text": "Give each snippet a name and write the code in its box. The code runs as the body of a function, so you can use return, local variables and loops."
+    },
+    {
+      "title": "Choose the iterations",
+      "text": "Set how many times each snippet runs, from 1 to 10,000,000. Quick snippets need a high number to produce a measurable time, while slow ones may need only a few thousand."
+    },
+    {
+      "title": "Run the benchmark",
+      "text": "Press run. Each snippet is checked and warmed up first, then timed. The page may freeze briefly during the run because the code executes in the same tab."
+    },
+    {
+      "title": "Read the ranking",
+      "text": "The fastest result is listed first. The others show how much slower they were in percent, and the operations per second figure lets you compare runs with different iteration counts."
+    }
+  ],
+  "details": [
+    {
+      "heading": "What the numbers mean",
+      "text": "Duration is the total time for all iterations, measured by the browser's high-resolution timer. Operations per second divides the iterations by that time. The slower percentage compares each total with the fastest one. Because every snippet runs the same number of times, the ranking is fair, but only for the exact code and the browser you ran it in."
+    },
+    {
+      "heading": "Warm-up and why it matters",
+      "text": "JavaScript engines optimise code that runs often, so the first few executions are slower than later ones. If the first snippet paid the price of that start-up, the comparison would be unfair. The builder therefore runs each snippet a couple of hundred times before timing it, and rejects code with an error before any measuring starts."
+    },
+    {
+      "heading": "Traps in micro benchmarks",
+      "text": "An engine may remove work whose result is never used, which makes an empty-looking loop seem unbelievably fast. Return a value from each snippet, or use the result in some way, to stop that. Differences of a few percent are noise, since other tabs and the system change timing. Repeat the test several times, and trust only large, consistent gaps."
+    },
+    {
+      "heading": "Safety of running your code",
+      "text": "Snippets run with the same rights as the page, in your own browser, so only run code that you wrote or have read. An endless loop will freeze the tab until you close it, so test with small iteration counts first. The code is not sent anywhere, and it has no access to variables outside its own function."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Why do results change between runs?",
+      "a": "Timing depends on the processor load, power settings, background tabs and the engine's own optimisation. Run the test several times and look for a consistent gap rather than a single result."
+    },
+    {
+      "q": "What should I put in each snippet?",
+      "a": "The code you want to compare, written as the body of a function. For example, one snippet might build a string with a loop and another might use join. Return the final value so it cannot be optimised away."
+    },
+    {
+      "q": "Why is my result shown as infinite operations per second?",
+      "a": "The total time was too small for the browser's timer to measure. Increase the iteration count so each snippet takes at least a few milliseconds."
+    },
+    {
+      "q": "Can I benchmark code that uses outside libraries?",
+      "a": "Not directly. Each snippet runs in its own function with no access to imports. You can use standard built-in features of JavaScript, but not packages that are not already on the page."
+    },
+    {
+      "q": "Is this accurate enough for real decisions?",
+      "a": "It is good for choosing between two approaches when one is clearly faster. For small differences or production tuning, use a profiler on realistic data in the environment where the code will run."
+    },
+    {
+      "q": "Is my code stored or uploaded?",
+      "a": "No. It is turned into a function and run in your tab, and nothing is transmitted. Closing or reloading the page discards the snippets. Save snippets you like in your own notes."
+    }
+  ],
+  "related": [
+    "regex-tester",
+    "text-statistics",
+    "eta-calculator"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "intro": "Pick random network port numbers for a new service, a test environment or a firewall rule. Choose how many you need, TCP or UDP, and a range: user ports from 1024 to 49151, dynamic ports from 49152 to 65535, or your own minimum and maximum. The generated ports are unique and sorted.",
+  "steps": [
+    {
+      "title": "Set the quantity",
+      "text": "Choose how many ports to produce, from 1 to 100. If you ask for more ports than the range can hold, you receive every number in the range once."
+    },
+    {
+      "title": "Choose TCP or UDP",
+      "text": "Select the protocol for the label on your result. Port numbers are separate for each protocol, so the same number can serve a TCP and a UDP service."
+    },
+    {
+      "title": "Pick the range",
+      "text": "User ports suit most applications. Dynamic ports, the same area used for outgoing connections, work for short-lived tests. Custom lets you type a minimum and a maximum between 1 and 65535."
+    },
+    {
+      "title": "Generate and copy",
+      "text": "Press generate to draw a new set. Copy the list, then check on your machine that no other program is already listening on a port you picked."
+    }
+  ],
+  "details": [
+    {
+      "heading": "How port ranges are divided",
+      "text": "Ports run from 0 to 65535. The well-known range, 0 to 1023, belongs to standard services such as HTTP on 80 and HTTPS on 443, and usually needs administrator rights. The registered range, 1024 to 49151, is for applications and is recorded with IANA. The dynamic range, 49152 to 65535, is used by operating systems for the temporary side of outgoing connections."
+    },
+    {
+      "heading": "Choosing a port for your own service",
+      "text": "Pick something from the user range so you avoid the ones that need privileges. Popular development ports such as 3000, 5000, 8000 and 8080 are often taken already, which is why a random choice helps. Check that your choice does not clash with another service on the same machine, using a tool such as ss or lsof, before you commit it to configuration."
+    },
+    {
+      "heading": "Random does not mean secret",
+      "text": "Changing the port of a service, for example moving SSH away from 22, can reduce noise in logs from automated scans, but it is not a security measure. Port scanners test all 65535 ports in seconds. Protect services with strong authentication, updates and firewall rules. The numbers here come from the ordinary random generator in your browser, which is right for picking ports and wrong for secrets."
+    },
+    {
+      "heading": "Uniqueness and ordering",
+      "text": "Every port in one result is different, and the list is sorted from low to high to make it easy to read. A new click draws a completely new set, so earlier results are not remembered. If you need the same numbers again, copy them before generating anything new and record them in your project notes."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Which range should I use for a new app?",
+      "a": "Use the user range, 1024 to 49151. It needs no special privileges and is meant for applications. The dynamic range is better kept free for temporary outgoing connections."
+    },
+    {
+      "q": "Can two services share one port?",
+      "a": "Not on the same address and protocol at the same time. A TCP service and a UDP service can use the same number, because the protocols keep their own port tables."
+    },
+    {
+      "q": "Is a random port number more secure?",
+      "a": "Not in a meaningful way. Scanners check every port quickly. A non-standard port only reduces automated noise, so it must be combined with proper authentication and firewall rules."
+    },
+    {
+      "q": "Why does the tool show fewer ports than I asked for?",
+      "a": "A range can only hold so many different numbers. If you request ten ports between 1 and 3, you get three. Widen the range or lower the quantity."
+    },
+    {
+      "q": "Does it check whether a port is free?",
+      "a": "No, a web page cannot see which ports are in use on your computer. Check with a command such as ss -ltn on Linux or netstat on Windows before you use a number."
+    },
+    {
+      "q": "Are the generated ports stored?",
+      "a": "Nothing is saved. The numbers are drawn in your browser and disappear when you leave the page, so copy the ones you want to keep."
+    }
+  ],
+  "related": [
+    "ipv4-subnet-calculator",
+    "http-status-codes",
+    "chmod-calculator"
+  ]
+}

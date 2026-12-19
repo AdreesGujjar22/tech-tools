@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import ToolContent from "@/components/ToolContent";
+import ToolSchema from "@/components/ToolSchema";
 import { buildToolMetadata } from "@/lib/server-locale";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -6,5 +8,11 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function IbanValidatorLayout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
+  return (
+    <>
+      <ToolSchema routePath="/iban-validator" namespace="IbanValidator" />
+      {children}
+      <ToolContent routePath="/iban-validator" />
+    </>
+  );
 }

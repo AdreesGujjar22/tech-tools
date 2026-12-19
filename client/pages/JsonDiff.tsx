@@ -2,7 +2,6 @@
 
 import { useMemo, useState } from "react";
 import { ChevronDown, ChevronRight } from "lucide-react";
-import SEO from "@/components/SEO";
 import FaqSection from "@/components/FaqSection";
 import { getFaqsForRoute } from "@/lib/faq-data";
 import { formatDiffValue, jsonDiff, parseJson, type JsonDifference } from "@/lib/dev-text-4";
@@ -77,13 +76,6 @@ export default function JsonDiff() {
 
   return (
     <main className="min-h-screen px-6 pb-20 pt-32 text-foreground">
-      <SEO
-        title={t("title")}
-        description={t("description")}
-        keywords="JSON structural diff comparison, json comparison online"
-        categoryName="Developer Tools"
-        toolName={t("title")}
-      />
       <div className="mx-auto max-w-6xl">
         <header className="mb-10 text-center">
           <h1 className="gradient-text text-4xl font-bold lg:text-5xl">{t("title")}</h1>

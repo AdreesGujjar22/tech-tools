@@ -1,0 +1,70 @@
+{
+  "intro": "Paste a JSON object and get the same data as a TOML file, ready for Cargo, Poetry, Hugo, Netlify or any other tool that reads TOML. Nested objects become tables, lists of objects become array-of-tables sections, and every key is quoted only when TOML requires it.",
+  "steps": [
+    {
+      "title": "Paste a JSON object",
+      "text": "Put valid JSON into the input box. The top level must be an object in curly braces, because a TOML document is always a set of named keys and cannot be a bare list or a lone number."
+    },
+    {
+      "title": "Read the TOML",
+      "text": "The result appears as you type. Plain values come first in each section, followed by the tables nested below them, so the file reads from general settings down to specific ones."
+    },
+    {
+      "title": "Check the notes about null",
+      "text": "TOML has no null value. Any key whose value is null is left out, and null entries inside a list are removed. If a missing key would change how your program behaves, set a real default in the JSON first."
+    },
+    {
+      "title": "Copy it into your project",
+      "text": "Use the copy button and save the text as a file ending in .toml. Run your tool once to confirm it accepts the file, since each program has its own idea of which keys are required."
+    }
+  ],
+  "details": [
+    {
+      "heading": "How JSON shapes map to TOML",
+      "text": "A JSON string, number or true and false stay as they are. A nested object turns into a table, written with a header such as [server.limits] above its keys. A list of objects becomes repeated headers in double brackets, one per item. A list of plain values stays on a single line in square brackets. Whole numbers are written as integers and numbers with a fraction as floats, which matters because TOML keeps the two types apart."
+    },
+    {
+      "heading": "Why the top level has to be an object",
+      "text": "A TOML file is a table, so the outermost JSON value must be an object. Input such as [1, 2, 3] or 42 has no key names to write, and inventing one would hide a decision from you. The tool shows a clear message instead. If your data is a list, wrap it yourself, for example {\"items\": [1, 2, 3]}, and the output will contain items = [1, 2, 3]."
+    },
+    {
+      "heading": "What is lost on the way",
+      "text": "JSON can hold null, and TOML cannot. Dropping the key is the usual convention, because reading a missing key gives the same result as reading an empty one in most programs. Key order inside an object is kept. Comments do not exist in JSON, so the output has none; add your own after converting. Dates are plain strings in JSON, and they stay strings here rather than being guessed into TOML date types."
+    },
+    {
+      "heading": "Keys that need quotes",
+      "text": "Bare TOML keys may contain letters, digits, hyphens and underscores only. A key with a space, a dot or other punctuation is written in quotes so that it is read as one name. A dot in a bare key would split it into a nested path, which is why a JSON key like a.b comes out quoted. The writer uses a maintained library for this, so unusual characters and escapes follow the TOML 1.0 rules."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Why does my null value disappear from the TOML?",
+      "a": "The TOML specification has no null type, so there is nothing valid to write. The converter omits those keys and removes null items from lists. Replace null with an empty string, zero or false in the JSON when you want the key to stay."
+    },
+    {
+      "q": "Can I convert a JSON array at the top level?",
+      "a": "Not directly. A TOML document is a table of named keys, so a bare list has no place to live. Wrap the array in an object with a key of your choice, then convert that object and the list appears under the key."
+    },
+    {
+      "q": "Does the order of my keys stay the same?",
+      "a": "Order inside each object is kept. Within one section the simple values are written first and the nested tables follow, because TOML requires a table header to come after the plain keys that belong to the section above it."
+    },
+    {
+      "q": "How are lists of objects written?",
+      "a": "Each object in the list becomes its own section with a header in double square brackets, repeated once per item. Tools that read TOML treat those repeated headers as one list of tables, for example the [[bin]] entries in a Cargo manifest."
+    },
+    {
+      "q": "Is the JSON I paste uploaded anywhere?",
+      "a": "The conversion is a function that runs on the page itself. There is no request carrying your text, so API keys or settings pasted here stay inside the tab until you close it."
+    },
+    {
+      "q": "Which TOML version does the output follow?",
+      "a": "The writer produces TOML 1.0 syntax, which current versions of Cargo, Poetry, Hugo, Python's tomllib and most other maintained parsers accept without changes. No special flags are needed."
+    }
+  ],
+  "related": [
+    "toml-to-json-converter",
+    "toml-to-yaml-converter",
+    "json-yaml-converter"
+  ]
+}

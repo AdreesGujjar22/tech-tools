@@ -1,0 +1,70 @@
+{
+  "intro": "Turn a word or short phrase into big text built from hash marks, solid blocks or a slanted layout, or wrap it in a simple frame or convert it to binary. Each line you type becomes its own five-row banner, ready to paste into a README, a terminal greeting or a source code comment.",
+  "steps": [
+    {
+      "title": "Type your text",
+      "text": "Enter a short word or name. Letters, digits and common punctuation are drawn. Press enter for a second line and each line becomes a separate banner."
+    },
+    {
+      "title": "Pick a style",
+      "text": "Standard draws letters with hash marks, block fills them with solid squares, slant leans the rows to the right, framed boxes your plain text, and binary lists the eight-bit code of each character."
+    },
+    {
+      "title": "Check the preview",
+      "text": "The result appears in a monospaced box so every column lines up. Letters are shown in capitals, and a character with no drawing appears as a question mark shape."
+    },
+    {
+      "title": "Copy it into place",
+      "text": "Copy the banner and paste it where a monospaced font is used, such as a code comment, a terminal script or a plain text file. Proportional fonts will break the alignment."
+    }
+  ],
+  "details": [
+    {
+      "heading": "How the letters are drawn",
+      "text": "Every character is a small grid five rows tall and five columns wide. The generator looks up each character in a table, joins the grids side by side with two spaces between them, and prints the five rows. Because all glyphs are the same height and width, text of any length lines up without extra measuring. The block style simply doubles each cell so the shapes look bolder."
+    },
+    {
+      "heading": "Where this kind of banner is useful",
+      "text": "Project names in the top of a README, start-up messages of a command line tool, section headings inside long configuration files and the signature of an email in plain text all benefit from a banner. Keep the text short. Five rows per line add up quickly, and a long word will wrap in narrow editors or on small screens."
+    },
+    {
+      "heading": "Characters it can and cannot show",
+      "text": "The table covers the letters A to Z, the digits 0 to 9, space and common punctuation such as full stop, comma, hyphen, colon, slash and brackets. Lowercase letters are drawn as capitals. Accented letters, emoji and non-Latin scripts are not in the table and are replaced by a question mark glyph, so spell those parts with plain letters if you need them."
+    },
+    {
+      "heading": "Frames and binary",
+      "text": "The framed style does not draw big letters. It surrounds each line of your own text with a plain border built from plus, dash and bar characters, padded to the longest line. The binary style writes each character as eight digits, using the same bytes a text file would hold for plain English, which makes it a quick way to decorate a message in a way that only looks like code."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Why do my lowercase letters appear in capitals?",
+      "a": "The glyph table has one drawing per letter, and it is the capital form. Lowercase input is converted before drawing, so abc and ABC produce the same banner."
+    },
+    {
+      "q": "What happens to a character that is not supported?",
+      "a": "It is replaced by the drawing of a question mark, so you can see where a gap exists. Replace accented letters with plain ones, or add those parts by hand after copying."
+    },
+    {
+      "q": "Can I make a banner with several lines?",
+      "a": "Yes. Each line you type becomes its own five-row block, with an empty row between blocks. This works in the standard, block and slant styles, and the frame style puts all lines in one box."
+    },
+    {
+      "q": "Why does the art look broken after I paste it?",
+      "a": "The destination is probably using a proportional font, where letters have different widths. Paste into a code block, a terminal or an editor set to a monospaced font and the columns will line up."
+    },
+    {
+      "q": "How long can the text be?",
+      "a": "There is no fixed limit, but each letter is five columns wide with spacing, so twenty letters already fill a hundred columns. For narrow places use short words or split them over several lines."
+    },
+    {
+      "q": "Is my text kept anywhere?",
+      "a": "The banner is drawn by a script in your tab. Nothing is sent to a server or stored, so you can try names and slogans freely."
+    }
+  ],
+  "related": [
+    "text-to-binary",
+    "case-converter",
+    "numeronym-generator"
+  ]
+}

@@ -17,6 +17,7 @@
       "downloadFile": "Dosyayı İndir",
       "getStarted": "Başla",
       "learnMore": "Daha Fazla Bilgi",
+      "loading": "Yükleniyor…",
       "new": "Yeni",
       "open": "Aç",
       "process": "İşle",
@@ -103,6 +104,37 @@
       "help": "SSS Yardım"
     }
   },
+  "ErrorPage": {
+    "badge": "Bir şeyler ters gitti",
+    "title": "Bu sayfa yüklenemedi",
+    "description": "Araç beklenmedik bir sorunla karşılaştı. Tekrar deneyin veya ana sayfaya dönüp başka bir araç seçin.",
+    "retry": "Tekrar dene",
+    "home": "Ana sayfaya git"
+  },
+  "NotFound": {
+    "title": "Sayfa Bulunamadı",
+    "description": "Üzgünüz, aradığınız sayfa mevcut değil veya taşınmış. Sizi tekrar doğru yola çıkaralım.",
+    "backHome": "Ana Sayfaya Dön",
+    "goHome": "Ana Sayfaya Git",
+    "goBack": "Geri Dön",
+    "goToTools": "Araçlar Sayfasına Git",
+    "exploreTools": "Araçlarımızı Keşfedin",
+    "imageTools": "Görsel Araçlar",
+    "pdfTools": "PDF Araçları",
+    "allTools": "Tüm Araçlar"
+  },
+  "Consent": {
+    "title": "Gizlilik tercihleriniz",
+    "text": "Hangi araçların kullanıldığını anlamak için Google Analytics kullanıyoruz. Analiz çerezleri yalnızca kabul ederseniz kaydedilir.",
+    "accept": "Analizi kabul et",
+    "reject": "Reddet",
+    "settings": "Gizlilik tercihleri"
+  },
+  "ToolContent": {
+    "howTo": "{tool} nasıl kullanılır",
+    "faq": "Sık sorulan sorular",
+    "related": "İlgili araçlar"
+  },
   "Footer": {
     "description": "Geliştiriciler ve içerik üreticileri için hızlı, güvenli ve modern çevrimiçi araçlar. Tamamen tarayıcınızda çalışır.",
     "aboutUs": "Hakkımızda",
@@ -117,6 +149,7 @@
     "termsConditions": "Kullanım Koşulları",
     "social": {
       "github": "GitHub",
+      "linkedin": "LinkedIn",
       "twitter": "Twitter",
       "website": "Web Sitesi"
     }
@@ -131,6 +164,7 @@
     "title": "İhtiyacınız Olan Tüm Teknoloji Araçları Tek Yerde",
     "description": "Geliştiriciler, öğrenciler ve içerik üreticileri için hızlı, ücretsiz ve modern çevrimiçi araçlar.",
     "startTools": "Araçları Başlat",
+    "aboutLink": "Tech Tools Hakkında",
     "intro": "QR oluşturucular, hız testleri, görsel dönüştürücüler, renk seçiciler ve geliştirici araçları — hepsi güvenli şekilde tarayıcınızda.",
     "previewAlt": "TechTools ile oluşturulan QR kod önizlemesi",
     "encoded": "AES-256 Şifreli",

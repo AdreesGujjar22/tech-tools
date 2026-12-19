@@ -1,13 +1,8 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import ToolLoadingFallback from "@/components/ToolLoadingFallback";
+import PdfSignatureChecker from "@/pages/PdfSignatureChecker";
 
-const Tool = dynamic(() => import("@/pages/PdfSignatureChecker"), {
-  loading: () => <ToolLoadingFallback />,
-  ssr: false,
-});
-
+// Rendered on the server, so the first HTML has the tool's heading and text.
 export default function Page() {
-  return <Tool />;
+  return <PdfSignatureChecker />;
 }

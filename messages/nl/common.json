@@ -17,6 +17,7 @@
       "downloadFile": "Bestand Downloaden",
       "getStarted": "Beginnen",
       "learnMore": "Meer Weten",
+      "loading": "Laden…",
       "new": "Nieuw",
       "open": "Openen",
       "process": "Verwerken",
@@ -115,6 +116,18 @@
     "signIn": "Inloggen",
     "signOut": "Uitloggen"
   },
+  "Consent": {
+    "title": "Je privacykeuzes",
+    "text": "We gebruiken Google Analytics om te zien welke tools gebruikt worden. Analytische cookies worden alleen geplaatst als je akkoord gaat.",
+    "accept": "Analytics accepteren",
+    "reject": "Weigeren",
+    "settings": "Privacykeuzes"
+  },
+  "ToolContent": {
+    "howTo": "Zo gebruik je {tool}",
+    "faq": "Veelgestelde vragen",
+    "related": "Verwante tools"
+  },
   "Footer": {
     "description": "Snelle, veilige en moderne online tools voor ontwikkelaars, makers en dagelijkse digitale taken. Volledig geïsoleerd binnen je browsercontext voor optimale privacy.",
     "aboutUs": "Over Ons",
@@ -132,6 +145,7 @@
     "termsConditions": "Algemene Voorwaarden",
     "social": {
       "github": "GitHub",
+      "linkedin": "LinkedIn",
       "twitter": "Twitter",
       "website": "Website"
     }
@@ -146,6 +160,7 @@
     "title": "Al Je Essentiële Techtools op Één Plek",
     "description": "Snelle, gratis en moderne online tools voor ontwikkelaars, studenten en makers. Alles ontworpen voor snelheid en eenvoud.",
     "startTools": "Tools Starten",
+    "aboutLink": "Over Tech Tools",
     "intro": "QR-generators, snelheidstests, afbeeldingsconverters, kleurkiezers, ontwikkelaarstools — allemaal in je browser, veilig.",
     "previewAlt": "QR-codevoorbeeld gegenereerd met TechTools",
     "encoded": "AES-256 Versleuteld",
@@ -384,7 +399,7 @@
       },
       "contact": {
         "question": "Hoe kan ik contact opnemen met technische ondersteuning?",
-        "answer": "Gebruik gewoon onze contactformulierpagina of neem rechtstreeks contact op via support@techtools.dev voor hulp bij bulkbewerkingen, API-licenties of het melden van bugs."
+        "answer": "Gebruik gewoon onze contactformulierpagina of neem rechtstreeks contact op via support@ilovetechtools.com voor hulp bij bulkbewerkingen, API-licenties of het melden van bugs."
       }
     }
   },
@@ -458,6 +473,13 @@
         }
       }
     }
+  },
+  "ErrorPage": {
+    "badge": "Er ging iets mis",
+    "title": "We konden deze pagina niet laden",
+    "description": "De tool kreeg een onverwacht probleem. Probeer het opnieuw of ga terug naar de startpagina en kies een andere tool.",
+    "retry": "Opnieuw proberen",
+    "home": "Naar de startpagina"
   },
   "NotFound": {
     "title": "Pagina Niet Gevonden",

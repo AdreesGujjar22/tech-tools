@@ -1,0 +1,70 @@
+{
+  "intro": "Estimate when a job will finish. Enter the total amount of work, how much is already done and your speed per second, minute or hour, and the calculator shows the remaining amount, the time left and the clock time when the work should be complete, along with a progress bar. It works for downloads, data imports, batches or any steady task.",
+  "steps": [
+    {
+      "title": "Enter the total",
+      "text": "Put the full amount of work in the total field. It can be files, rows, megabytes, pages or any unit, as long as you use the same unit in the other fields."
+    },
+    {
+      "title": "Enter what is done",
+      "text": "Type how much is already completed. The progress bar and the remaining amount update immediately. If completed is above the total, the remainder is shown as zero."
+    },
+    {
+      "title": "Set your speed",
+      "text": "Enter how many units you finish in one second, minute or hour, and choose that time unit from the list. A speed of zero cannot give an estimate, so the time left shows a dash."
+    },
+    {
+      "title": "Read the finish time",
+      "text": "The page shows the remaining time and the expected finish clock time. Recalculate with a fresh speed from time to time, because a real task rarely runs at a perfectly constant rate."
+    }
+  ],
+  "details": [
+    {
+      "heading": "The calculation",
+      "text": "Remaining work equals the total minus the completed amount. Dividing that by the speed gives the time left in the chosen unit, which is turned into milliseconds. The finish time is the current time plus that duration. Progress is completed divided by total, shown as a percentage between 0 and 100. Nothing more is involved, which is why the estimate is only as good as the speed you enter."
+    },
+    {
+      "heading": "Choosing a realistic speed",
+      "text": "Measure your speed over a recent stretch of work rather than from the very start, when caches are cold and things run slowly. For a download, use the current rate. For manual work, count what you did in the last hour. If the speed varies a lot, run two estimates, one fast and one slow, to get a range for the finish."
+    },
+    {
+      "heading": "How the time is shown",
+      "text": "Durations appear in days, hours, minutes and seconds, leaving out any part that is zero, so ninety minutes reads as 1h 30m, and a three-day job reads in days first. Seconds are rounded up, so the estimate never shows less time than the maths requires. The finish clock time uses your device's local time zone."
+    },
+    {
+      "heading": "When the estimate misleads",
+      "text": "Linear estimates fail when the speed changes, for example a download that slows near the end, a batch whose later items are heavier, or work that stops overnight. They also ignore breaks. Treat the result as a planning aid and update it as new numbers arrive, rather than as a promise."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What units can I use?",
+      "a": "Any, as long as total, completed and speed use the same one. If the total is in gigabytes and your speed is gigabytes per hour, the result is correct. Mixing megabytes and gigabytes gives a wrong answer."
+    },
+    {
+      "q": "Why does the time left show a dash?",
+      "a": "A speed of zero, or an empty speed field, means the job would never finish at that rate, so no duration can be calculated. Enter a speed above zero."
+    },
+    {
+      "q": "What if I have already completed more than the total?",
+      "a": "The remaining amount is set to zero and progress is shown as 100 percent. Check the total in case it was entered wrongly. The bar then fills completely."
+    },
+    {
+      "q": "Can I estimate a task that spans several days?",
+      "a": "Yes. Durations longer than a day are shown with a day count, and the finish time is calculated from the current date and time. Remember to account for breaks if work stops overnight."
+    },
+    {
+      "q": "Why is the finish time different from what I expected?",
+      "a": "The finish time is based on your device clock and a constant speed. If your clock is off, or the speed was entered per minute instead of per hour, the result will shift accordingly. Check the unit selector first."
+    },
+    {
+      "q": "Are the figures I enter saved?",
+      "a": "No. The calculation happens in your browser and the numbers are not stored, so the page forgets them when you leave. Note the result somewhere if you need it later."
+    }
+  ],
+  "related": [
+    "percentage-calculator",
+    "benchmark-builder",
+    "temperature-converter"
+  ]
+}

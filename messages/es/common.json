@@ -17,6 +17,7 @@
       "downloadFile": "Descargar Archivo",
       "getStarted": "Comenzar",
       "learnMore": "Saber Más",
+      "loading": "Cargando…",
       "new": "Nuevo",
       "open": "Abrir",
       "process": "Procesar",
@@ -115,6 +116,18 @@
     "signIn": "Iniciar Sesión",
     "signOut": "Cerrar Sesión"
   },
+  "Consent": {
+    "title": "Tus opciones de privacidad",
+    "text": "Usamos Google Analytics para saber qué herramientas se utilizan. Solo guarda cookies de analítica si aceptas.",
+    "accept": "Aceptar analítica",
+    "reject": "Rechazar",
+    "settings": "Opciones de privacidad"
+  },
+  "ToolContent": {
+    "howTo": "Cómo usar {tool}",
+    "faq": "Preguntas frecuentes",
+    "related": "Herramientas relacionadas"
+  },
   "Footer": {
     "description": "Herramientas en línea rápidas, seguras y modernas para desarrolladores, creadores y tareas digitales diarias. Totalmente aisladas dentro de tu navegador para una configuración de privacidad óptima.",
     "aboutUs": "Sobre Nosotros",
@@ -132,6 +145,7 @@
     "termsConditions": "Términos y Condiciones",
     "social": {
       "github": "GitHub",
+      "linkedin": "LinkedIn",
       "twitter": "Twitter",
       "website": "Sitio Web"
     }
@@ -146,6 +160,7 @@
     "title": "Todas tus Herramientas Tecnológicas Esenciales en un Solo Lugar",
     "description": "Herramientas en línea rápidas, gratuitas y modernas para desarrolladores, estudiantes y creadores. Todo diseñado para la velocidad y la simplicidad.",
     "startTools": "Comenzar",
+    "aboutLink": "Sobre Tech Tools",
     "intro": "Generadores de QR, pruebas de velocidad, conversores de imagen, selectores de color, herramientas para desarrolladores — todo en tu navegador, de forma segura.",
     "previewAlt": "Vista previa del código QR generado con TechTools",
     "encoded": "Cifrado AES-256",
@@ -384,7 +399,7 @@
       },
       "contact": {
         "question": "¿Cómo puedo contactar con soporte técnico?",
-        "answer": "Simplemente usa nuestro formulario de contacto o escribe directamente a support@techtools.dev para asistencia con operaciones masivas, licencias de API o para reportar errores."
+        "answer": "Simplemente usa nuestro formulario de contacto o escribe directamente a support@ilovetechtools.com para asistencia con operaciones masivas, licencias de API o para reportar errores."
       }
     }
   },
@@ -458,6 +473,13 @@
         }
       }
     }
+  },
+  "ErrorPage": {
+    "badge": "Algo salió mal",
+    "title": "No pudimos cargar esta página",
+    "description": "La herramienta tuvo un problema inesperado. Inténtalo de nuevo o vuelve al inicio y elige otra herramienta.",
+    "retry": "Intentar de nuevo",
+    "home": "Ir al inicio"
   },
   "NotFound": {
     "title": "Página No Encontrada",

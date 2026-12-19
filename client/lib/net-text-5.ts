@@ -1,49 +1,28 @@
+import { stringify as stringifyToml } from "smol-toml";
+
 export type JsonValue = null | boolean | number | string | JsonValue[] | { [key: string]: JsonValue };
 
-const bareKey = /^[A-Za-z0-9_-]+$/;
-const tomlKey = (key: string) => bareKey.test(key) ? key : JSON.stringify(key);
-const tomlString = (value: string) => JSON.stringify(value).replace(/\u2028|\u2029/g, (char) => char === "\u2028" ? "\\u2028" : "\\u2029");
-const isRecord = (value: JsonValue): value is Record<string, JsonValue> => typeof value === "object" && value !== null && !Array.isArray(value);
-const isPrimitive = (value: JsonValue) => value === null || typeof value === "boolean" || typeof value === "number" || typeof value === "string";
-
-function tomlValue(value: JsonValue): string {
-  if (value === null) return '""';
-  if (typeof value === "string") return tomlString(value);
-  if (typeof value === "number") {
-    if (!Number.isFinite(value)) throw new Error("TOML does not support non-finite numbers.");
-    return String(value);
-  }
-  if (typeof value === "boolean") return String(value);
-  if (Array.isArray(value)) return `[${value.map((item) => isRecord(item) ? `{ ${Object.entries(item).map(([key, nested]) => `${tomlKey(key)} = ${tomlValue(nested)}`).join(", ")} }` : tomlValue(item)).join(", ")}]`;
-  throw new Error("Objects must be written as TOML tables.");
-}
-
-function writeTable(value: Record<string, JsonValue>, path: string[], output: string[], header = false) {
-  if (header) output.push(`[${path.map(tomlKey).join(".")}]`);
-  for (const [key, nested] of Object.entries(value)) if (!isRecord(nested) && !(Array.isArray(nested) && nested.some(isRecord))) output.push(`${tomlKey(key)} = ${tomlValue(nested)}`);
-  for (const [key, nested] of Object.entries(value)) {
-    const childPath = [...path, key];
-    if (isRecord(nested)) {
-      if (output.length && output.at(-1) !== "") output.push("");
-      writeTable(nested, childPath, output, true);
-    } else if (Array.isArray(nested) && nested.every(isRecord)) {
-      for (const item of nested) {
-        if (output.length && output.at(-1) !== "") output.push("");
-        output.push(`[[${childPath.map(tomlKey).join(".")}]]`);
-        writeTable(item, childPath, output);
-      }
+// TOML has no null, so null members are dropped (and nulls inside arrays are removed).
+function dropNulls(value: JsonValue): JsonValue | undefined {
+  if (value === null) return undefined;
+  if (Array.isArray(value)) return value.map(dropNulls).filter((item): item is JsonValue => item !== undefined);
+  if (typeof value === "object") {
+    const out: Record<string, JsonValue> = {};
+    for (const [key, nested] of Object.entries(value)) {
+      const cleaned = dropNulls(nested);
+      if (cleaned !== undefined) out[key] = cleaned;
     }
+    return out;
   }
+  return value;
 }
 
 export function jsonToToml(input: string): string {
   const parsed = JSON.parse(input) as JsonValue;
-  if (isRecord(parsed)) {
-    const output: string[] = [];
-    writeTable(parsed, [], output);
-    return output.join("\n").trim();
+  if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
+    throw new Error("TOML needs a JSON object at the top level, for example {\"key\": \"value\"}.");
   }
-  return `value = ${tomlValue(parsed)}`;
+  return stringifyToml(dropNulls(parsed) as Record<string, JsonValue>).trim();
 }
 
 export type DiffLine = { left?: string; right?: string; status: "same" | "added" | "removed" | "modified" };
@@ -94,8 +73,11 @@ export function calculateCompletionEta(total: number, completed: number, speed: 
 
 export function formatDuration(milliseconds: number | null) {
   if (milliseconds === null || !Number.isFinite(milliseconds)) return "—";
-  const seconds = Math.ceil(Math.max(0, milliseconds) / 1000);
-  const hours = Math.floor(seconds / 3600);
-  const minutes = Math.floor((seconds % 3600) / 60);
-  return [hours && `${hours}h`, minutes && `${minutes}m`, `${seconds % 60}s`].filter(Boolean).join(" ");
+  const total = Math.ceil(Math.max(0, milliseconds) / 1000);
+  const days = Math.floor(total / 86400);
+  const hours = Math.floor((total % 86400) / 3600);
+  const minutes = Math.floor((total % 3600) / 60);
+  const seconds = total % 60;
+  const parts = [days && `${days}d`, hours && `${hours}h`, minutes && `${minutes}m`, seconds && `${seconds}s`].filter(Boolean);
+  return parts.length ? parts.join(" ") : "0s";
 }

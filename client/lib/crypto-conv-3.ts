@@ -51,7 +51,7 @@ export function textToUnicode(value: string, format: "codePoint" | "escape" = "c
 }
 
 export function unicodeToText(value: string) {
-  return value.replace(/(?:U\+([0-9a-fA-F]{2,6})|\\u\{([0-9a-fA-F]{1,6})\}|\\u([0-9a-fA-F]{4}))/g, (token, codePointHex, bracedHex, escapedHex) => {
+  return value.replace(/\\u([dD][89abAB][0-9a-fA-F]{2})\\u([dD][c-fC-F][0-9a-fA-F]{2})/g, (_t, hi, lo) => String.fromCharCode(parseInt(hi, 16), parseInt(lo, 16))).replace(/(?:U\+([0-9a-fA-F]{2,6})|\\u\{([0-9a-fA-F]{1,6})\}|\\u([0-9a-fA-F]{4}))/g, (token, codePointHex, bracedHex, escapedHex) => {
     const codePoint = Number.parseInt(codePointHex || bracedHex || escapedHex, 16);
     return codePoint <= 0x10ffff && !(codePoint >= 0xd800 && codePoint <= 0xdfff) ? String.fromCodePoint(codePoint) : token;
   });

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { useRouter, usePathname } from "next/navigation";
+import { usePathname } from "next/navigation";
 import Image from "next/image";
 import {
   ChevronDown,
@@ -26,6 +26,7 @@ import {
   HelpCircle,
   FolderTree
 } from "lucide-react";
+import NextLink from "next/link";
 import { Link, stripLocalePrefix, useLocation } from "@/lib/router-compat";
 import { DASHBOARD_CATEGORIES } from "@/lib/dashboards-config";
 import { cn } from "@/lib/utils";
@@ -63,7 +64,6 @@ const LANGUAGES = [
 
 export default function Navbar({ collapsed, onCollapsedChange }: NavbarProps) {
   const location = useLocation();
-  const router = useRouter();
   const pathname = usePathname();
   const currentPath = stripLocalePrefix(location.pathname);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -284,7 +284,7 @@ export default function Navbar({ collapsed, onCollapsedChange }: NavbarProps) {
           100% Browser Private
         </span>
         <div className="flex items-center gap-2">
-          <Link to="/privacy" className="hover:underline">Privacy</Link>
+          <Link to="/privacy-policy" className="hover:underline">Privacy</Link>
           <span>•</span>
           <Link to="/help" className="hover:underline">Help</Link>
         </div>
@@ -385,41 +385,51 @@ export default function Navbar({ collapsed, onCollapsedChange }: NavbarProps) {
               <ChevronDown size={12} className="text-slate-400" />
             </button>
 
+            {/* Always in the page as real links (one per language); only the display toggles. */}
             {langMenuOpen && (
-              <>
-                <div className="fixed inset-0 z-10" onClick={() => setLangMenuOpen(false)} aria-hidden="true" />
-                <div className="absolute right-0 top-11 z-20 w-44 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-1.5 shadow-2xl space-y-0.5">
-                  <div className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                    Language
-                  </div>
-                  {LANGUAGES.map((lang) => (
-                    <button
-                      key={lang.code}
-                      onClick={() => {
-                        setLocale(lang.code as any);
-                        setLangMenuOpen(false);
-                        // Change URL to new locale while preserving the current route
-                        const pathWithoutLocale = stripLocalePrefix(pathname);
-                        const newPath = `/${lang.code}${pathWithoutLocale}`;
-                        router.push(newPath);
-                      }}
-                      className={cn(
-                        "w-full flex items-center justify-between rounded-xl px-2.5 py-1.5 text-xs font-medium transition-colors",
-                        locale === lang.code
-                          ? "bg-[#10A968]/15 text-[#10A968] font-bold"
-                          : "text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
-                      )}
-                    >
-                      <span className="flex items-center gap-2">
-                        <span>{lang.flag}</span>
-                        <span>{lang.label}</span>
-                      </span>
-                      {locale === lang.code && <span className="h-1.5 w-1.5 rounded-full bg-[#10A968]" />}
-                    </button>
-                  ))}
-                </div>
-              </>
+              <div className="fixed inset-0 z-10" onClick={() => setLangMenuOpen(false)} aria-hidden="true" />
             )}
+            <nav
+              aria-label="Language"
+              className={cn(
+                "absolute right-0 top-11 z-20 w-44 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-1.5 shadow-2xl space-y-0.5",
+                langMenuOpen ? "block" : "hidden"
+              )}
+            >
+              <div className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                Language
+              </div>
+              {LANGUAGES.map((lang) => {
+                const pathWithoutLocale = stripLocalePrefix(pathname);
+                const href = `/${lang.code}${pathWithoutLocale === "/" ? "" : pathWithoutLocale}`;
+                return (
+                  <NextLink
+                    key={lang.code}
+                    href={href}
+                    hrefLang={lang.code === "pt" ? "pt-BR" : lang.code}
+                    lang={lang.code === "pt" ? "pt-BR" : lang.code}
+                    prefetch={false}
+                    aria-current={locale === lang.code ? "true" : undefined}
+                    onClick={() => {
+                      setLocale(lang.code as any);
+                      setLangMenuOpen(false);
+                    }}
+                    className={cn(
+                      "w-full flex items-center justify-between rounded-xl px-2.5 py-1.5 text-xs font-medium transition-colors",
+                      locale === lang.code
+                        ? "bg-[#10A968]/15 text-[#10A968] font-bold"
+                        : "text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+                    )}
+                  >
+                    <span className="flex items-center gap-2">
+                      <span>{lang.flag}</span>
+                      <span>{lang.label}</span>
+                    </span>
+                    {locale === lang.code && <span className="h-1.5 w-1.5 rounded-full bg-[#10A968]" />}
+                  </NextLink>
+                );
+              })}
+            </nav>
           </div>
         </div>
       </header>

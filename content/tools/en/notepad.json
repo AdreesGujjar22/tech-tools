@@ -1,0 +1,70 @@
+{
+  "intro": "A plain text notepad in your browser. Type notes, and they are saved automatically on this device after a second of inactivity, so they are still there when you return. Open a text file, download your note, copy it, and see live counts of words, characters, lines and your cursor position.",
+  "steps": [
+    {
+      "title": "Write your note",
+      "text": "Click in the large area and type. A line and column indicator follows your cursor, and the counters for words and characters update as you go."
+    },
+    {
+      "title": "Let it autosave",
+      "text": "A second after you stop typing, the note is stored in your browser together with its file name, and the page shows the time of the last save in green under the writing area."
+    },
+    {
+      "title": "Open or download",
+      "text": "Use upload to open a text file from your computer and download to save the note as a file. Rename the file name field first if you want a different name."
+    },
+    {
+      "title": "Clear or start a new note",
+      "text": "Both options ask you to confirm before anything is removed. Clearing also removes the saved copy, so the empty note stays empty after a reload."
+    }
+  ],
+  "details": [
+    {
+      "heading": "Where the note is kept",
+      "text": "Autosave uses your browser's local storage. The note stays on this device and this browser, under this site's address. It is not on a server, so it will not appear on another computer or phone, and it is lost if you clear site data or use a private window that wipes storage when closed. Download important notes as files."
+    },
+    {
+      "heading": "What the counters measure",
+      "text": "Words are groups of characters separated by spaces or line breaks. Characters are counted with and without whitespace, which matters for limits such as social post lengths. The line and column show where the cursor sits, and they update when you type, click or move with the arrow keys."
+    },
+    {
+      "heading": "Files and encoding",
+      "text": "Opening a file reads it as text, and downloading writes plain text. For ordinary notes, code snippets, logs and lists this is ideal. A document in a binary format such as Word or PDF will not display usefully, because it is not plain text. The same file can be reopened here later."
+    },
+    {
+      "heading": "When storage is unavailable",
+      "text": "Some browsers block local storage in strict privacy modes. The notepad still works for typing, copying and downloading, but the note cannot be remembered between visits, and no error is shown. If you rely on a note, download a copy regularly, or copy it into a document you control."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Where is my note stored?",
+      "a": "In your browser's local storage on this device. It is not sent to a server, so it is private, but it also cannot be opened from another device."
+    },
+    {
+      "q": "Why did my note disappear?",
+      "a": "Clearing browsing data, using a private window or switching to another browser removes or hides the stored copy. Download notes you want to keep as files."
+    },
+    {
+      "q": "Does autosave save an empty note?",
+      "a": "An emptied note replaces the saved copy, which means the stored version is removed. That way a note you cleared on purpose does not come back after a reload."
+    },
+    {
+      "q": "Can I open the same file again after editing it?",
+      "a": "Yes. The file chooser is reset after each upload, so choosing the same file name again loads it again. You can reopen the file as many times as needed."
+    },
+    {
+      "q": "How do I keep a backup?",
+      "a": "Press download to save a text file. For regular backups, copy the note into a document in your cloud storage, because browser storage can be cleared without warning."
+    },
+    {
+      "q": "Is anything I write uploaded?",
+      "a": "No. The note is stored and processed in your browser only. There is no account and nothing is transmitted when you type. Your note never travels over the internet."
+    }
+  ],
+  "related": [
+    "text-statistics",
+    "text-diff",
+    "markdown-to-html"
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "intro": "Paste XML and get it back indented, one element per line, with the indentation of your choice: two spaces, four spaces or tabs. The document is checked first, so a mismatched tag or an unclosed quote is reported with a message and a line number. Text inside elements is never altered, only the layout around it.",
+  "steps": [
+    {
+      "title": "Paste your XML",
+      "text": "Put a document or a fragment with a single root element into the input box. A small example with an attribute and an empty element is loaded so you can see how output looks."
+    },
+    {
+      "title": "Choose the indentation",
+      "text": "Pick two spaces, four spaces or tabs. Match the convention of your project, since this only affects the whitespace between elements."
+    },
+    {
+      "title": "Read the formatted result",
+      "text": "Each child element starts on its own line, indented one level below its parent. Elements that contain only text stay on one line, such as a name tag with its value."
+    },
+    {
+      "title": "Fix errors if shown",
+      "text": "When the XML is not well formed, an error message says what is wrong and where. Correct that spot and the formatted version appears. Then copy it with the copy button."
+    }
+  ],
+  "details": [
+    {
+      "heading": "What counts as well formed",
+      "text": "XML is strict. Every opening tag needs a closing tag with the same name, or must be written as a self-closing tag. Tags must nest properly, attribute values must be quoted, there must be one root element, and special characters such as the ampersand and the less-than sign must be written as entities.\n\nThe formatter validates against those rules before it touches the layout. A document that fails is reported, not guessed at."
+    },
+    {
+      "heading": "Whitespace is part of the data",
+      "text": "In XML, spaces and line breaks inside an element can be content. For that reason the formatter keeps any element that holds text exactly as written, on a single line. An element that mixes text and child tags, as in a sentence with bold words, is also left in one piece.\n\nOnly the whitespace between elements, where it carries no meaning, is rearranged."
+    },
+    {
+      "heading": "Comments, CDATA and declarations",
+      "text": "The XML declaration, processing instructions, comments and the document type line are kept and placed on their own lines. CDATA sections, which hold text that would otherwise need escaping, are preserved as they are.\n\nThe formatter does not check a document against a schema or a DTD, and it does not reorder attributes."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Why is my XML reported as invalid?",
+      "a": "Usual causes are a closing tag that does not match its opening tag, an attribute value without quotes, a stray ampersand or less-than sign in the text, or more than one root element. The message names the problem and the line to look at."
+    },
+    {
+      "q": "Does formatting change the meaning of the document?",
+      "a": "No. Whitespace between elements is rearranged, but text content and attribute values are kept exactly as written. Elements with text stay on one line, so no extra spaces or line breaks are added inside them."
+    },
+    {
+      "q": "Can it format HTML as well?",
+      "a": "Only when the HTML is also well-formed XML, which ordinary HTML usually is not. Unclosed tags such as a plain line break or an attribute without quotes will be rejected. Use an HTML formatter or your editor for web pages."
+    },
+    {
+      "q": "Does it support namespaces and prefixes?",
+      "a": "Yes. Prefixes such as xsi or soap are treated as part of the tag and attribute names and are kept unchanged. The tool does not resolve them to addresses or validate them against a schema."
+    },
+    {
+      "q": "Is my XML sent to a server?",
+      "a": "No. Validation and formatting are performed locally by code in your browser. Configuration files, invoices and API messages that contain private data are not transmitted anywhere."
+    }
+  ],
+  "related": [
+    "xml-to-json-converter",
+    "json-to-xml-converter",
+    "html-entities"
+  ]
+}

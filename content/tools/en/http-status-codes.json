@@ -1,0 +1,62 @@
+{
+  "intro": "Search 60 HTTP status codes by number, name or description, and filter them by family: informational, success, redirection, client error and server error. Each entry gives the standard name and a plain-language meaning. It helps when you read an API response, debug a redirect or choose the right code for a new endpoint.",
+  "steps": [
+    {
+      "title": "Search",
+      "text": "Type a number such as 404, a name such as Not Found, or a word from the description, such as redirect or rate. The table shrinks to matching rows as you type."
+    },
+    {
+      "title": "Filter by category",
+      "text": "Use the dropdown to show only one family. It is handy when you only want the server errors or just the redirect codes."
+    },
+    {
+      "title": "Read the row",
+      "text": "Each row has the code, the official name, its category and a short explanation of when it is used. The result counter above the table shows how many rows match."
+    },
+    {
+      "title": "Pick the right code for your API",
+      "text": "Compare similar codes, such as 401 and 403 or 301 and 308, before choosing. The descriptions point out the differences in meaning."
+    }
+  ],
+  "details": [
+    {
+      "heading": "The five families",
+      "text": "The first digit tells the story. 1xx codes are provisional and ask the client to wait. 2xx means the request worked. 3xx tells the client to look somewhere else. 4xx means the client sent something the server will not accept, and 5xx means the server failed on a valid request.\n\nMonitoring tools often alert on a rise in 5xx and look at 4xx as a sign of broken links or bad clients."
+    },
+    {
+      "heading": "Codes that are easily confused",
+      "text": "401 means the request lacks valid credentials, while 403 means the server knows who you are and still refuses. 301 and 308 are both permanent redirects, but 308 keeps the request method, which matters for POST. 302 and 307 are the temporary pair in the same way.\n\nA 404 says the resource does not exist, and a 410 says it existed and was removed on purpose, which search engines treat as a stronger signal."
+    },
+    {
+      "heading": "What the list covers",
+      "text": "The directory holds the codes defined in the main HTTP standards plus common WebDAV ones. Unofficial values that appear in the wild, such as the 499 or the 52x family used by some proxies and content networks, are not part of the standard and are not listed.\n\nA code you do not find here may be vendor specific, so check the documentation of that service."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the difference between 401 and 403?",
+      "a": "A 401 response means authentication is missing or failed, and the client may retry with proper credentials. A 403 means the server understood who you are and still denies access, so logging in again will not help. Use 404 if the existence of a resource should be hidden."
+    },
+    {
+      "q": "Which redirect code should I use?",
+      "a": "Use 301 or 308 for a permanent move, and 302 or 307 for a temporary one. The 307 and 308 variants guarantee the request method and body are kept, while old clients may turn a POST into a GET after 301 or 302."
+    },
+    {
+      "q": "What does 429 mean?",
+      "a": "It means too many requests: the client has hit a rate limit. Servers usually add a Retry-After header telling you how many seconds to wait. Clients should slow down and retry later, ideally with growing delays."
+    },
+    {
+      "q": "Is 418 a real status code?",
+      "a": "It comes from an April Fools' joke specification for a coffee pot protocol, and it says the server is a teapot. It is not meant for real use, but it is widely recognised, and some services return it deliberately."
+    },
+    {
+      "q": "Why is a code I saw not in the list?",
+      "a": "Some numbers are unofficial extensions made by specific products, such as proxies, content networks or frameworks. This directory shows the codes from the HTTP standards and common WebDAV ones, so vendor-specific values need that vendor's documentation."
+    }
+  ],
+  "related": [
+    "mime-types",
+    "url-parser",
+    "json-formatter-minifier"
+  ]
+}

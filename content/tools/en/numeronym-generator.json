@@ -1,0 +1,62 @@
+{
+  "intro": "Shorten words the way developers write i18n and k8s: the first letter, the number of letters in between and the last letter. Enter a single word or a whole phrase and every word long enough is converted, while short words stay as they are. You can set the minimum length that triggers the change.",
+  "steps": [
+    {
+      "title": "Enter a word or a phrase",
+      "text": "The box starts with internationalization, which becomes i18n. Type another word, or several words separated by spaces, to convert them all in one go."
+    },
+    {
+      "title": "Set the minimum word length",
+      "text": "The default is 4, so words of four letters or more are shortened. Raise the number to leave medium words alone, or lower it to shorten almost everything."
+    },
+    {
+      "title": "Read the result",
+      "text": "The numeronym appears below, with spaces and punctuation kept where they were. Words shorter than the minimum are copied unchanged."
+    },
+    {
+      "title": "Use it where it helps",
+      "text": "Numeronyms fit in code names, hashtags and chat. Spell the full word the first time you use one in documentation, so that readers know what it stands for."
+    }
+  ],
+  "details": [
+    {
+      "heading": "How the rule works",
+      "text": "A numeronym keeps the first and last letters of a word and replaces everything in between with the count of those letters. Internationalization has 20 letters, so 18 sit between the i and the n, giving i18n. Localization becomes l10n, and accessibility becomes a11y.\n\nThe form was popularised by the way engineers abbreviate long technical words, and later reached names such as k8s for Kubernetes."
+    },
+    {
+      "heading": "Why a minimum length exists",
+      "text": "For a word with only a few letters, the shortened form is not shorter or clearer. Cat would become c1t, which is the same length and harder to read. The minimum length stops the tool from touching such words.\n\nA setting of 4 means that a four-letter word like hello, the ones with five letters, becomes h3o, which does save space but is rarely helpful, so many people prefer a higher value for ordinary text."
+    },
+    {
+      "heading": "When not to use them",
+      "text": "Numeronyms are insider shorthand. They are poor choices for headings, interface labels and search-optimised text, since people do not search for i18n when they mean internationalization. Use them in code, tickets and chat, where the audience already knows the convention."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How is i18n calculated?",
+      "a": "Internationalization starts with i and ends with n. Between them there are 18 letters, so the numeronym is i, 18, n. The same count applies to any word: subtract two from its length for the number in the middle."
+    },
+    {
+      "q": "What happens to short words?",
+      "a": "Words shorter than the minimum length are copied unchanged. With the default of 4, words with one, two or three letters stay as they are, while any word of four letters or more is converted."
+    },
+    {
+      "q": "Does it convert whole sentences?",
+      "a": "Yes. Every word is handled on its own, and spaces and punctuation between words stay in place. That makes it possible to turn a phrase into a string of numeronyms in one step."
+    },
+    {
+      "q": "Can I turn a numeronym back into a word?",
+      "a": "No, the conversion loses the middle letters, and many words share the same form. For example, a word starting with a and ending with y with eleven letters between them could be several different words."
+    },
+    {
+      "q": "Is the text sent anywhere?",
+      "a": "No. Each word is converted locally the moment you type, and no copy of your phrase is transmitted or kept. Close the tab and the text is gone from the page."
+    }
+  ],
+  "related": [
+    "case-converter",
+    "slugify-string",
+    "text-statistics"
+  ]
+}

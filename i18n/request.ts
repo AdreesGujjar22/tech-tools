@@ -8,6 +8,8 @@ export default getRequestConfig(async () => {
 
   return {
     locale,
+    // Fixed so server and browser format dates identically (and next-intl stops warning).
+    timeZone: "UTC",
     messages: await loadMessages(locale),
   };
 });

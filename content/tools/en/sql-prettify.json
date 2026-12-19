@@ -1,0 +1,62 @@
+{
+  "intro": "Paste a messy SQL statement and get it back with each major clause on its own line, keywords in capitals and conditions indented. Text inside quotes and comments is left exactly as you typed it. The formatting happens instantly in your browser, so queries that mention real table names stay private.",
+  "steps": [
+    {
+      "title": "Paste the query",
+      "text": "Put the SQL in the upper box. A one-line example is loaded to show the effect. Statements copied from logs, ORMs or chat messages usually arrive in a single unreadable line."
+    },
+    {
+      "title": "Read the formatted version",
+      "text": "The lower box updates as you type. Clauses such as SELECT, FROM, WHERE and GROUP BY start new lines, and AND or OR conditions are indented under their clause."
+    },
+    {
+      "title": "Check strings and comments",
+      "text": "Quoted values, quoted column names and comments appear unchanged. This protects data like a name containing the word and from being split."
+    },
+    {
+      "title": "Copy it into your editor",
+      "text": "Select the text in the lower box and paste it into your client, a pull request or documentation. The output is plain text with no hidden characters."
+    }
+  ],
+  "details": [
+    {
+      "heading": "What gets reformatted",
+      "text": "Runs of spaces and line breaks in the code are collapsed, commas are followed by one space, and these keywords start a new line: SELECT, FROM, WHERE, the join types, ON, GROUP BY, ORDER BY, HAVING, LIMIT, UNION, VALUES, SET, INSERT INTO, UPDATE, DELETE FROM and CREATE TABLE. AND and OR are indented two spaces.\n\nThe keywords are written in capitals, which is a convention rather than a requirement. Databases treat them without regard to case."
+    },
+    {
+      "heading": "What is deliberately left alone",
+      "text": "Single-quoted strings, double-quoted and backtick-quoted names, line comments that start with two dashes and block comments between slash-star markers are copied verbatim. Reformatting inside them could change the meaning of a query, for instance turning a stored sentence into a different value.\n\nThe tool does not parse the statement, so it cannot reorder or correct anything."
+    },
+    {
+      "heading": "Limits of a keyword formatter",
+      "text": "This is a lightweight reflow and not a full parser. Subqueries are not indented by depth, long column lists stay on one line, and dialect-specific syntax is passed through unchanged. For readability work and quick reviews it is plenty. For enforcing a strict team style, use a formatter built into your editor or CI."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Does formatting change what the query does?",
+      "a": "No. Only whitespace outside quotes and comments is altered, and keywords change case, which databases ignore. The statement stays equivalent. Run it once in a safe environment if you want to confirm before replacing production code."
+    },
+    {
+      "q": "Which SQL dialects work?",
+      "a": "Any that uses ordinary keywords, including MySQL, PostgreSQL, SQLite, SQL Server and Oracle. Because the tool never parses the statement, vendor-specific functions and syntax simply pass through, though special layouts are not understood."
+    },
+    {
+      "q": "Why are my subqueries not indented?",
+      "a": "The formatter works at the level of keywords and does not track nesting depth. Clauses inside parentheses start on new lines but align with the outer query. For deep nesting, adjust the indentation by hand after formatting."
+    },
+    {
+      "q": "Is my query uploaded anywhere?",
+      "a": "No. The text is reflowed by a script running in your browser tab, with no network request. Queries that reveal table layouts or internal column names never leave your device."
+    },
+    {
+      "q": "Can it minify SQL as well?",
+      "a": "Not on this page. It only expands a query into readable lines. To shrink a statement back to one line, select the output and remove line breaks in your editor, taking care around comments."
+    }
+  ],
+  "related": [
+    "json-formatter-minifier",
+    "regex-tester",
+    "text-statistics"
+  ]
+}

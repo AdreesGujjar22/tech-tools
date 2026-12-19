@@ -6,9 +6,11 @@ import emailjs from "@emailjs/browser";
 import { useTranslations } from "next-intl";
 import FaqSection from "@/components/FaqSection";
 import { getFaqsForRoute } from "@/lib/faq-data";
+import { getSocialLinks } from "@/lib/social-links";
 
 export default function Contact() {
   const t = useTranslations("Contact");
+  const socialLinks = getSocialLinks();
   const faqs = getFaqsForRoute("unknown-slug");
   const [formData, setFormData] = useState({
     name: "",
@@ -204,36 +206,29 @@ export default function Contact() {
                 </div>
               </div>
 
-              {/* Social Media */}
-              <div className="premium-card p-6 rounded-2xl border border-border/40 hover:shadow-lg transition-all">
-                <h3 className="text-xl font-bold mb-6">{t("followUs")}</h3>
-                <div className="flex gap-4">
-                  <a
-                    href="https://twitter.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-12 h-12 rounded-lg bg-primary/10 border border-primary/15 flex items-center justify-center hover:bg-primary/20 hover:shadow-md hover:scale-110 transition-all"
-                  >
-                    <Twitter className="w-5 h-5 text-primary" />
-                  </a>
-                  <a
-                    href="https://linkedin.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-12 h-12 rounded-lg bg-primary/10 border border-primary/15 flex items-center justify-center hover:bg-primary/20 hover:shadow-md hover:scale-110 transition-all"
-                  >
-                    <Linkedin className="w-5 h-5 text-primary" />
-                  </a>
-                  <a
-                    href="https://github.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-12 h-12 rounded-lg bg-primary/10 border border-primary/15 flex items-center justify-center hover:bg-primary/20 hover:shadow-md hover:scale-110 transition-all"
-                  >
-                    <Github className="w-5 h-5 text-primary" />
-                  </a>
+              {/* Social Media: shown only for profiles that are set (see client/lib/social-links.ts) */}
+              {socialLinks.length > 0 && (
+                <div className="premium-card p-6 rounded-2xl border border-border/40 hover:shadow-lg transition-all">
+                  <h3 className="text-xl font-bold mb-6">{t("followUs")}</h3>
+                  <div className="flex gap-4">
+                    {socialLinks.map(({ kind, url }) => {
+                      const Icon = kind === "github" ? Github : kind === "twitter" ? Twitter : Linkedin;
+                      return (
+                        <a
+                          key={kind}
+                          href={url}
+                          target="_blank"
+                          rel="noopener noreferrer me"
+                          aria-label={kind}
+                          className="w-12 h-12 rounded-lg bg-primary/10 border border-primary/15 flex items-center justify-center hover:bg-primary/20 hover:shadow-md hover:scale-110 transition-all"
+                        >
+                          <Icon className="w-5 h-5 text-primary" />
+                        </a>
+                      );
+                    })}
+                  </div>
                 </div>
-              </div>
+              )}
 
               {/* Quick Response */}
               <div className="premium-card p-6 rounded-2xl border border-border/40 bg-gradient-indigo-soft hover:shadow-lg transition-all">

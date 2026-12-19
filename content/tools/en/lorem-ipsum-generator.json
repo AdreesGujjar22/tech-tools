@@ -1,0 +1,62 @@
+{
+  "intro": "Produce placeholder text for layouts and mockups by choosing paragraphs, sentences or words and setting how many you need. The text is the classic Latin passage, repeated and trimmed to your count. It shows a live word and character total and lets you copy, download or share the result.",
+  "steps": [
+    {
+      "title": "Choose the unit",
+      "text": "Pick paragraphs, sentences or words. Paragraphs suit body copy, sentences suit captions and cards, and words suit headings, buttons and labels."
+    },
+    {
+      "title": "Set the amount",
+      "text": "Use the slider to select how many of the chosen unit to create. The label beside it shows the current number, and the text area refreshes each time you move it."
+    },
+    {
+      "title": "Check the totals",
+      "text": "The word and character counters help you match a design brief, such as a card that must hold about 40 words."
+    },
+    {
+      "title": "Copy or download",
+      "text": "Use the copy button to place the text on the clipboard, or the download button to save a text file. The share option gives a link to the current settings."
+    }
+  ],
+  "details": [
+    {
+      "heading": "Why designers use filler text",
+      "text": "Real copy draws attention to its meaning, and a reviewer starts to judge the wording instead of the layout. Neutral Latin-looking text has a natural spread of word and line lengths, so a mockup shows how real paragraphs will wrap without distracting anyone.\n\nThe passage goes back to a work by Cicero from 45 BC, which was scrambled and shortened in the printing trade long ago, which is why it reads as Latin but carries no sense."
+    },
+    {
+      "heading": "What the generator produces",
+      "text": "The source is one standard paragraph of about 70 words. Paragraph mode repeats it as many times as you ask. Word and sentence modes cut that source into pieces and loop around when you need more than it contains.\n\nBecause the output is repetitive by design, it is meant for layout checks. Do not publish it, and replace it before launch."
+    },
+    {
+      "heading": "Mind the real content",
+      "text": "Filler hides problems. A name field in a mockup holds two short words, but real names can be long. A headline in Latin fits on two lines, while a German translation may need four. Test with a few extreme cases next to the placeholder text, such as very long words and short single-line values."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Is the text really Latin?",
+      "a": "It derives from a passage by Cicero, but the words were altered and rearranged, so it is not correct Latin and has no useful meaning. That is intentional: it keeps readers focused on shape and rhythm instead of content."
+    },
+    {
+      "q": "How many words are in one paragraph?",
+      "a": "The built-in paragraph is about 70 words, so five paragraphs give roughly 350 words. The live counter on the page shows the exact number for your selection, so use it when a design has a strict length."
+    },
+    {
+      "q": "Can I get text in another language?",
+      "a": "No. The generator produces only the standard Latin-style passage. For other scripts, paste sample text in that language, because letter shapes, word length and line breaks differ and can change how a layout behaves."
+    },
+    {
+      "q": "Is it free for commercial work?",
+      "a": "Yes. The passage is ancient and in the public domain, and the page asks for nothing in return. Use the output in client mockups, templates and prototypes without attribution."
+    },
+    {
+      "q": "Does the page store what I generate?",
+      "a": "No. The text is built by script in your browser from the settings you choose, and no server sees it. Closing the tab discards it, so copy or download anything you want to keep."
+    }
+  ],
+  "related": [
+    "text-statistics",
+    "regex-tester",
+    "sql-prettify"
+  ]
+}

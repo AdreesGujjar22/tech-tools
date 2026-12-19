@@ -1,0 +1,70 @@
+{
+  "intro": "Convert a temperature between Celsius, Fahrenheit, Kelvin, Rankine and Delisle. Enter a value, choose the unit it is in, and every other unit is shown at once. You can set how many decimal places to display, and results are cleaned of the tiny rounding errors that computers add.",
+  "steps": [
+    {
+      "title": "Enter the temperature",
+      "text": "Type a number, including negative values and decimals, in the value field. Absolute scales cannot go below zero, and the converter will still calculate the result for you to judge."
+    },
+    {
+      "title": "Choose the starting unit",
+      "text": "Select Celsius, Fahrenheit, Kelvin, Rankine or Delisle as the unit your number is in. The default is Celsius."
+    },
+    {
+      "title": "Set the precision",
+      "text": "Choose how many decimal places to show. Two is enough for weather and cooking, and more helps for science or engineering tables."
+    },
+    {
+      "title": "Read and copy",
+      "text": "Every other scale is shown next to its symbol. Take whichever scale you were after. A result such as 212 appears exactly, not as 211.99999999999994."
+    }
+  ],
+  "details": [
+    {
+      "heading": "Formulas used",
+      "text": "Fahrenheit equals Celsius times nine fifths plus 32. Kelvin equals Celsius plus 273.15. Rankine is Fahrenheit plus 459.67, which is the same as Kelvin times nine fifths. Delisle is 150 minus Celsius times three halves, so it counts downwards as it gets hotter. The converter passes every value through Kelvin, which keeps all twenty directions consistent with each other."
+    },
+    {
+      "heading": "Reference points worth remembering",
+      "text": "Water freezes at 0 Celsius, 32 Fahrenheit and 273.15 Kelvin. It boils at 100 Celsius, 212 Fahrenheit and 373.15 Kelvin at sea level. Normal body temperature is about 37 Celsius or 98.6 Fahrenheit. The two scales meet at minus 40, where Celsius and Fahrenheit show the same number, which is a handy check for any converter."
+    },
+    {
+      "heading": "Absolute zero",
+      "text": "Zero Kelvin is absolute zero, minus 273.15 Celsius, where particles have the lowest possible energy. Rankine starts at the same point but uses Fahrenheit-sized degrees, which is why it appears in some United States engineering work. Entering a value below absolute zero still gives a number, but that temperature cannot exist physically."
+    },
+    {
+      "heading": "Floating point noise",
+      "text": "Computers store decimals in binary, so a plain multiplication can give 211.99999999999994 instead of 212. The converter rounds each result to fourteen significant digits before display, which removes that noise but keeps every digit that matters. Choose your own precision for a tidy figure, and keep the unrounded value in your data if you need to chain further calculations."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is -40 in Fahrenheit and Celsius?",
+      "a": "Minus 40 is the one point where both scales show the same number. It is a quick test: enter -40 in Celsius and the Fahrenheit result is also -40."
+    },
+    {
+      "q": "What are Rankine and Delisle?",
+      "a": "Rankine is an absolute scale that uses Fahrenheit-sized degrees, with zero at absolute zero. Delisle is an old scale that counts down from 150 as it gets hotter, so it appears mostly in history of science."
+    },
+    {
+      "q": "Why do I sometimes see tiny decimals?",
+      "a": "Binary floating point cannot store every decimal exactly. The converter trims the noise to fourteen significant digits, so you get clean values like 212 and not 211.99999999999994."
+    },
+    {
+      "q": "How do I convert Fahrenheit to Celsius by hand?",
+      "a": "Subtract 32 and multiply by five ninths. For 98.6 degrees Fahrenheit that gives 37 degrees Celsius. For a rough mental estimate, subtract 30 and halve the result."
+    },
+    {
+      "q": "Can I enter a temperature below absolute zero?",
+      "a": "The arithmetic will still return numbers, but nothing can be colder than 0 Kelvin, so such a value only describes an impossible state. Treat it as a sign of a typing error."
+    },
+    {
+      "q": "Is my value stored anywhere?",
+      "a": "The conversion is a short calculation inside the page. No value is uploaded or kept anywhere, so feel free to try as many temperatures as you wish."
+    }
+  ],
+  "related": [
+    "percentage-calculator",
+    "integer-base-converter",
+    "roman-numeral-converter"
+  ]
+}

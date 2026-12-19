@@ -1,0 +1,70 @@
+{
+  "intro": "Paste an international phone number and see it split into country code, country, and standard formats. The tool shows the number in international, national, E.164 and RFC 3966 forms and tells you whether it is a plausible, valid number for its country, using Google's phone number metadata.",
+  "steps": [
+    {
+      "title": "Enter a number with its country code",
+      "text": "Type the number beginning with a plus sign and the country code, for example +33 1 42 68 53 00. Spaces, brackets, dots and hyphens are fine. A leading 00 is treated as a plus sign."
+    },
+    {
+      "title": "Read the validity message",
+      "text": "A green message means the number has a valid shape and length for its country. A red one means it is not valid, for example because digits are missing."
+    },
+    {
+      "title": "Use the formats",
+      "text": "International spacing is for display, national is how people in that country write it, E.164 is the plain format for databases and APIs, and the RFC 3966 form is a tel link."
+    },
+    {
+      "title": "Copy what you need",
+      "text": "Use the copy button next to the row. Store E.164 values in your database, because every other format can be built from it."
+    }
+  ],
+  "details": [
+    {
+      "heading": "What E.164 is and why it matters",
+      "text": "E.164 is the international standard for phone numbers: a plus sign, the country calling code and the national number, up to fifteen digits in all, without spaces or punctuation. For example +14155552671 is the same number as (415) 555-2671 in the United States. Messaging, payment and identity services expect this form, and storing it avoids duplicates caused by different spellings of one number."
+    },
+    {
+      "heading": "Country codes and shared codes",
+      "text": "Every number starts with a calling code of one to three digits. The code +1 is shared by the United States, Canada and many Caribbean countries, so the country is worked out from the area code that follows. Other codes serve a single country. The page names the country from this data, and a number whose digits cannot belong to any country is flagged as invalid."
+    },
+    {
+      "heading": "Possible versus valid",
+      "text": "A number is possible when its length fits the pattern of the country, and valid when the digits also match a real numbering plan, such as an allocated mobile prefix. A possible number might still not exist. Neither check proves that the number is currently in service or belongs to the person you think, because only calling or messaging can do that."
+    },
+    {
+      "heading": "National formats differ widely",
+      "text": "People in France write ten digits with a leading zero, in groups of two. In the United States the area code sits in brackets. The United Kingdom groups the digits differently for London and for mobile numbers. This tool applies the formatting rules of the detected country, so the national result is what a local would expect to see, which is useful for printing numbers on invoices and web pages."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Why must the number start with a plus sign?",
+      "a": "Without a country code there is no way to know which country's rules apply, since the same digits are valid in several places. Start with + and the code, or with 00, and the page can read the number."
+    },
+    {
+      "q": "What is the difference between valid and possible?",
+      "a": "Possible checks only whether the length fits the country. Valid also checks that the leading digits belong to a real numbering range. A number can be possible but not valid."
+    },
+    {
+      "q": "Which format should I store in a database?",
+      "a": "Store E.164, such as +442071838750. It is unique for each number, contains only a plus and digits, and can be converted back into any display style when needed."
+    },
+    {
+      "q": "Does a valid result mean the number works?",
+      "a": "No. It only means the digits follow the rules of the numbering plan. The line may be unassigned, disconnected or belong to someone else, and only a real call can tell you."
+    },
+    {
+      "q": "Can it detect landline versus mobile?",
+      "a": "This page does not show the line type. It reports country, validity and the four formats. A full line type check needs larger metadata that is not loaded here."
+    },
+    {
+      "q": "Are the numbers I enter sent anywhere?",
+      "a": "Parsing is done by a library running in your tab, so the numbers are not part of any network request and are not stored once you close the page."
+    }
+  ],
+  "related": [
+    "iban-validator",
+    "email-normalizer",
+    "regex-tester"
+  ]
+}

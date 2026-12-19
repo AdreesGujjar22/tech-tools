@@ -1,13 +1,8 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import ToolLoadingFallback from "@/components/ToolLoadingFallback";
+import EncryptionDecryption from "@/pages/EncryptionDecryption";
 
-const Tool = dynamic(() => import("@/pages/EncryptionDecryption"), {
-  loading: () => <ToolLoadingFallback />,
-  ssr: false,
-});
-
+// Rendered on the server, so the first HTML has the tool's heading and text.
 export default function Page() {
-  return <Tool />;
+  return <EncryptionDecryption />;
 }

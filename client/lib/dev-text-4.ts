@@ -67,12 +67,16 @@ const glyphs: Record<string, string[]> = {
 };
 
 export function asciiArt(value: string, style: AsciiStyle) {
-  if (style === "binary") return Array.from(value).map((character) => character.codePointAt(0)!.toString(2).padStart(8, "0")).join(" ");
-  if (style === "framed") { const width = Math.max(1, value.length); const line = `+${"-".repeat(width + 2)}+`; return `${line}\n| ${value.padEnd(width)} |\n${line}`; }
-  const lines = Array.from({ length: 5 }, (_, row) => Array.from(value.toUpperCase()).map((character) => (glyphs[character] ?? glyphs["?"])[row]).join("  "));
-  if (style === "block") return lines.map((line) => line.replace(/#/g, "██").replace(/ /g, "  ")).join("\n");
-  if (style === "slant") return lines.map((line, index) => `${" ".repeat(4 - index)}${line}`).join("\n");
-  return lines.join("\n");
+  if (style === "binary") return Array.from(value).map((character) => character === "\n" ? "\n" : character.codePointAt(0)!.toString(2).padStart(8, "0")).join(" ").replace(/ ?\n ?/g, "\n");
+  const rows = value.split(/\r?\n/);
+  if (style === "framed") { const width = Math.max(1, ...rows.map((row) => Array.from(row).length)); const line = `+${"-".repeat(width + 2)}+`; return [line, ...rows.map((row) => `| ${row}${" ".repeat(width - Array.from(row).length)} |`), line].join("\n"); }
+  // Letters are drawn in capitals; each input line becomes its own block of five rows.
+  return rows.map((row) => {
+    const lines = Array.from({ length: 5 }, (_, index) => Array.from(row.toUpperCase()).map((character) => (glyphs[character] ?? glyphs["?"])[index]).join("  "));
+    if (style === "block") return lines.map((line) => line.replace(/#/g, "██").replace(/ /g, "  ")).join("\n");
+    if (style === "slant") return lines.map((line, index) => `${" ".repeat(4 - index)}${line}`).join("\n");
+    return lines.join("\n");
+  }).join("\n\n");
 }
 
 export type Ipv4Notation = "dotted" | "decimal" | "hex" | "octal" | "binary";

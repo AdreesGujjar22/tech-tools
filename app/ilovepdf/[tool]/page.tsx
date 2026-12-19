@@ -2,7 +2,8 @@ import React from "react";
 import { notFound } from "next/navigation";
 import { PDF_TOOLS } from "@/components/pdf-tools/toolsData";
 import type { Metadata } from "next";
-import { buildCatalogToolMetadata } from "@/lib/server-locale";
+import { buildCatalogToolMetadata, resolveCatalogCopy } from "@/lib/server-locale";
+import ToolSchema from "@/components/ToolSchema";
 
 const toolLoaders = {
   "merge-pdf": () => import("@/components/pdf-tools/MergePdf"),
@@ -43,9 +44,11 @@ export default async function ToolPage({ params }: ToolPageProps) {
   }
 
   const Tool = (await loadTool()).default;
+  const copy = await resolveCatalogCopy("Pdf", toolId.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase()));
 
   return (
     <main id="tool-workspace" className="min-h-screen bg-white text-[#2D4D35]">
+      <ToolSchema routePath={`/ilovepdf/${toolId}`} description={copy.description} />
       <div className="py-12">
         <Tool />
       </div>

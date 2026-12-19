@@ -1,0 +1,62 @@
+{
+  "intro": "Convert text to Base64 and Base64 back to text, with an option for the URL-safe alphabet. Accented letters, emoji and other non-English characters are handled as UTF-8, so what you decode is what you encoded. Nothing is uploaded; the conversion happens as you type.",
+  "steps": [
+    {
+      "title": "Type the text to encode",
+      "text": "Use the left panel. It starts with a short greeting so you can see the form of the output right away. Replace it with your own string."
+    },
+    {
+      "title": "Decide on the URL-safe option",
+      "text": "Tick the box when the result will sit inside a web address, a filename or a token. It swaps the plus and slash characters for a dash and an underscore."
+    },
+    {
+      "title": "Paste Base64 to decode",
+      "text": "In the decoding panel, paste an encoded string. The readable text appears beneath it, or an error message if the input is not valid Base64."
+    },
+    {
+      "title": "Copy the result",
+      "text": "Take the output with the copy button. Remember that decoding must use the same alphabet choice that was used for encoding."
+    }
+  ],
+  "details": [
+    {
+      "heading": "What Base64 is for",
+      "text": "Base64 writes arbitrary bytes using only 64 safe printable characters: capital and small letters, digits, plus and slash. Systems that were built for text, such as email bodies, JSON fields and HTML attributes, can then carry binary or unusual characters without corruption.\n\nThe price is size. Every three bytes of input become four characters of output, so encoded data is about one third larger than the original."
+    },
+    {
+      "heading": "Encoding is not encryption",
+      "text": "Anyone can reverse Base64 in a second, as this very page shows. It hides nothing and adds no protection. If a configuration file or a log contains a Base64 password, treat the password as exposed.\n\nUse it for transport and formatting only, and use real encryption when confidentiality matters."
+    },
+    {
+      "heading": "The URL-safe variant",
+      "text": "Standard Base64 uses plus and slash, which carry special meaning in web addresses and file paths, and an equals sign for padding. The URL-safe form replaces the first two with dash and underscore. Tokens such as JWT segments use this form, so switch the option on when decoding those."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Why do I see an error when decoding?",
+      "a": "The string contains characters outside the Base64 alphabet, has an impossible length, or decodes to bytes that are not valid UTF-8 text. Check for line breaks and spaces, and try the URL-safe option if the text contains dashes or underscores."
+    },
+    {
+      "q": "Does this handle emoji and accented characters?",
+      "a": "Yes. Text is first converted to UTF-8 bytes and then encoded, which keeps characters such as é, ñ or an emoji intact. Older tools that call the browser's plain btoa function fail on these characters."
+    },
+    {
+      "q": "What are the equals signs at the end?",
+      "a": "They are padding. Base64 works in groups of three bytes, and when the input does not fill the last group, one or two equals signs complete it. The decoder here accepts input with or without them."
+    },
+    {
+      "q": "Can I convert a file or an image with this page?",
+      "a": "This page is for text only. For images, documents and other files, use the Base64 file converter instead, because it reads the raw file bytes directly and can return them as a downloadable result."
+    },
+    {
+      "q": "Is my text stored or sent anywhere?",
+      "a": "No. Encoding and decoding use code running in your browser, with no upload step at any point. The text disappears from memory when you leave or reload the page."
+    }
+  ],
+  "related": [
+    "base64-file-converter",
+    "jwt-parser",
+    "url-encoder-decoder"
+  ]
+}

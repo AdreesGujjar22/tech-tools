@@ -1,11 +1,11 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import SEO from "@/components/SEO";
 import FaqSection from "@/components/FaqSection";
 import { getFaqsForRoute } from "@/lib/faq-data";
 import { Download, Share2, Copy, Sparkles, Sliders, Check, Eye, EyeOff, Zap } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { secureRandomInt } from "@/lib/crypto-tools";
 
 export default function PasswordGenerator() {
   const t = useTranslations("Tools.PasswordGenerator");
@@ -36,9 +36,12 @@ export default function PasswordGenerator() {
       return;
     }
 
+    // Characters are drawn with the browser's cryptographic random generator, without modulo bias.
+    // Duplicates are removed so a repeated character (e.g. in the custom field) is not more likely.
+    const pool = Array.from(new Set(Array.from(chars)));
     let generated = "";
     for (let i = 0; i < length; i++) {
-      generated += chars.charAt(Math.floor(Math.random() * chars.length));
+      generated += pool[secureRandomInt(pool.length)];
     }
     setPassword(generated);
   };
@@ -98,13 +101,6 @@ export default function PasswordGenerator() {
 
   return (
     <div className="min-h-screen bg-transparent text-foreground">
-      <SEO
-        title={t("title")}
-        description={t("description")}
-        keywords="password generator, strong password, random password, password maker, secure password"
-        categoryName="Crypto & Security"
-        toolName={t("title")}
-      />
 
       <main className="pt-32 pb-20 px-6">
         <div className="max-w-[1280px] mx-auto">

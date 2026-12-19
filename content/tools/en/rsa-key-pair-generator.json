@@ -1,0 +1,62 @@
+{
+  "intro": "Create an RSA public and private key in your browser and copy both as PEM text. Choose 1024, 2048 or 4096 bits. The key pair is built by your browser's own cryptography code and never leaves the page, which makes it handy for tests, demos and development setups.",
+  "steps": [
+    {
+      "title": "Pick the key length",
+      "text": "2048 bits is the usual minimum for anything that matters. 4096 bits adds margin but takes noticeably longer to generate. 1024 bits is offered only for tests, since it is no longer considered safe."
+    },
+    {
+      "title": "Press generate",
+      "text": "The button shows a short waiting message while the browser searches for large prime numbers. Small sizes finish at once, and 4096 bits can take several seconds on a slow phone."
+    },
+    {
+      "title": "Copy the public key",
+      "text": "The public key is safe to share. Give it to people or systems that need to encrypt data for you or check your identity."
+    },
+    {
+      "title": "Store the private key carefully",
+      "text": "Copy the private key into a password manager or a protected file straight away. Anyone who gets it can read everything that was encrypted for you."
+    }
+  ],
+  "details": [
+    {
+      "heading": "What a key pair is",
+      "text": "RSA works with two linked numbers. Data locked with the public one can be unlocked only with the private one, and the reverse is true for signatures. Publishing the public key therefore costs nothing, while the private key has to stay secret.\n\nThe security rests on how hard it is to split a very large number into its two prime factors. Longer keys make that exponentially harder."
+    },
+    {
+      "heading": "The format of the output",
+      "text": "Keys are written as PEM, a text wrapper around Base64 data. The public key uses the SPKI layout under a PUBLIC KEY header, and the private key uses PKCS#8 under a PRIVATE KEY header. Most libraries, servers and command-line tools read both without conversion.\n\nThese are not OpenSSH keys. For SSH logins, create a key with the ssh-keygen program on your own machine."
+    },
+    {
+      "heading": "When a browser-made key is appropriate",
+      "text": "The generator suits sample data, unit tests, classroom demos and short-lived experiments. For a production certificate, a signing key or a key that protects real customers, generate it where it will live, on a hardened server or in a hardware module, and keep it out of any web page.\n\nA private key shown on screen can be captured by screen sharing or by a browser extension."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Which key length should I choose?",
+      "a": "Choose 2048 bits for general use and 4096 bits when a policy or a long retention period demands extra margin. Do not use 1024 bits for real data, because modern computing power is approaching the point where it can be factored."
+    },
+    {
+      "q": "Is the private key uploaded anywhere?",
+      "a": "No. The browser creates the pair locally with its Web Crypto interface and displays it. Nothing is sent over the network. Keep the page closed to other people while the key is visible, and clear your clipboard afterwards."
+    },
+    {
+      "q": "Why does generating a 4096-bit key take so long?",
+      "a": "The browser must find two huge random primes of about 2048 bits each, and many candidates fail the tests. The time varies from run to run and is longer on phones. A short wait is normal and not a sign of a fault."
+    },
+    {
+      "q": "Can I use these keys for SSH?",
+      "a": "Not as they are. SSH expects its own text layout, such as the format that starts with ssh-rsa. Convert with a tool like ssh-keygen, or better, generate the key directly with ssh-keygen on the machine that will use it."
+    },
+    {
+      "q": "Are the keys encrypted with a password?",
+      "a": "No. The private key appears as plain PEM without protection. Add a passphrase afterwards using a command-line tool if you intend to store it as a file, and never email the unprotected text."
+    }
+  ],
+  "related": [
+    "encryption-decryption",
+    "hash-text",
+    "password-generator"
+  ]
+}

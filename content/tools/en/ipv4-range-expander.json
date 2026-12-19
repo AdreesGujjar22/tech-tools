@@ -1,0 +1,62 @@
+{
+  "intro": "Turn a range of IPv4 addresses, or a CIDR block, into a complete list you can copy. Give a start and an end address, or a single CIDR such as 192.168.1.0/28. The page also reports the total number of addresses and the smallest single CIDR block that contains the range.",
+  "steps": [
+    {
+      "title": "Enter the start",
+      "text": "Type the first address of the range, or a full CIDR block. With a CIDR and no end address, the list covers the whole block, from its network address to its broadcast address."
+    },
+    {
+      "title": "Enter the end if needed",
+      "text": "For a plain range, put the last address in the second box. It must not be lower than the start. Leave it empty to expand just a CIDR block or a single address."
+    },
+    {
+      "title": "Set the output limit",
+      "text": "The limit starts at 1024 addresses and can go up to 65,536. When the range is bigger, the list is cut off and a notice says so, while the total still shows the true size."
+    },
+    {
+      "title": "Copy the list",
+      "text": "Use the result in firewall rule generators, scanning scripts or spreadsheets. The range start, range end and covering CIDR above the list help to check that the input was understood."
+    }
+  ],
+  "details": [
+    {
+      "heading": "Ranges and CIDR blocks",
+      "text": "A range is any run of consecutive addresses, such as 10.0.0.5 to 10.0.0.9. A CIDR block is a range that starts on a boundary and has a size that is a power of two, such as 10.0.0.0/28, which holds 16 addresses.\n\nEvery CIDR block is a range, but most ranges are not CIDR blocks. That is why firewalls and cloud services that only accept CIDR notation sometimes need several entries for one range."
+    },
+    {
+      "heading": "What the CIDR result means",
+      "text": "The CIDR shown is the smallest single block that contains the whole range. For 192.168.1.0 to 192.168.1.3 it is exactly 192.168.1.0/30. For 10.0.0.5 to 10.0.0.9 it is 10.0.0.0/28, which also covers addresses outside your range, so the block is larger than the range.\n\nWhen the range is not aligned, the exact cover needs more than one block, and this page does not split it for you."
+    },
+    {
+      "heading": "Why there is a limit",
+      "text": "A /8 holds more than sixteen million addresses. Building such a list would freeze your browser tab and produce a file nobody can read. The limit protects the page while the total still reports the real count, so you can decide whether the full list is truly needed."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the difference between a range and a CIDR block?",
+      "a": "A range runs from any first address to any last address. A CIDR block starts at a boundary and has a size of 2, 4, 8, 16 and so on, written as an address and a prefix length. The tool accepts both and shows how they relate."
+    },
+    {
+      "q": "Why does the CIDR shown cover more than my range?",
+      "a": "Because it is the smallest single block that contains your range. If the range does not start and end on block boundaries, no single block can match it exactly, so the next larger one is reported. Several smaller blocks would be needed for an exact fit."
+    },
+    {
+      "q": "How many addresses can it list?",
+      "a": "Up to 65,536 at a time, which equals a /16. The default is 1024. For larger ranges the total is still correct, but the list stops at your limit, and a message says that the output was cut."
+    },
+    {
+      "q": "Does the expansion include network and broadcast addresses?",
+      "a": "Yes. It lists every address in the range, including the first and last of a CIDR block. If you need only usable host addresses, remove those two, or use the subnet calculator to find them."
+    },
+    {
+      "q": "Are addresses checked against real networks?",
+      "a": "No. The page does arithmetic only. It does not contact any address and does not know which ones are in use, private, reserved or assigned. Nothing you enter is sent to a server."
+    }
+  ],
+  "related": [
+    "ipv4-subnet-calculator",
+    "ipv4-address-converter",
+    "mac-address-lookup"
+  ]
+}

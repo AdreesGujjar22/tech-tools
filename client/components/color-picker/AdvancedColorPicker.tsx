@@ -21,7 +21,7 @@ export function AdvancedColorPicker() {
   const currentColor = rgbToHex(rgb.r, rgb.g, rgb.b);
   const formats = getAllColorFormats(currentColor);
 
-  const handleGradientMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
+  const handleGradientMouseDown = (e: React.PointerEvent<HTMLDivElement>) => {
     isDraggingGradient.current = true;
     updateGradientPosition(e);
   };
@@ -36,7 +36,7 @@ export function AdvancedColorPicker() {
     isDraggingGradient.current = false;
   };
 
-  const updateGradientPosition = (e: React.MouseEvent<HTMLDivElement> | MouseEvent) => {
+  const updateGradientPosition = (e: React.PointerEvent<HTMLDivElement> | MouseEvent | PointerEvent) => {
     if (!gradientRef.current) return;
 
     const rect = gradientRef.current.getBoundingClientRect();
@@ -64,7 +64,7 @@ export function AdvancedColorPicker() {
     isDraggingHue.current = false;
   };
 
-  const updateHuePosition = (e: React.MouseEvent<HTMLDivElement> | MouseEvent) => {
+  const updateHuePosition = (e: React.PointerEvent<HTMLDivElement> | MouseEvent | PointerEvent) => {
     if (!hueRef.current) return;
 
     const rect = hueRef.current.getBoundingClientRect();
@@ -75,16 +75,20 @@ export function AdvancedColorPicker() {
   };
 
   useEffect(() => {
-    document.addEventListener("mousemove", handleGradientMouseMove);
-    document.addEventListener("mouseup", handleGradientMouseUp);
-    document.addEventListener("mousemove", handleHueMouseMove);
-    document.addEventListener("mouseup", handleHueMouseUp);
+    document.addEventListener("pointermove", handleGradientMouseMove);
+    document.addEventListener("pointerup", handleGradientMouseUp);
+    document.addEventListener("pointermove", handleHueMouseMove);
+    document.addEventListener("pointerup", handleHueMouseUp);
+    document.addEventListener("pointercancel", handleGradientMouseUp);
+    document.addEventListener("pointercancel", handleHueMouseUp);
 
     return () => {
-      document.removeEventListener("mousemove", handleGradientMouseMove);
-      document.removeEventListener("mouseup", handleGradientMouseUp);
-      document.removeEventListener("mousemove", handleHueMouseMove);
-      document.removeEventListener("mouseup", handleHueMouseUp);
+      document.removeEventListener("pointermove", handleGradientMouseMove);
+      document.removeEventListener("pointerup", handleGradientMouseUp);
+      document.removeEventListener("pointermove", handleHueMouseMove);
+      document.removeEventListener("pointerup", handleHueMouseUp);
+      document.removeEventListener("pointercancel", handleGradientMouseUp);
+      document.removeEventListener("pointercancel", handleHueMouseUp);
     };
   }, []);
 
@@ -140,9 +144,11 @@ export function AdvancedColorPicker() {
         ref={gradientRef}
         className="relative w-full h-80 rounded-xl cursor-crosshair mb-6 overflow-hidden border border-[#C5DCC9]"
         style={{
-          background: `linear-gradient(to bottom, transparent, rgba(0,0,0,0.3)), linear-gradient(to right, #fff, hsl(${hue}, 100%, 50%))`,
+          touchAction: "none",
+          // The bottom edge is value 0, which is pure black, so the overlay must fade to full black.
+          background: `linear-gradient(to bottom, transparent, #000), linear-gradient(to right, #fff, hsl(${hue}, 100%, 50%))`,
         }}
-        onMouseDown={handleGradientMouseDown}
+        onPointerDown={handleGradientMouseDown}
       >
         <div
           className="absolute w-6 h-6 border-4 border-white rounded-full shadow-lg transform -translate-x-1/2 -translate-y-1/2 pointer-events-none"
@@ -158,9 +164,10 @@ export function AdvancedColorPicker() {
         ref={hueRef}
         className="hue-slider relative w-full h-12 rounded-lg cursor-pointer mb-6 border border-[#C5DCC9]"
         style={{
+          touchAction: "none",
           background: "linear-gradient(to right, #ff0000 0%, #ffff00 17%, #00ff00 33%, #00ffff 50%, #0000ff 67%, #ff00ff 83%, #ff0000 100%)",
         }}
-        onMouseDown={(e) => {
+        onPointerDown={(e) => {
           handleHueMouseDown();
           updateHuePosition(e);
         }}

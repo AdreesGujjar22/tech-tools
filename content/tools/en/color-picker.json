@@ -1,0 +1,70 @@
+{
+  "intro": "Pick a colour with a visual gradient and hue slider, or pull the main colours out of a photo. The current colour is shown in HEX, RGB, HSL and other formats with a copy button for each. The picker works with a mouse, a finger or a pen, so it is usable on phones and tablets too.",
+  "steps": [
+    {
+      "title": "Choose a hue",
+      "text": "Drag along the rainbow bar to select the basic colour, for example blue or orange. The big square above it updates to show that hue in every shade."
+    },
+    {
+      "title": "Set saturation and brightness",
+      "text": "Click or drag inside the square. Moving to the right makes the colour more vivid, and moving up makes it brighter. The swatch on the left of the code shows the exact result."
+    },
+    {
+      "title": "Copy a format",
+      "text": "Use the copy button beside HEX, RGB, CMYK, HSV or HSL. A notice confirms that the value is on your clipboard, and you can paste it into code or a design tool."
+    },
+    {
+      "title": "Extract colours from an image",
+      "text": "The image tab, which opens first, takes an uploaded picture and lists up to eight of its most common colours. Click one to select it and copy its code, which is handy for matching a brand logo or a photo."
+    }
+  ],
+  "details": [
+    {
+      "heading": "How the square works",
+      "text": "The picker uses the HSV model. The horizontal axis is saturation, from grey on the left to the full colour on the right. The vertical axis is value, which is brightness, from black at the bottom to full brightness at the top. The hue bar chooses the angle on the colour wheel. Every point in the square maps to exactly one colour, which the page converts to RGB and then to the other notations."
+    },
+    {
+      "heading": "Formats and when to use them",
+      "text": "HEX is the shorthand of web design, such as #1ea54c. RGB gives red, green and blue as numbers from 0 to 255 and is common in code. HSL is friendlier for creating variations, because lightness and saturation can be adjusted on their own. All of them describe the same colour, so you can switch freely, and the colour converter on this site translates typed values."
+    },
+    {
+      "heading": "Reading colours from an image",
+      "text": "The extractor scales the picture down, ignores transparent pixels, groups similar shades by rounding each channel to the nearest ten, counts how often each group appears and lists the eight most frequent. Backgrounds and large areas therefore dominate the result. Crop the image to the part you care about if the background hides the colour you want."
+    },
+    {
+      "heading": "Touch and accessibility",
+      "text": "The sliders react to touch and stylus input as well as the mouse, and the page does not scroll while you drag on the controls. Pick colours for text with enough contrast against the background. A common target is a contrast ratio of at least 4.5 to 1 for body text, which you can check with a separate contrast tool."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Why is the bottom of the square black?",
+      "a": "The bottom edge has a brightness of zero, which is black whatever the hue. The square fades fully to black there, so what you see matches the colour that you get."
+    },
+    {
+      "q": "Can I use it on a phone?",
+      "a": "Yes. The gradient and the hue bar respond to touch and pen input, and the page stays still while you drag. Rotate the phone to landscape if you want a bigger square."
+    },
+    {
+      "q": "How does image colour extraction decide what is dominant?",
+      "a": "It counts pixels in groups of similar shades and shows the largest groups first. A big blue sky will beat a small red logo, so crop to the part that matters."
+    },
+    {
+      "q": "Why does the extracted colour differ slightly from the photo?",
+      "a": "Shades are rounded to the nearest ten in each channel to merge nearly identical colours. The listed value is therefore a close match and not an exact sample of one single pixel."
+    },
+    {
+      "q": "Is the uploaded image sent anywhere?",
+      "a": "No. The picture is read and analysed inside your browser on a hidden canvas. It is not uploaded, and it is forgotten when you reload the page."
+    },
+    {
+      "q": "What format should I use in CSS?",
+      "a": "Any of them works. HEX is the shortest, RGB and HSL are easier to tweak. Modern browsers accept all three, so choose whichever your style guide or team prefers."
+    }
+  ],
+  "related": [
+    "color-converter",
+    "svg-placeholder-generator",
+    "integer-base-converter"
+  ]
+}

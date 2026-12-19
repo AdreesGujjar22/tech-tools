@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import ToolSchema from "@/components/ToolSchema";
+import ToolContent from "@/components/ToolContent";
 import { buildToolMetadata } from "@/lib/server-locale";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -6,5 +8,11 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function TomlToYamlConverterLayout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
+  return (
+    <>
+      <ToolSchema routePath="/toml-to-yaml-converter" namespace="TomlToYamlConverter" />
+      {children}
+      <ToolContent routePath="/toml-to-yaml-converter" />
+    </>
+  );
 }

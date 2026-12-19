@@ -1,0 +1,62 @@
+{
+  "intro": "Convert JSON into nested XML with a root element name of your choice. Object keys become tags, arrays become repeated tags, and values are escaped so that ampersands and angle brackets stay valid. Special keys let you write attributes and mixed text. A bad root name or invalid JSON is reported at once.",
+  "steps": [
+    {
+      "title": "Set the root element",
+      "text": "Type the name of the outer tag, which starts as root. Names must begin with a letter or underscore and may contain letters, digits, dots, dashes and colons."
+    },
+    {
+      "title": "Paste the JSON",
+      "text": "Put an object or an array into the input box. A sample with a list of users is loaded. Each key in an object becomes a child tag in the output."
+    },
+    {
+      "title": "Read the XML",
+      "text": "The result is written as a single string of nested elements. Repeated array items become sibling tags with the same name, and null values become empty tags."
+    },
+    {
+      "title": "Copy and format",
+      "text": "Press copy, then run the result through the XML formatter if you want it indented. The converter itself produces compact output."
+    }
+  ],
+  "details": [
+    {
+      "heading": "How structures are mapped",
+      "text": "A key with a simple value becomes a tag containing that value as text. A key with an object value becomes a tag with child tags. A key with an array value repeats the tag once per item, so a list of users yields several user elements side by side. Null and undefined produce an empty self-closing tag.\n\nTop-level arrays are wrapped inside your root element, because XML allows only one root."
+    },
+    {
+      "heading": "Attributes and text",
+      "text": "Two special keys give you control. An object named @attributes inside a value is written as attributes on its tag. A key called #text becomes the text of the tag, which allows an element to have both attributes and text.\n\nThese are the same keys the XML to JSON page produces, so a document can go through both converters and return in nearly the same form."
+    },
+    {
+      "heading": "Names and escaping",
+      "text": "XML tag names are stricter than JSON keys. Characters that are not allowed, such as spaces or an at sign, are replaced with underscores, and a name that starts with a digit gets a leading underscore. Values are escaped, so an ampersand becomes an entity and a less-than sign cannot start a fake tag.\n\nThe converter does not add an XML declaration, so add one yourself if the receiving system requires it."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Why was my key renamed?",
+      "a": "XML tag names cannot contain spaces or most symbols and cannot start with a digit. Unsupported characters in a key are replaced with an underscore, and a leading digit is prefixed with one. Rename the key in your JSON if you need an exact tag name."
+    },
+    {
+      "q": "How do I write an attribute?",
+      "a": "Add a key named @attributes inside the object and list the attribute names and values in it. For example, an object with that key containing id set to 1 produces a tag with id equal to 1 in its opening tag."
+    },
+    {
+      "q": "Why does the page say invalid JSON or element name?",
+      "a": "Either the JSON has a syntax problem, such as a trailing comma or single quotes, or the root element name breaks the naming rules. Check both. The root name must begin with a letter or underscore."
+    },
+    {
+      "q": "How are arrays represented?",
+      "a": "As repeated sibling elements. A key named user holding a list of three objects becomes three user tags in a row. XML has no array type, so the reading program has to know that repeated tags form a list."
+    },
+    {
+      "q": "Is my JSON uploaded?",
+      "a": "No. The conversion is done locally by code in your browser, with no request to a server. Payloads containing customer data or internal identifiers remain on your own device."
+    }
+  ],
+  "related": [
+    "xml-to-json-converter",
+    "json-formatter-minifier",
+    "json-yaml-converter"
+  ]
+}

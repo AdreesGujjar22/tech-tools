@@ -1,0 +1,62 @@
+{
+  "intro": "Turn a title or any phrase into a clean slug for a web address or a file name. Accents are removed, special letters such as ß and ø are replaced with plain ones, punctuation is dropped, and words are joined with a hyphen, an underscore or a period. The result updates as you type and has a copy button.",
+  "steps": [
+    {
+      "title": "Type or paste the text",
+      "text": "Enter a headline, a product name or a file title. Capital letters, spaces and punctuation are all welcome, since the page cleans them up."
+    },
+    {
+      "title": "Choose the separator",
+      "text": "Hyphen is the standard for web addresses. Underscore suits file names and database keys, and a period works for some version or namespace schemes."
+    },
+    {
+      "title": "Read the slug",
+      "text": "The generated slug appears at once. It is lowercase, has no leading or trailing separators, and has only one separator between words."
+    },
+    {
+      "title": "Copy and use it",
+      "text": "Press copy, then paste it into your CMS address field or your file system. Check the result for uniqueness, since two titles can share the same slug."
+    }
+  ],
+  "details": [
+    {
+      "heading": "What the cleaning steps are",
+      "text": "The text is first normalised so that accented letters split into a base letter and a mark, and the marks are removed, which turns é into e. A few letters that do not decompose, such as ß, æ, œ, ø, đ and ł, are replaced by hand with ss, ae, oe, o, d and l. Everything is lowercased.\n\nAny run of characters that are not letters or digits becomes a single separator, and separators at the start or end are trimmed."
+    },
+    {
+      "heading": "Why slugs matter for search",
+      "text": "A readable address such as /blog/clean-url-slugs tells people and search engines what a page is about before they open it. Short slugs are easier to share, and hyphens are treated as word breaks, which underscores are not.\n\nChange a slug after publishing only with a redirect from the old address, otherwise links and rankings are lost."
+    },
+    {
+      "heading": "Non-Latin scripts",
+      "text": "Letters from other writing systems, such as Cyrillic, Arabic, Japanese or Chinese, are kept as they are and not converted into Latin letters. Browsers show such addresses correctly, but when copied they appear in percent-encoded form, which is long.\n\nIf you want a Latin-only address, write the slug by hand or transliterate the text before you paste it."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Should I use hyphens or underscores in a URL?",
+      "a": "Use hyphens. Search engines treat a hyphen as a word separator, but they usually read underscores as part of one long word. Underscores are fine for file names and internal identifiers that never appear in public addresses."
+    },
+    {
+      "q": "Does it remove numbers?",
+      "a": "No. Digits are kept, since they are part of the meaning of many titles, such as a year or a version. Only characters that are neither letters nor digits are removed or replaced by the separator."
+    },
+    {
+      "q": "What happens to accents and special letters?",
+      "a": "Accents are stripped, so café becomes cafe and Łódź becomes lodz. The German sharp s becomes ss, and æ becomes ae. The result contains only plain letters for Latin-script text."
+    },
+    {
+      "q": "How long should a slug be?",
+      "a": "Shorter is better. Three to five meaningful words is a good target, and there is no need to include small words like the or and. Very long slugs are cut off in search results and are awkward to share."
+    },
+    {
+      "q": "Is my text stored anywhere?",
+      "a": "No. Slugs are produced locally and never submitted to a server, so titles of unpublished articles and unreleased product names can be prepared here without exposing them to anyone."
+    }
+  ],
+  "related": [
+    "case-converter",
+    "og-meta-generator",
+    "url-encoder-decoder"
+  ]
+}

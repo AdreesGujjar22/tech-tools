@@ -1,8 +1,7 @@
 "use client";
 
-import { useNavigate, Link } from "@/lib/router-compat";
+import { Link } from "@/lib/router-compat";
 import Image from "next/image";
-import SEO from "@/components/SEO";
 import { Sparkles, ShieldCheck, ShieldCheck as ShieldIcon, ArrowRight } from "lucide-react";
 import { motion } from "motion/react";
 import { useTranslations } from "next-intl";
@@ -14,15 +13,9 @@ export default function Index() {
   const t = useTranslations("Home");
   const faqs = getFaqsForRoute("unknown-slug");
   const common = useTranslations("Common");
-  const navigate = useNavigate();
 
   return (
     <div className="min-h-screen bg-transparent text-foreground">
-      <SEO
-        title={t("meta.title")}
-        description={t("meta.description")}
-        keywords={t("meta.keywords")}
-      />
 
       {/* Hero Section */}
       <section className="pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
@@ -61,7 +54,7 @@ export default function Index() {
                 to="/about-us"
                 className="inline-flex items-center justify-center px-6 sm:px-8 py-3 sm:py-4 rounded-lg sm:rounded-2xl border border-[#C5DCC9] bg-[#F0F7F0] hover:bg-[#E8F0E8] text-[#2D4D35] text-sm sm:text-base font-semibold transition-all"
               >
-                {common("actions.learnMore")}
+                {t("aboutLink")}
               </Link>
             </div>
 
@@ -151,13 +144,13 @@ export default function Index() {
             <div className="mb-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {DASHBOARD_CATEGORIES.map((dashboard) => {
                 const DashboardIcon = dashboard.icon;
-                return <button key={dashboard.slug} type="button" onClick={() => navigate(`/${dashboard.slug}`)} className="group relative rounded-2xl border border-[#10A968]/30 bg-gradient-to-br from-[#F0F7F0] to-white p-6 text-left shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+                return <Link key={dashboard.slug} to={`/${dashboard.slug}`} className="group relative block rounded-2xl border border-[#10A968]/30 bg-gradient-to-br from-[#F0F7F0] to-white p-6 text-left shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
                   <span className="absolute right-4 top-4 rounded-full bg-[#10A968] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white">{t("dashboardBadge")}</span>
                   <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E8F0E8] text-[#10A968]"><DashboardIcon size={25} /></div>
                   <h3 className="text-lg font-bold text-[#1F3A26] group-hover:text-[#10A968]">{t(`dashboardCards.${dashboard.titleKey}.title`)}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-[#4A6857]">{t(`dashboardCards.${dashboard.titleKey}.description`)}</p>
                   <span className="mt-4 block text-xs font-bold text-[#10A968]">{dashboard.badgeCount} {t("toolsCount")}</span>
-                </button>;
+                </Link>;
               })}
             </div>
 
@@ -171,12 +164,9 @@ export default function Index() {
               <p className="text-base text-[#4A6857] max-w-md mx-auto">
                 {t("ctaDescription")}
               </p>
-              <button
-                className="btn-primary mx-auto px-8"
-                onClick={() => navigate("/contact-us")}
-              >
+              <Link to="/contact-us" className="btn-primary mx-auto inline-flex px-8">
                 {t("contactUs")}
-              </button>
+              </Link>
             </div>
           </div>
         

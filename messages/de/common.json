@@ -17,6 +17,7 @@
       "downloadFile": "Datei Herunterladen",
       "getStarted": "Loslegen",
       "learnMore": "Mehr Erfahren",
+      "loading": "Wird geladen…",
       "new": "Neu",
       "open": "Öffnen",
       "process": "Verarbeiten",
@@ -115,6 +116,18 @@
     "signIn": "Anmelden",
     "signOut": "Abmelden"
   },
+  "Consent": {
+    "title": "Deine Datenschutzoptionen",
+    "text": "Wir nutzen Google Analytics, um zu verstehen, welche Tools genutzt werden. Analyse-Cookies werden nur gesetzt, wenn du zustimmst.",
+    "accept": "Analyse akzeptieren",
+    "reject": "Ablehnen",
+    "settings": "Datenschutzoptionen"
+  },
+  "ToolContent": {
+    "howTo": "So verwendest du {tool}",
+    "faq": "Häufig gestellte Fragen",
+    "related": "Verwandte Tools"
+  },
   "Footer": {
     "description": "Schnelle, sichere und moderne Online-Tools für Entwickler, Kreative und alltägliche digitale Aufgaben. Vollständig in deiner Browserumgebung gesandboxt für optimalen Datenschutz.",
     "aboutUs": "Über Uns",
@@ -132,6 +145,7 @@
     "termsConditions": "Allgemeine Geschäftsbedingungen",
     "social": {
       "github": "GitHub",
+      "linkedin": "LinkedIn",
       "twitter": "Twitter",
       "website": "Webseite"
     }
@@ -146,6 +160,7 @@
     "title": "Alle Wichtigen Tech-Tools an Einem Ort",
     "description": "Schnelle, kostenlose und moderne Online-Tools für Entwickler, Studierende und Kreative. Alles für Geschwindigkeit und Einfachheit konzipiert.",
     "startTools": "Werkzeuge Starten",
+    "aboutLink": "Über Tech Tools",
     "intro": "QR-Generatoren, Speedtests, Bildkonverter, Farbwähler, Entwicklertools — alles sicher in deinem Browser.",
     "previewAlt": "QR-Code-Vorschau erstellt mit TechTools",
     "encoded": "AES-256-verschlüsselt",
@@ -384,7 +399,7 @@
       },
       "contact": {
         "question": "Wie kann ich den technischen Support kontaktieren?",
-        "answer": "Nutze einfach unser Kontaktformular oder wende dich direkt an support@techtools.dev für Hilfe bei Massenvorgängen, API-Lizenzen oder zur Meldung von Fehlern."
+        "answer": "Nutze einfach unser Kontaktformular oder wende dich direkt an support@ilovetechtools.com für Hilfe bei Massenvorgängen, API-Lizenzen oder zur Meldung von Fehlern."
       }
     }
   },
@@ -458,6 +473,13 @@
         }
       }
     }
+  },
+  "ErrorPage": {
+    "badge": "Etwas ist schiefgelaufen",
+    "title": "Diese Seite konnte nicht geladen werden",
+    "description": "Beim Tool ist ein unerwartetes Problem aufgetreten. Versuche es erneut oder kehre zur Startseite zurück und wähle ein anderes Tool.",
+    "retry": "Erneut versuchen",
+    "home": "Zur Startseite"
   },
   "NotFound": {
     "title": "Seite Nicht Gefunden",

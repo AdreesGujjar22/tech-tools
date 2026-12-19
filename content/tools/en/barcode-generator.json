@@ -1,0 +1,70 @@
+{
+  "intro": "Make a barcode image from any text or number. Choose CODE128, CODE39, EAN-13, EAN-8, UPC or ITF-14, adjust bar width, height and colours, switch the human-readable text on or off, and download a PNG. Input that does not fit the chosen format is explained instead of producing a bad barcode.",
+  "steps": [
+    {
+      "title": "Enter the value",
+      "text": "Type the text or number to encode. The preview updates shortly after you stop typing, so you can see mistakes straight away."
+    },
+    {
+      "title": "Choose the format",
+      "text": "CODE128 handles most text, CODE39 takes capitals, digits and a few symbols, EAN-13 needs 13 digits, EAN-8 needs 8, UPC takes 11 or 12 and ITF-14 needs 14. A note under the list says what each one expects."
+    },
+    {
+      "title": "Adjust the look",
+      "text": "Set the bar width and height, show or hide the number below the bars, and pick line and background colours. Keep strong contrast, ideally black bars on white, so scanners can read the result."
+    },
+    {
+      "title": "Download and test",
+      "text": "Download the PNG and scan it with a phone or the barcode reader on this site before you print hundreds. Print at a size at least as large as the preview."
+    }
+  ],
+  "details": [
+    {
+      "heading": "Choosing a format",
+      "text": "CODE128 is the general choice for internal labels, shipping and inventory because it encodes all printable characters compactly. CODE39 is older and simpler, found in industrial and government use. EAN-13 and UPC are the retail standards for products on shop shelves. ITF-14 labels outer cartons that hold several products. Use the retail formats only with numbers assigned to you by the GS1 organisation."
+    },
+    {
+      "heading": "Check digits",
+      "text": "The retail formats end in a check digit calculated from the other digits, which lets a scanner catch a misread. A number with a wrong final digit is rejected by the barcode library rather than drawn, and the page shows the error. If you only have the first twelve digits of an EAN-13, calculate the last digit before using it or look it up in your product records."
+    },
+    {
+      "heading": "Size, quiet zones and colour",
+      "text": "A scanner needs empty space on both sides of the bars, called the quiet zone, so the page adds a margin around the code. Thin bars on a small label are hard to read, so enlarge the width setting for rough printing surfaces. Light bars on a dark background are often unreadable for ordinary scanners, so keep dark bars on a light ground."
+    },
+    {
+      "heading": "Real products need real numbers",
+      "text": "Drawing an EAN-13 for a product you intend to sell in shops does not give you the right to that number. Product prefixes are licensed, and invented numbers may collide with someone else's goods. For your own warehouse, event tickets or shelf labels, use CODE128 with an internal code, which needs no registration."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Which barcode format should I choose?",
+      "a": "For your own labels, files or tickets, choose CODE128. Use EAN-13 or UPC only when you hold official product numbers, and ITF-14 for shipping cartons with a registered code."
+    },
+    {
+      "q": "Why does the page say my EAN-13 is invalid?",
+      "a": "EAN-13 needs exactly 13 digits and the last one must be a correct check digit. A typo in any digit, or an invented final digit, makes the number invalid, and no barcode is drawn."
+    },
+    {
+      "q": "Will the barcode scan reliably?",
+      "a": "Usually, if the bars are dark on a light background, the size is not too small and the print is sharp. Test with a real scanner or phone before printing a batch."
+    },
+    {
+      "q": "Can I put lowercase letters in a CODE39 barcode?",
+      "a": "The format only contains capitals, digits and the characters minus, full stop, slash, plus, dollar, percent and space. The page converts your input to capitals for the check, so letters are fine."
+    },
+    {
+      "q": "What file do I get when I download?",
+      "a": "A PNG image of the barcode with the colours and size you chose. It is made from the on-page SVG, so non-Latin text in a CODE128 label is also handled safely."
+    },
+    {
+      "q": "Is my data sent anywhere to make the barcode?",
+      "a": "The barcode is drawn by a library in your own browser, so product codes, ticket numbers and other values are not uploaded. Closing the tab removes everything, since no copy is kept elsewhere."
+    }
+  ],
+  "related": [
+    "barcode-reader",
+    "qr-generator",
+    "wifi-qr-code-generator"
+  ]
+}

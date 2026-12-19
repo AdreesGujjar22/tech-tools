@@ -1,0 +1,62 @@
+{
+  "intro": "Enter a username and password to get the exact Authorization header for HTTP Basic authentication, plus a hashed htpasswd line you can paste into an Apache or nginx password file. The header is built instantly. The hash takes a moment because it uses bcrypt. Both are created in your browser.",
+  "steps": [
+    {
+      "title": "Type the credentials",
+      "text": "Fill in the username and password. The sample values user and password are loaded so you can see the format. Replace them with the account you want to protect."
+    },
+    {
+      "title": "Copy the Authorization header",
+      "text": "Use the first result in an API client, a curl command or a proxy setting. It reads Authorization, a colon, the word Basic and a Base64 string."
+    },
+    {
+      "title": "Wait for the htpasswd line",
+      "text": "The second result appears about a third of a second after you stop typing, because bcrypt is deliberately slow. It shows the username, a colon and a hash that starts with $2y$."
+    },
+    {
+      "title": "Add it to your server",
+      "text": "Append the line to the file named in your auth_basic_user_file or AuthUserFile setting. One line per user, and restrict the file so that only the web server can read it."
+    }
+  ],
+  "details": [
+    {
+      "heading": "How the header is made",
+      "text": "Basic authentication joins the username and password with a colon, converts the text to bytes in UTF-8, and writes those bytes as Base64. The server reverses the steps on every request. Because the colon is the separator, a username cannot contain one, although a password may.\n\nBase64 is only an encoding. Anyone who captures the header can read the password at once, so Basic authentication must travel over HTTPS and never over plain HTTP."
+    },
+    {
+      "heading": "What an htpasswd line contains",
+      "text": "The password file stores the user name and a one-way hash, never the password. This page produces a bcrypt hash with a cost of 10 and writes its prefix as $2y$, the form Apache documents. Nginx reads the same entries on systems whose crypt library supports bcrypt.\n\nA new random salt is used every time, so the same password produces a different line on each run. Every one of them works."
+    },
+    {
+      "heading": "Where Basic authentication fits",
+      "text": "It is a quick gate for staging sites, admin panels behind another layer, internal tools and machine-to-machine calls. It has no logout, no lockout after failed attempts and no second factor. Prefer token-based or single sign-on methods for public applications with real users."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Is Basic authentication secure?",
+      "a": "Only when combined with HTTPS. The credentials are encoded, not encrypted, and are sent with every request. With HTTPS the connection protects them in transit. Without it, anyone on the network path can read the username and password directly."
+    },
+    {
+      "q": "Why are the two results different kinds of text?",
+      "a": "The header is what a client sends and is reversible, so the server can decode it. The htpasswd line is what a server stores and is a one-way hash, so a leaked file does not reveal the password directly. They serve opposite ends of the connection."
+    },
+    {
+      "q": "Which hash does the htpasswd line use?",
+      "a": "Bcrypt with a cost of 10, written with the $2y$ prefix. It is much stronger than older choices such as MD5-based or SHA-1 entries. Make sure your server version understands bcrypt, which current Apache and nginx on common systems do."
+    },
+    {
+      "q": "Are my credentials sent to a server here?",
+      "a": "No. Both results are computed by script in your browser tab and nothing is transmitted. Still, avoid typing the real password of an important account into any web page, and use a generated one for each protected site."
+    },
+    {
+      "q": "Can a username contain a colon?",
+      "a": "No. The colon separates the two parts in the encoded text, so a username containing one would be split in the wrong place by the server. Choose a username without colons. The password may contain any character, including colons."
+    }
+  ],
+  "related": [
+    "bcrypt-generator",
+    "base64-string-converter",
+    "hmac-generator"
+  ]
+}

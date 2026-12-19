@@ -1,0 +1,70 @@
+{
+  "intro": "Write formatted text in a visual editor and get clean HTML you can paste into a web page, a CMS or an email template. Use the toolbar for bold, italic, underline, a heading and a bullet list, and watch the HTML code update underneath. The output is cleaned so scripts and unsafe attributes are removed.",
+  "steps": [
+    {
+      "title": "Type in the editor",
+      "text": "Click into the white area and write as in a word processor. The first lines show a sample heading and paragraph that you can overwrite or delete."
+    },
+    {
+      "title": "Format your text",
+      "text": "Select some words and press bold, italic or underline. The H2 button turns the current line into a second-level heading, and the list button makes a bulleted list."
+    },
+    {
+      "title": "Watch the HTML",
+      "text": "The box under the editor shows the matching HTML as you work, for example strong tags around bold text and li items for each bullet."
+    },
+    {
+      "title": "Copy the code",
+      "text": "Press copy and paste the HTML into your page or CMS source view. Check it once in the destination, as styles there can change how it looks."
+    }
+  ],
+  "details": [
+    {
+      "heading": "What you see and what you get",
+      "text": "The editor uses the browser's built-in editing feature, so the text you format is stored as HTML elements. Bold usually becomes a strong or b tag, italics become em or i, underline becomes u, and a heading becomes an h2 element. Different browsers choose slightly different tags, which is why the generated code is worth a quick read before you publish it."
+    },
+    {
+      "heading": "Safe output",
+      "text": "Pasted content can carry hidden scripts, event attributes or odd styles from other websites and Word documents. Every time the HTML is shown or copied, it is passed through DOMPurify, a well-known sanitiser that removes scripts and dangerous attributes while keeping normal formatting. The content in the editor is also cleaned when it first loads, so a sample cannot run code."
+    },
+    {
+      "heading": "Typing without the cursor jumping",
+      "text": "A visual editor must not rewrite its own content while you type, or the cursor would jump back to the start after every letter. This editor sets its starting text once and from then on leaves the editable area to you, only reading it to produce the code underneath. That keeps typing smooth, including in the middle of a paragraph."
+    },
+    {
+      "heading": "Limits",
+      "text": "Only a small set of formatting tools is offered, because the aim is clean HTML and not a full page designer. There are no tables, images or links in the toolbar. You can still paste simple content, and the sanitiser keeps safe elements. For complex layouts use a dedicated editor, then run the result through a formatter."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Why does my HTML differ from another editor's?",
+      "a": "Browsers pick different tags for the same formatting, such as strong or b for bold. Both display bold text. Read the output and replace tags if your project follows a specific style."
+    },
+    {
+      "q": "Is pasted content cleaned?",
+      "a": "Yes. The HTML shown and copied is sanitised, which strips scripts, inline event handlers and other unsafe parts. Formatting such as paragraphs, lists and emphasis is kept."
+    },
+    {
+      "q": "Can I add links or images?",
+      "a": "Not with the toolbar, which offers bold, italic, underline, a heading and a bullet list. Simple pasted links or images may survive the cleaning, but add them in your own system for control."
+    },
+    {
+      "q": "Why is there no font or colour control?",
+      "a": "Inline styles tend to clash with a website's own design. Keeping to semantic tags such as headings and emphasis gives HTML that adopts the styling of wherever you paste it."
+    },
+    {
+      "q": "Does the editor save my text?",
+      "a": "No. The content lives in the open page only, so reloading it restores the sample text. Copy the HTML or keep a draft elsewhere before you close the tab."
+    },
+    {
+      "q": "Does anything I type here leave my browser?",
+      "a": "Editing and cleaning both happen inside your browser. Nothing you type is uploaded, so drafts of private pages stay on your device until you copy them yourself."
+    }
+  ],
+  "related": [
+    "markdown-to-html",
+    "html-entities",
+    "text-diff"
+  ]
+}

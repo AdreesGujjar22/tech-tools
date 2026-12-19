@@ -1,0 +1,62 @@
+{
+  "intro": "Paste JSON to get an indented, readable version and a compact one-line version at the same time. Choose two spaces, four spaces or a tab for the indentation. If the text is not valid JSON, an error message tells you right away, so you can use it as a quick validity check too.",
+  "steps": [
+    {
+      "title": "Paste your JSON",
+      "text": "Put the text into the input area. A small example object is already there to show the result. Replace it with your own payload, config file or API response."
+    },
+    {
+      "title": "Set the indentation",
+      "text": "Pick 2 spaces, 4 spaces or a tab. Two spaces suits most JavaScript projects, while four spaces and tabs match other house styles."
+    },
+    {
+      "title": "Read the formatted output",
+      "text": "The pretty version shows nesting clearly, with one property per line. Copy it into a commit, a document or a bug report."
+    },
+    {
+      "title": "Copy the minified version",
+      "text": "The compact output removes every unneeded space and line break. Use it when you embed JSON in a request body, a URL parameter or a size-limited field."
+    }
+  ],
+  "details": [
+    {
+      "heading": "What formatting does and does not change",
+      "text": "The page parses your text and writes it out again. The values, the order of keys and the nesting are all preserved. Only whitespace is different, so the two forms are equal as data.\n\nKeys that repeat inside one object are reduced to the last value during parsing, and numbers outside normal floating-point precision may be rounded. Check these cases if your data depends on them."
+    },
+    {
+      "heading": "Strict rules the validator enforces",
+      "text": "JSON is stricter than JavaScript objects. Keys must be wrapped in double quotes, strings cannot use single quotes, comments are not allowed and a trailing comma after the last item is an error. Most failures come from copying a JavaScript literal or a config file with comments.\n\nWhen the message says invalid, look first for a missing quote, a stray comma or an unclosed bracket near the end of the text."
+    },
+    {
+      "heading": "When to minify",
+      "text": "Minified JSON saves bytes over the network and in storage. For a typical API response, removing whitespace can cut the size noticeably, although compression on the server often recovers most of that gain. Keep the formatted version for people and the minified one for machines."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Why does the page just say invalid?",
+      "a": "The text failed to parse as JSON. Typical causes are single quotes around strings, unquoted keys, trailing commas, comments, or a missing closing bracket. Fix the earliest of these and the output will appear."
+    },
+    {
+      "q": "Does formatting change my data?",
+      "a": "No. Only spaces, tabs and line breaks are added or removed. Keys, values and their order remain as they were, apart from the rare edge cases of duplicate keys and very large numbers."
+    },
+    {
+      "q": "Can I format very large files?",
+      "a": "Files of a few megabytes work in most browsers, but the page re-parses the text on every edit, so huge inputs can feel slow. Paste once and avoid editing in the box."
+    },
+    {
+      "q": "Is my JSON uploaded?",
+      "a": "No. Parsing and printing are done by your browser, so API responses and config files containing private data stay on your own device and are never submitted to a server."
+    },
+    {
+      "q": "How do I compare two JSON documents?",
+      "a": "Format both here first so they share the same layout, then open the JSON diff tool, which highlights every difference between the two documents line by line."
+    }
+  ],
+  "related": [
+    "json-diff",
+    "json-yaml-converter",
+    "url-encoder-decoder"
+  ]
+}

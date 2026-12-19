@@ -1,0 +1,62 @@
+{
+  "intro": "Paste two versions of a JSON document and get a structured comparison that marks every key as added, removed, changed or untouched. Nested objects and arrays are compared level by level, and you can hide everything that did not change. It answers the question of what a new API response or config file really altered.",
+  "steps": [
+    {
+      "title": "Paste the original",
+      "text": "Place the older document in the left editor. This is your baseline, for example a saved response or the previous version of a settings file."
+    },
+    {
+      "title": "Paste the updated version",
+      "text": "Place the newer document in the right editor. Both sides must be valid JSON. If either is not, a message asks you to fix it first."
+    },
+    {
+      "title": "Read the coloured tree",
+      "text": "Green marks additions, red marks removals and amber marks changed values. Blue marks a container whose children differ. Click a row with children to fold or unfold it."
+    },
+    {
+      "title": "Hide unchanged keys",
+      "text": "Tick the checkbox for showing only differences. Large documents shrink to the handful of lines that matter, which makes reviews far quicker."
+    }
+  ],
+  "details": [
+    {
+      "heading": "How the comparison works",
+      "text": "The tool walks both documents at once. For every key in an object it asks whether the key exists on each side, and when it does, whether the value matches. Objects inside objects are compared the same way, one level deeper, until it reaches plain values.\n\nA key present only in the newer document is an addition. A key present only in the older one is a removal. A value that exists on both sides but differs is an update."
+    },
+    {
+      "heading": "Type changes count as updates",
+      "text": "When a value changes kind, say from a number to a string or from an object to a list, the whole value is flagged as updated and not compared inside. The number 5 and the text \"5\" are therefore different, which matches how most programs treat them.\n\nThat strictness catches bugs where an API quietly begins to return quoted numbers."
+    },
+    {
+      "heading": "Good habits for clean results",
+      "text": "Format both inputs first so you can read them. Key order inside an object does not matter for the comparison, because keys are looked up by name. Lists are different in that their items have positions, so a list with the same entries in another order shows changes."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Does key order affect the diff?",
+      "a": "No. Keys are matched by name and not by position, so two objects with the same pairs in a different order show no differences. Only the order of items inside a list is significant."
+    },
+    {
+      "q": "What do the colours mean?",
+      "a": "Green means a key or item was added, red means it was removed, amber means a value was changed and blue marks a parent whose children contain changes. Grey rows are identical on both sides."
+    },
+    {
+      "q": "Can I compare very large documents?",
+      "a": "Yes, within the limits of your browser memory. Turning on the differences-only view keeps the screen manageable. If the editors feel sluggish, try comparing the relevant subtree instead of the whole file."
+    },
+    {
+      "q": "Is my data sent anywhere?",
+      "a": "No. Both documents are parsed and compared by script in your browser tab. Nothing is uploaded, which makes the page suitable for configuration files and responses that contain private fields."
+    },
+    {
+      "q": "How is this different from a text diff?",
+      "a": "A text diff compares lines, so reformatting or reordering keys creates noise. This tool compares the data itself, so whitespace and key order are ignored and only real content changes are reported."
+    }
+  ],
+  "related": [
+    "json-formatter-minifier",
+    "json-yaml-converter",
+    "base64-string-converter"
+  ]
+}

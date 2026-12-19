@@ -6,27 +6,33 @@ import { ThemeProvider } from "@/lib/theme";
 import { AuthProvider } from "@/lib/auth";
 import { LocaleProvider } from "@/lib/locale";
 import Breadcrumbs from "@/components/Breadcrumbs";
-
-const AuthenticatedNavbar = dynamic(() => import("@/components/AuthenticatedNavbar"), {
-  ssr: false,
-  loading: () => null,
-});
-
-const Footer = dynamic(() => import("@/components/Footer"), {
-  ssr: false,
-});
+// Navbar and footer render on the server so their links are in the first HTML.
+import AuthenticatedNavbar from "@/components/AuthenticatedNavbar";
+import Footer from "@/components/Footer";
+import AnalyticsPageViews from "@/components/AnalyticsPageViews";
+import ConsentBanner from "@/components/ConsentBanner";
 
 const Toaster = dynamic(() => import("sonner").then(({ Toaster: Sonner }) => Sonner), {
   ssr: false,
 });
 
-export default function Providers({ children }: { children: React.ReactNode }) {
+export default function Providers({
+  children,
+  initialMessages,
+  initialKey,
+}: {
+  children: React.ReactNode;
+  initialMessages?: Record<string, any>;
+  initialKey?: string;
+}) {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(true);
 
   return (
-    <LocaleProvider>
+    <LocaleProvider initialMessages={initialMessages} initialKey={initialKey}>
       <ThemeProvider>
         <AuthProvider>
+          <AnalyticsPageViews />
+          <ConsentBanner />
           <Toaster position="bottom-right" richColors theme="light" />
           <div className="min-h-screen flex flex-col">
             <AuthenticatedNavbar collapsed={sidebarCollapsed} onCollapsedChange={setSidebarCollapsed} />

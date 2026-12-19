@@ -1,0 +1,70 @@
+{
+  "intro": "Convert between ordinary numbers and Roman numerals in either direction, from 1 up to 3999. Type 1994 to get MCMXCIV or paste MMXXVI to get 2026. Input that breaks the rules, such as IIII or IC, is flagged instead of being silently accepted.",
+  "steps": [
+    {
+      "title": "Enter a whole number",
+      "text": "Use the number box on top for values between 1 and 3999. Decimals, negative numbers and zero are rejected, because the system has no symbol for them."
+    },
+    {
+      "title": "Read the numeral",
+      "text": "The Roman form is written with the standard subtractive pairs, so 4 becomes IV and 900 becomes CM, never IIII or DCCCC."
+    },
+    {
+      "title": "Convert numerals to a number",
+      "text": "Use the second box for the reverse. Upper or lowercase both work, and surrounding spaces are ignored before the value is checked."
+    },
+    {
+      "title": "Watch for the red message",
+      "text": "When a numeral is not in standard form, the page tells you it is invalid. Rewrite it with the correct subtractive pair, such as IX for 9, and the number appears."
+    }
+  ],
+  "details": [
+    {
+      "heading": "The seven symbols",
+      "text": "Roman numerals use I for 1, V for 5, X for 10, L for 50, C for 100, D for 500 and M for 1000. Values are added from left to right when the symbols decrease or stay equal, so XVI is 10 plus 5 plus 1. A symbol placed before a larger one is subtracted instead, so IX is 10 minus 1. Only I, X and C may be used for subtraction, and only before the next two larger symbols."
+    },
+    {
+      "heading": "Rules that keep a numeral valid",
+      "text": "A symbol of the I, X, C or M kind can repeat at most three times in a row, which is why 4 is IV. V, L and D never repeat, because VV would simply be X. Only one smaller symbol may stand in front of a larger one, so IIX is wrong for 8 and VIII is correct. The converter tests every input against these rules before reading it, so a typo is caught rather than quietly turned into a number."
+    },
+    {
+      "heading": "Why the limit is 3999",
+      "text": "The classic system has no symbol above M, and writing 4000 would need four of them in a row, which the repetition rule forbids. Medieval writers extended it with a bar over a letter to multiply by a thousand, but that notation is not part of everyday Unicode text. Within 1 to 3999 every number has exactly one standard form, and this tool produces it, so the two directions always agree."
+    },
+    {
+      "heading": "Where you will still see them",
+      "text": "Roman numerals appear on clock faces, in book chapter and preface numbering, film copyright years, movie sequels, monarchs and popes, and large sporting events such as the Super Bowl. Outlines and legal documents also use them for top-level headings. A converter helps you read a copyright year like MCMLXXXIV at the end of a film or write a year for a design."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Why is IIII rejected when some clocks show it?",
+      "a": "Clock faces often use IIII for balance, but the standard form writes 4 as IV. The converter follows the standard so the result is the same one that schools and style guides expect."
+    },
+    {
+      "q": "What is the largest number I can convert?",
+      "a": "3999, written MMMCMXCIX. The basic system has no way to write larger values without repeating M more than three times, so numbers beyond that are refused."
+    },
+    {
+      "q": "Is there a Roman numeral for zero?",
+      "a": "No. The Romans had no digit for zero, and the first positive number is I. The tool shows an invalid message for zero and for negative numbers."
+    },
+    {
+      "q": "Does lowercase work, like xiv?",
+      "a": "Yes. Input is changed to capitals before it is checked, so xiv, XIV and Xiv all give 14. The output of number to numeral is always written in capitals."
+    },
+    {
+      "q": "Can I convert a year such as 2026?",
+      "a": "Yes, enter 2026 and the result is MMXXVI. The year 1999 is MCMXCIX, which is a subtractive pair of letters rather than the shorter looking but incorrect IMM."
+    },
+    {
+      "q": "Does the converter store my numbers?",
+      "a": "Everything is worked out by a small script in your tab. Numbers are not sent anywhere or saved, so you can try as many as you like."
+    }
+  ],
+  "related": [
+    "integer-base-converter",
+    "text-to-binary",
+    "numeronym-generator"
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "intro": "Generate a random BIP39 recovery phrase of 12, 15, 18, 21 or 24 English words, or check whether a phrase you typed has a valid checksum. The words come from the standard 2048-word list. Creation and validation both run in your browser, and the page makes no network request with the phrase.",
+  "steps": [
+    {
+      "title": "Choose a word count",
+      "text": "Twelve words carry 128 bits of randomness and 24 words carry 256. Twelve is enough for most wallets, and 24 offers the largest margin."
+    },
+    {
+      "title": "Press generate",
+      "text": "A new phrase fills the box. Each press makes a different one, drawn from your browser's secure random source."
+    },
+    {
+      "title": "Check any phrase",
+      "text": "Type or paste words into the box. A green message confirms a valid phrase, and a warning says the checksum or a word is wrong. Typos in a single word are caught this way."
+    },
+    {
+      "title": "Copy it only where it belongs",
+      "text": "Use the copy button and paste the phrase straight into the place it is needed. Never keep it in a chat, a notes app that syncs to the cloud, or a screenshot."
+    }
+  ],
+  "details": [
+    {
+      "heading": "What the phrase represents",
+      "text": "A BIP39 phrase is a readable form of a random number. The wallet takes that number, adds a short checksum, and splits the bits into groups of eleven. Each group picks one word from the list of 2048. Twelve words encode 128 bits of randomness and 4 checksum bits.\n\nThe wallet later turns the same phrase into the master key behind all your addresses, which is why the words alone are enough to restore everything."
+    },
+    {
+      "heading": "What the validator proves",
+      "text": "The check confirms that every word is in the list and that the checksum fits. It cannot tell whether a wallet holds funds, and it cannot tell whether a phrase has been used before.\n\nA valid result does not make a phrase safe if somebody else chose it. Phrases made up by hand, from a song or from a quote are valid and nevertheless easy to guess."
+    },
+    {
+      "heading": "Handling real money",
+      "text": "Anyone who sees the phrase controls the funds. For a wallet that will hold real value, create the phrase inside a hardware wallet or a trusted, offline wallet app, write it on paper and store the paper away from the computer.\n\nUse this page for learning, for testing wallet software and for generating throwaway phrases, and never paste a phrase from a live wallet into any website."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How many words should I pick?",
+      "a": "Twelve words provide 128 bits of randomness, which is far beyond any brute-force attack. Twenty-four words provide 256 bits and are chosen by people who want the largest possible margin or whose wallet insists on it."
+    },
+    {
+      "q": "Is it safe to use a phrase made here for a real wallet?",
+      "a": "The randomness is sound, but a web page is a weaker place to create a secret than a dedicated device. Extensions, screen capture and a compromised computer can all see it. Prefer a hardware wallet for any serious amount."
+    },
+    {
+      "q": "Why does my phrase show as invalid?",
+      "a": "Either a word is not in the standard English list, the word count is wrong, or the final checksum does not match, which usually means a word was mistyped or swapped. Compare each word with the list and check the order."
+    },
+    {
+      "q": "Are phrases in other languages supported?",
+      "a": "Only the English word list is used here. BIP39 defines lists for several other languages, but wallets differ in whether they accept them, so English is the safest choice for compatibility."
+    },
+    {
+      "q": "Is the phrase sent or stored anywhere?",
+      "a": "No. It is created and checked by script in your browser and is not submitted or saved. Closing the tab removes it, so write it down before leaving if you plan to use it."
+    }
+  ],
+  "related": [
+    "password-generator",
+    "token-generator",
+    "rsa-key-pair-generator"
+  ]
+}

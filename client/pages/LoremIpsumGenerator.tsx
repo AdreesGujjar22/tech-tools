@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import SEO from "@/components/SEO";
 import { Download, Share2, Copy, Sparkles, Sliders, Check } from "lucide-react";
 import { useTranslations } from "next-intl";
 import FaqSection from "@/components/FaqSection";
@@ -52,7 +51,7 @@ const generateLoremSentences = (count: number): string => {
 
 export default function LoremIpsumGenerator() {
   const t = useTranslations("Tools.LoremGenerator");
-  const faqs = getFaqsForRoute("unknown-slug");
+  const faqs = getFaqsForRoute("lorem-ipsum-generator");
   const [loremText, setLoremText] = useState("");
   const [type, setType] = useState("paragraphs");
   const [count, setCount] = useState(5);
@@ -114,11 +113,6 @@ export default function LoremIpsumGenerator() {
 
   return (
     <div className="min-h-screen bg-transparent text-foreground">
-      <SEO
-        title={t("title")}
-        description={t("description")}
-        keywords="lorem ipsum generator, placeholder text, lorem ipsum, dummy text, filler text"
-      />
 
       <main className="pt-32 pb-20 px-6">
         <div className="max-w-[1280px] mx-auto">

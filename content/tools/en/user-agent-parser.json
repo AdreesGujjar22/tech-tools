@@ -1,0 +1,62 @@
+{
+  "intro": "Paste a user-agent string and it is broken down into browser, rendering engine, operating system and device type, each with a version where one is present. The box starts with the string of the browser you are using right now. It is a quick way to read the long text found in server logs and support tickets.",
+  "steps": [
+    {
+      "title": "Look at your own string",
+      "text": "When the page opens, the box already holds your browser's user-agent. Four cards below show what was detected, so you see a real example before pasting anything."
+    },
+    {
+      "title": "Paste another string",
+      "text": "Replace the text with one from an access log, an analytics export or a bug report. The cards update as soon as the text changes."
+    },
+    {
+      "title": "Read the four cards",
+      "text": "Browser gives the name and version. Engine names the rendering core. Operating system gives the platform and its release. Device says desktop, mobile or tablet and, for Apple devices, the maker."
+    },
+    {
+      "title": "Treat unknown as a clue",
+      "text": "A field marked unknown means the string had no recognisable pattern for it. That can point to a bot, a command-line client or a browser the parser does not know."
+    }
+  ],
+  "details": [
+    {
+      "heading": "Why the strings look so odd",
+      "text": "Almost every browser begins its string with the word Mozilla, and many mention other browsers they are not. This is a historical leftover from the 1990s, when sites served pages by browser name and every newcomer copied the leader to be treated as equal.\n\nAs a result, a Chrome string also contains the words Safari and AppleWebKit, and the parser has to check for the most specific names first."
+    },
+    {
+      "heading": "The strings are being reduced",
+      "text": "Modern Chromium browsers freeze large parts of the string. The minor version is shown as zeros, and on Android the exact device model and system release are replaced with generic values. Detail now comes through separate client hint headers instead.\n\nSo a version here may look less precise than expected. That reflects the string itself and not a mistake in the parser."
+    },
+    {
+      "heading": "Strings can be faked",
+      "text": "Any client can send any text. Scrapers and some privacy tools copy the string of a popular browser, so a log line saying Chrome on Windows is not proof of it. Use the result for analytics and debugging, and never as a security check."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Which browsers and systems are recognised?",
+      "a": "Edge, Opera, Chrome, Firefox, Safari and Internet Explorer for browsers; Windows, macOS, Linux, Android and iOS for systems; and WebKit and Gecko for engines. Other clients, such as bots or command-line tools, appear as unknown."
+    },
+    {
+      "q": "Why does my string show Safari when I use Chrome?",
+      "a": "Chrome's string intentionally includes the word Safari and AppleWebKit for compatibility with old sites. The parser reads the more specific token first, so it should report Chrome, and you can see both words in the box."
+    },
+    {
+      "q": "Why is the version number not exact?",
+      "a": "Browsers are phasing out detail in the string. Chrome shows the major number with zeros after it, and Android hides the model. Precise values are provided through client hints, which this page cannot see."
+    },
+    {
+      "q": "Can I detect bots with this?",
+      "a": "Only partly. Well-behaved crawlers announce themselves with a name in the string, and those usually show up as unknown. A bot that copies a normal browser string looks like a normal visitor, so rely on server-side checks too."
+    },
+    {
+      "q": "Does the page record the string I paste?",
+      "a": "No. Parsing is done by script in your browser and nothing is submitted. Your own string is read locally to fill the starting box and is not stored."
+    }
+  ],
+  "related": [
+    "url-parser",
+    "regex-tester",
+    "text-statistics"
+  ]
+}

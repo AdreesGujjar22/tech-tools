@@ -1,0 +1,70 @@
+{
+  "intro": "Generate a random private IPv6 prefix of the kind defined in RFC 4193. Each click gives a fresh /48 starting with fd, plus the first and last /64 subnets inside it. It is the IPv6 counterpart of the 10.0.0.0 and 192.168.0.0 private ranges, made for internal networks.",
+  "steps": [
+    {
+      "title": "Open the page",
+      "text": "A new unique local prefix is created as soon as the page loads. It looks like fd26:cd59:5002::/48, with a different random part each time."
+    },
+    {
+      "title": "Note the global ID",
+      "text": "The 40 random bits after the fd are called the global ID. They make a collision with someone else's network very unlikely, even if the two are joined later."
+    },
+    {
+      "title": "Use the /64 subnets",
+      "text": "Each internal network, such as a VLAN or a Wi-Fi segment, takes one /64 out of your /48. The page shows the first and last one, and any four hex digits in between are available."
+    },
+    {
+      "title": "Copy and record it",
+      "text": "Copy the prefix into your documentation and router configuration. Keep the number you picked, because regenerating produces a different prefix, and renumbering later is laborious."
+    }
+  ],
+  "details": [
+    {
+      "heading": "What a unique local address is",
+      "text": "A unique local address, or ULA, is a private IPv6 range that is not meant to be routed on the public internet. The block fc00::/7 is reserved for it, and in practice the locally assigned half, fd00::/8, is the one you use. A ULA lets devices talk to each other on a home, lab or company network regardless of which provider hands out your public addresses."
+    },
+    {
+      "heading": "Layout of the prefix",
+      "text": "The prefix is made of the fixed byte fd, a 40-bit random global ID, and a 16-bit subnet ID, followed by 64 bits for the interface. That is why the generated value is a /48, which leaves 65,536 possible /64 subnets. A /64 is the standard size for a LAN, because features such as stateless address autoconfiguration expect it."
+    },
+    {
+      "heading": "Why the random part matters",
+      "text": "Choosing something tidy like fd00:1234:5678 feels convenient, but many people pick the same one. Two sites that later merge, or connect through a VPN, would then have overlapping ranges. A randomly generated ID makes that practically impossible. The generator draws its bits from the secure random source built into your browser, not from a simple counter or the clock."
+    },
+    {
+      "heading": "When to use ULAs and when not",
+      "text": "Use them for services that only need internal reach, for stable addresses that survive a change of internet provider, and for labs. They are not a firewall, so you still need rules to stop traffic crossing the edge. Devices usually get a global address too, and the system chooses between them by policy, so test name resolution and routing before relying on ULAs alone."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Can a ULA be reached from the internet?",
+      "a": "No. The fc00::/7 range is not announced on the public internet, and providers drop it. You must still configure your own firewall, since local rules decide what crosses your border."
+    },
+    {
+      "q": "Why do all generated prefixes start with fd?",
+      "a": "The standard sets the eighth bit of the first byte when a prefix is assigned locally, giving fd. The other half, fc, was meant for a central registry that was never created."
+    },
+    {
+      "q": "How many subnets does one prefix give me?",
+      "a": "A /48 holds 65,536 subnets of size /64, numbered from 0000 to ffff in the fourth group. That is more than almost any organisation needs."
+    },
+    {
+      "q": "Should I generate a new prefix for every site?",
+      "a": "Yes, each separate organisation or site should have its own random global ID. Reusing one across places defeats its purpose, which is to avoid overlap when networks are later connected."
+    },
+    {
+      "q": "Is the random value secure?",
+      "a": "The bits come from the cryptographically strong random generator in your browser. Uniqueness is the goal here, not secrecy, since the prefix will appear in your own network traffic."
+    },
+    {
+      "q": "Does the page save or send the prefix?",
+      "a": "It is created in the tab and not transmitted anywhere. If you reload, you get a different prefix, so copy the one you want before leaving."
+    }
+  ],
+  "related": [
+    "ipv4-address-converter",
+    "ipv4-subnet-calculator",
+    "mac-address-lookup"
+  ]
+}

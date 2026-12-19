@@ -1,0 +1,70 @@
+{
+  "intro": "Clean up and reshape a list in one pass. Paste one item per line, then trim, remove duplicates, sort, reverse and wrap each entry with your own quotes or brackets. The output can join items with commas, pipes or any separator, which suits SQL IN clauses, arrays and CSV rows.",
+  "steps": [
+    {
+      "title": "Paste one item per line",
+      "text": "Put each entry on its own row. Empty lines are dropped, so blank gaps in a copied list do not leave empty items behind."
+    },
+    {
+      "title": "Choose the clean-up options",
+      "text": "Turn on trimming to remove spaces around each item, and unique to keep only the first copy of repeated entries. Matching is exact, so Apple and apple count as different items."
+    },
+    {
+      "title": "Pick a sort order",
+      "text": "Select alphabetic, numeric or by length, and reverse the result if you want the opposite order. Numeric order places real numbers first, sorted by value, and any text entries after them."
+    },
+    {
+      "title": "Wrap and join",
+      "text": "Set a prefix and suffix for each item, such as a single quote, then a separator and optional characters around the whole list, for example a comma with square brackets."
+    }
+  ],
+  "details": [
+    {
+      "heading": "Turning a column into code",
+      "text": "A column copied from a spreadsheet is one value per line, but code usually wants a single line. Set the prefix and suffix to a quote character, the separator to a comma and a space, and the outer characters to brackets. The result pastes straight into an array literal, a SQL IN list or a command argument. For SQL, check that your items contain no quote characters first."
+    },
+    {
+      "heading": "How sorting treats different data",
+      "text": "Alphabetic sorting follows the rules of your language for accents and case, so e and E sit together. Numeric sorting compares values, which puts 2 before 10, while plain alphabetical order would put 10 first. Items that are not numbers are kept in their original order at the end rather than scrambled. Sorting by length is stable, so items of equal length keep their relative order."
+    },
+    {
+      "heading": "Deduplication details",
+      "text": "The first occurrence of each item is kept and later copies are dropped, and trimming happens before the comparison so that padded duplicates are caught. Comparison is case sensitive and does not look inside items. If you need Apple and apple merged, convert everything to one case first with the case converter, then run the list again."
+    },
+    {
+      "heading": "Good habits with large lists",
+      "text": "Lists of tens of thousands of lines work, but a very long single line is hard to inspect. Keep the newline separator while you check the result, and switch to a comma only for the final copy. Spot-check the first and last items, because stray spaces, byte order marks or carriage returns from a spreadsheet export are the usual reason a value looks the same but fails to match."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Does the order of options matter?",
+      "a": "The steps run in a fixed order: trim, drop empty lines, remove duplicates, sort, reverse, then wrap each item and join. You can combine any of them freely, and the result always follows that sequence."
+    },
+    {
+      "q": "How do I get a comma-separated line?",
+      "a": "Set the separator to a comma, or a comma followed by a space. Add quote characters as the prefix and suffix if each value must be quoted, and brackets in the outer fields if the line is an array."
+    },
+    {
+      "q": "Why is my numeric sort leaving some lines at the end?",
+      "a": "Lines that are not valid numbers cannot be compared by value, so they are placed after the numbers in their original order. Remove stray symbols such as currency signs or thousands separators if they should be sorted."
+    },
+    {
+      "q": "Is duplicate removal case sensitive?",
+      "a": "Yes. Apple and apple are different strings. Change the text to a single case beforehand if you want them treated as one entry. Convert both to lowercase for a case-insensitive match."
+    },
+    {
+      "q": "Can I reverse a list without sorting it?",
+      "a": "Yes. Leave the sort setting at none and enable reverse. The items are returned in the opposite order of the input. The first line becomes the last and the other lines follow that order."
+    },
+    {
+      "q": "Is the list kept private?",
+      "a": "Everything runs as a script on this page, so the items you paste, such as customer names or ids, are never put into a network request."
+    }
+  ],
+  "related": [
+    "case-converter",
+    "text-statistics",
+    "slugify-string"
+  ]
+}

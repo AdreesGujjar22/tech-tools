@@ -1,0 +1,62 @@
+{
+  "intro": "Fill in a title, description, address and image to get a ready block of HTML head tags: the page title, the canonical link, standard description, Open Graph tags for link previews and Twitter Card tags. Values are escaped for you, and empty fields are left out. The preview text updates as you type.",
+  "steps": [
+    {
+      "title": "Enter the page basics",
+      "text": "Write the title and a one or two sentence description. Aim for a title under about 60 characters and a description around 150, so that search results and previews do not cut them off."
+    },
+    {
+      "title": "Add the address and image",
+      "text": "Type the full canonical address of the page and the full address of the preview image. Use absolute links that start with https, since social sites cannot follow relative ones."
+    },
+    {
+      "title": "Choose the type and card",
+      "text": "Pick the Open Graph type, for example website or article, and the Twitter card style. Large image cards show the picture across the full width of a post."
+    },
+    {
+      "title": "Copy the tags",
+      "text": "Press copy and paste the block inside the head element of your page, before the closing head tag. Then test the page in the link debuggers of the networks you care about."
+    }
+  ],
+  "details": [
+    {
+      "heading": "What each group of tags does",
+      "text": "The title tag and the description meta tag are used by search engines for the result listing. The canonical link tells search engines which address is the main version of a page, which prevents duplicate-content problems. Open Graph tags, which start with og, were created by Facebook and are read by most chat and social apps to build a link card.\n\nTwitter Card tags do the same for X, and when they are missing it often falls back to the Open Graph values."
+    },
+    {
+      "heading": "Choosing a preview image",
+      "text": "A picture of about 1200 by 630 pixels, with a ratio near 1.9 to 1, works well on most platforms. Keep important content away from the edges, because some apps crop. Use a stable address, since the networks cache the image and may show an old one for days after you change it.\n\nThe file should be reachable without a login, or the preview will stay blank."
+    },
+    {
+      "heading": "Escaping and empty values",
+      "text": "Quotes, ampersands and angle brackets in your text are converted to entities so that a title such as Tom and Jerry in quotes cannot break out of the attribute. Fields you leave empty are skipped, so you never publish a tag with an empty content value.\n\nThe generator does not check that links work or that the image exists."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Do I need both Open Graph and Twitter tags?",
+      "a": "Open Graph covers most platforms. X also reads its own tags and falls back to Open Graph when they are absent. Keeping both is harmless, and the twitter card tag is the one that selects between a small and a large image layout."
+    },
+    {
+      "q": "Why does my old preview image still appear?",
+      "a": "Social networks cache link previews, sometimes for many days. Change the image file name when you update it, then ask the network's debugger tool to fetch the page again so that it refreshes its copy."
+    },
+    {
+      "q": "What length should the title and description have?",
+      "a": "Keep titles to about 60 characters and descriptions to about 150 to 160. Longer text is not penalised, but search engines and apps cut it off with an ellipsis, so the end of a long sentence is never seen."
+    },
+    {
+      "q": "What is the canonical link for?",
+      "a": "It tells search engines which address is the preferred one when the same content is reachable at several, for example with tracking parameters. Point it at the clean address you want shown in search results."
+    },
+    {
+      "q": "Does this page fetch or check my site?",
+      "a": "No. It only builds text from what you type, inside your browser. It does not request your page or your image, so you must test the final result with the link debuggers provided by the networks."
+    }
+  ],
+  "related": [
+    "markdown-to-html",
+    "slugify-string",
+    "url-parser"
+  ]
+}

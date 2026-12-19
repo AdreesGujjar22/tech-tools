@@ -2,14 +2,9 @@ import React from "react";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Admin Dashboard - Tech Tools",
+  title: { absolute: "Admin Dashboard | Tech Tools" },
   description: "Admin dashboard for managing Tech Tools.",
-  keywords: ["admin", "dashboard", "management"],
-  openGraph: {
-    title: "Admin Dashboard - Tech Tools",
-    description: "Admin dashboard.",
-    type: "website",
-  },
+  robots: { index: false, follow: false, nocache: true },
 };
 
 export default function AdminLayout({

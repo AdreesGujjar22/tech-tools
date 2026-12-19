@@ -1,0 +1,62 @@
+{
+  "intro": "Paste XML and get an equivalent JSON structure that you can use in JavaScript or an API. Elements become keys, repeated elements become arrays, attributes are collected under an at-attributes key and text is stored under a hash-text key. Invalid XML is reported instead of producing partial output.",
+  "steps": [
+    {
+      "title": "Paste the XML",
+      "text": "Place a well-formed document with one root element in the input box. Declarations and comments are accepted but do not appear in the result."
+    },
+    {
+      "title": "Read the JSON",
+      "text": "The result appears at once as indented JSON. The root element's name is the single top-level key, and everything inside it is nested below."
+    },
+    {
+      "title": "Check attributes and text",
+      "text": "Attributes of an element sit in an object named @attributes. Text that sits next to other data is stored as #text, so a simple tag with text becomes an object holding that #text value."
+    },
+    {
+      "title": "Copy and use",
+      "text": "Press the copy button and paste the JSON into your code or a test fixture. If the page reports invalid XML, fix the markup first."
+    }
+  ],
+  "details": [
+    {
+      "heading": "The mapping rules",
+      "text": "Each element becomes a key named after its tag. When the same tag appears several times inside a parent, the values are gathered into an array, and a tag that appears once becomes a plain object. The order between different tag names is not preserved, only the order within one array.\n\nAttributes are placed in an @attributes object, and trimmed text is stored under #text. Empty elements become empty objects."
+    },
+    {
+      "heading": "What does not survive",
+      "text": "JSON has no direct equivalent for several XML features. Comments and processing instructions are dropped. Text that is mixed with child tags is joined into one #text value, and its position relative to the tags is lost. Namespace prefixes are kept as part of the names, but not interpreted.\n\nAll values come out as strings, since XML itself has no numbers or booleans, so the number 5 in a tag becomes the text 5."
+    },
+    {
+      "heading": "Other conventions exist",
+      "text": "There is no single standard for mapping XML to JSON. Other tools use underscores or dollar signs for attributes, or turn single children into arrays for consistency. If your code expects a different shape, convert the result afterwards or use a library whose rules you can configure.\n\nThe conversion here reverses cleanly with the JSON to XML page, which uses the same two special keys."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Why does a simple tag become an object?",
+      "a": "A tag with text, such as a name element, is turned into an object with a #text key, so that the same shape can also carry attributes. Only the text is stored under that key. If you want plain strings, post-process the result in code."
+    },
+    {
+      "q": "How are repeated elements handled?",
+      "a": "When a parent has several children with the same tag name, they become a JSON array in their original order. If only one child with that name exists, it becomes a single object, not an array of one item."
+    },
+    {
+      "q": "Are numbers and booleans converted?",
+      "a": "No. XML carries only text, so every value in the result is a string. Convert types in your own code, where you know whether a field such as an id or a flag should be a number or a boolean."
+    },
+    {
+      "q": "What happens to comments and CDATA?",
+      "a": "Comments are dropped. CDATA sections are treated as ordinary text and merged into the #text value of their element. The special wrapper itself does not appear in the result."
+    },
+    {
+      "q": "Is the XML uploaded for conversion?",
+      "a": "No. Your browser's built-in XML parser does the work, so the document never leaves your device. Responses from internal systems and private feeds can be converted safely."
+    }
+  ],
+  "related": [
+    "json-to-xml-converter",
+    "xml-formatter",
+    "json-formatter-minifier"
+  ]
+}

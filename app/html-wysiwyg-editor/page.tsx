@@ -1,13 +1,8 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import ToolLoadingFallback from "@/components/ToolLoadingFallback";
+import HtmlWysiwygEditor from "@/pages/HtmlWysiwygEditor";
 
-const HtmlWysiwygEditor = dynamic(() => import("@/pages/HtmlWysiwygEditor"), {
-  loading: () => <ToolLoadingFallback />,
-  ssr: false,
-});
-
+// Rendered on the server, so the first HTML has the tool's heading and text.
 export default function Page() {
   return <HtmlWysiwygEditor />;
 }

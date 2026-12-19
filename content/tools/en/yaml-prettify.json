@@ -1,0 +1,62 @@
+{
+  "intro": "Validate YAML and rewrite it with consistent indentation of two or four spaces, or squash it to a single line of compact JSON with the minify switch. The text is parsed by a full YAML library, so lists, nested maps, block text, anchors and quoted strings are all understood. Invalid YAML is reported.",
+  "steps": [
+    {
+      "title": "Paste the YAML",
+      "text": "Put the document in the input. A small example with a name, a list of roles and a flag is loaded so you can see the effect before using your own file."
+    },
+    {
+      "title": "Choose two or four spaces",
+      "text": "The indentation setting controls how deep each nesting level is in the result. Lists inside maps are indented one level below their key."
+    },
+    {
+      "title": "Read or minify",
+      "text": "The output shows the cleaned YAML. Switch on minify to get the same data as one line of compact JSON instead, which is handy for embedding in an environment variable or a command."
+    },
+    {
+      "title": "Fix errors",
+      "text": "If the page reports invalid YAML, check for tabs used as indentation, uneven spacing between levels, a colon inside an unquoted value or an unclosed bracket. Correct it and the output returns."
+    }
+  ],
+  "details": [
+    {
+      "heading": "What prettifying does",
+      "text": "The document is read into data and then written back using one consistent style. Uneven spacing is removed, list items are aligned, quoting is normalised and long lines are not wrapped. The data itself is unchanged.\n\nThis is useful before committing a file, when two people have formatted a file differently, or when a generated file is hard to read."
+    },
+    {
+      "heading": "What is lost or changed",
+      "text": "Comments are not part of the data and disappear. Shared blocks defined with an anchor are written out in full everywhere they were referenced. The order of keys is kept, but a single-quoted string may come back in another quote style or without quotes when that is safe.\n\nBecause of these changes, review the result before replacing a file that people edit by hand."
+    },
+    {
+      "heading": "Safe reading of types",
+      "text": "The reader follows the current YAML rules, in which only true and false are booleans, and bare words such as yes, no or on stay strings. Single letters that older parsers treated as booleans, such as y or n, are quoted in the output for compatibility.\n\nMinify output is JSON, which is valid YAML as well, so anything that reads YAML can read it."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Are comments preserved after prettifying?",
+      "a": "No. A comment is not a piece of data, and the output is generated from what was parsed. To keep explanatory notes, format the file with an editor plugin that edits text in place, or re-add the notes by hand."
+    },
+    {
+      "q": "What does minify do?",
+      "a": "It converts the data to a single line of compact JSON with no spaces. That form is shorter, valid as YAML, and convenient for environment variables, command-line arguments or one-line configuration fields."
+    },
+    {
+      "q": "Why was a key in quotes after formatting?",
+      "a": "Some keys and values would be misread without quotes, such as single letters used as booleans by older YAML versions, values that look like numbers, or text containing special characters. The writer adds quotes only where they protect the meaning."
+    },
+    {
+      "q": "Why did an anchor disappear?",
+      "a": "Anchors and aliases are a shorthand for repeating a block. The tool expands them, writing the repeated content in full wherever it was referenced. The data is equivalent, but the file becomes longer and no longer shows the shared source."
+    },
+    {
+      "q": "Is my YAML uploaded?",
+      "a": "No. Parsing and writing run in your browser, and nothing is sent to a server. Pipeline files and deployment settings stay on your device, though you should keep real secrets out of any pasted text."
+    }
+  ],
+  "related": [
+    "json-yaml-converter",
+    "toml-to-yaml-converter",
+    "json-diff"
+  ]
+}

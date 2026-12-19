@@ -17,6 +17,7 @@
       "downloadFile": "Unduh File",
       "getStarted": "Mulai",
       "learnMore": "Pelajari Lebih Lanjut",
+      "loading": "Memuat…",
       "new": "Baru",
       "open": "Buka",
       "process": "Proses",
@@ -115,6 +116,18 @@
     "signIn": "Masuk",
     "signOut": "Keluar"
   },
+  "Consent": {
+    "title": "Pilihan privasi Anda",
+    "text": "Kami memakai Google Analytics untuk mengetahui alat mana yang digunakan. Cookie analitik hanya disimpan jika Anda menyetujui.",
+    "accept": "Terima analitik",
+    "reject": "Tolak",
+    "settings": "Pilihan privasi"
+  },
+  "ToolContent": {
+    "howTo": "Cara menggunakan {tool}",
+    "faq": "Pertanyaan yang sering diajukan",
+    "related": "Alat terkait"
+  },
   "Footer": {
     "description": "Alat online yang cepat, aman, dan modern untuk pengembang, kreator, dan tugas digital sehari-hari. Sepenuhnya terisolasi dalam konteks browser Anda untuk konfigurasi privasi maksimal.",
     "aboutUs": "Tentang Kami",
@@ -132,6 +145,7 @@
     "termsConditions": "Syarat dan Ketentuan",
     "social": {
       "github": "GitHub",
+      "linkedin": "LinkedIn",
       "twitter": "Twitter",
       "website": "Situs Web"
     }
@@ -146,6 +160,7 @@
     "title": "Semua Alat Teknologi Penting Anda dalam Satu Tempat",
     "description": "Alat online yang cepat, gratis, dan modern untuk pengembang, siswa, dan kreator. Semuanya dirancang untuk kecepatan dan kesederhanaan.",
     "startTools": "Mulai Alat",
+    "aboutLink": "Tentang Tech Tools",
     "intro": "Generator QR, tes kecepatan, konverter gambar, pemilih warna, alat pengembang — semuanya di browser Anda, dengan aman.",
     "previewAlt": "Pratinjau kode QR yang dihasilkan dengan TechTools",
     "encoded": "Dienkripsi AES-256",
@@ -384,7 +399,7 @@
       },
       "contact": {
         "question": "Bagaimana saya bisa menghubungi dukungan teknis?",
-        "answer": "Cukup gunakan halaman formulir Hubungi Kami kami atau hubungi langsung melalui support@techtools.dev untuk bantuan operasi massal, lisensi API, atau melaporkan bug."
+        "answer": "Cukup gunakan halaman formulir Hubungi Kami kami atau hubungi langsung melalui support@ilovetechtools.com untuk bantuan operasi massal, lisensi API, atau melaporkan bug."
       }
     }
   },
@@ -458,6 +473,13 @@
         }
       }
     }
+  },
+  "ErrorPage": {
+    "badge": "Terjadi kesalahan",
+    "title": "Halaman ini tidak dapat dimuat",
+    "description": "Alat mengalami masalah yang tidak terduga. Coba lagi, atau kembali ke beranda dan pilih alat lain.",
+    "retry": "Coba lagi",
+    "home": "Ke beranda"
   },
   "NotFound": {
     "title": "Halaman Tidak Ditemukan",

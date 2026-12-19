@@ -1,0 +1,62 @@
+{
+  "intro": "Type a regular expression and a sample text, and every match is highlighted at once, with its position and any capture groups listed underneath. Switch the global, case-insensitive, multiline and dotall flags on or off, and use the built-in cheatsheet when you forget a token. It runs JavaScript's own regex engine.",
+  "steps": [
+    {
+      "title": "Write the pattern",
+      "text": "Enter the expression without surrounding slashes. A starter pattern that captures each word under a group name is loaded, so you can see how named groups appear in the results."
+    },
+    {
+      "title": "Paste the text to search",
+      "text": "Put real sample data into the test box, such as a log line, an email address or a block of CSV. Matches are marked inside a copy of the text below it."
+    },
+    {
+      "title": "Set the flags",
+      "text": "Global is on at the start and finds every match, not just the first. Add case-insensitive to ignore capitals, multiline so that caret and dollar work per line, and dotall so the dot matches line breaks."
+    },
+    {
+      "title": "Read the match table",
+      "text": "Each row gives the matched text, where it starts and the groups it captured. An invalid pattern replaces the table with the engine's error message, which usually names the unclosed bracket or bad escape."
+    }
+  ],
+  "details": [
+    {
+      "heading": "This is the JavaScript flavour",
+      "text": "Regular expressions look alike across languages but differ in details. The engine here is the one in your browser, the same one that runs in Node.js and in front-end code. A pattern written for Python, PCRE or .NET may use features that JavaScript lacks or treats differently, such as possessive quantifiers, inline flags or some lookbehind forms.\n\nIf your target is JavaScript or TypeScript, what you see here is what you will get."
+    },
+    {
+      "heading": "Groups and the zero-length match",
+      "text": "Parentheses capture part of a match, and a name placed inside them, written with a question mark and angle brackets, labels the capture so code can read it by name. Groups that did not take part in the match are shown as empty.\n\nPatterns that can match nothing, such as a star on its own, are handled by stepping forward one character after each empty match, so the page never gets stuck in a loop."
+    },
+    {
+      "heading": "When a pattern becomes slow",
+      "text": "Nested repeats like a group of repeated characters inside another repeat can make the engine try an enormous number of paths on text that almost matches. This is called catastrophic backtracking, and it can freeze the tab.\n\nIf the page stops responding, shorten the sample text and simplify the pattern. The same pattern in production code can be used to hang a server, so treat the freeze as a warning."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Why do I only get one match?",
+      "a": "The global flag is probably switched off. Without it the engine stops at the first match. Tick the global option to list every match in the text. The tester always scans the whole text once that flag is present."
+    },
+    {
+      "q": "How do I match across several lines?",
+      "a": "Use the multiline flag so that the start and end markers apply to each line, and the dotall flag so the dot also matches a line break. They solve different problems, so you may need both for a block of text."
+    },
+    {
+      "q": "Do I write the slashes around the pattern?",
+      "a": "No. Type only the pattern itself, such as \\d+ and not /\\d+/g. The flags are chosen with the checkboxes, so there is no need for letters after a closing slash."
+    },
+    {
+      "q": "Is my test text sent to a server?",
+      "a": "No. The pattern runs through your browser's own engine, and neither the expression nor the sample is submitted anywhere. You can test patterns against real log lines or customer data without leaving your device."
+    },
+    {
+      "q": "Why does a pattern from another language fail here?",
+      "a": "Each language has its own regex dialect. Constructs from PCRE or Python, such as inline flags at the start, possessive quantifiers or conditionals, may be rejected by JavaScript. Rewrite them using features this engine supports."
+    }
+  ],
+  "related": [
+    "text-statistics",
+    "sql-prettify",
+    "json-formatter-minifier"
+  ]
+}

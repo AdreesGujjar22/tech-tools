@@ -1,0 +1,62 @@
+{
+  "intro": "Write or paste Markdown on the left and get clean HTML on the right, with a live preview and the raw markup ready to copy. Headings, emphasis, links, images, quotes, bullet and numbered lists, tables, code blocks and rules are supported. Anything you type that looks like HTML is shown as plain text and never executed.",
+  "steps": [
+    {
+      "title": "Write or paste Markdown",
+      "text": "Use the input box. A short example with a heading, bold and italic words, a list and a link is loaded. Replace it with a README, a blog draft or a note."
+    },
+    {
+      "title": "Check the live preview",
+      "text": "The preview shows how the result will look once rendered. It updates as you type, so you can fix a broken list or table straight away."
+    },
+    {
+      "title": "Open the raw HTML",
+      "text": "Below the preview, the generated markup is shown as text. This is the code to paste into a CMS, an email template or a static page."
+    },
+    {
+      "title": "Copy the HTML",
+      "text": "Press the copy button to put the markup on the clipboard. Add your own styles in the destination, since the output carries no CSS."
+    }
+  ],
+  "details": [
+    {
+      "heading": "What the converter understands",
+      "text": "Headings with one to six hash signs, paragraphs, bold with double stars, italic with single stars or underscores, strikethrough with double tildes, inline code, links, images and horizontal rules are all converted. Block quotes start with a greater-than sign. Lists can be bulleted with a dash, star or plus, or numbered with digits followed by a dot.\n\nTables use pipes, with a row of dashes under the header line, and fenced code blocks use three backticks with an optional language name."
+    },
+    {
+      "heading": "What it does not do",
+      "text": "This is a compact converter and not a full CommonMark engine. Nested lists are flattened to one level, raw HTML typed inside the Markdown is displayed as text, and reference-style links, footnotes and task-list boxes are not recognised. Only links and images that start with http or https are converted.\n\nFor documents that depend on those features, use a complete library in your own build process."
+    },
+    {
+      "heading": "Why typed HTML stays inert",
+      "text": "Every character you type is escaped before any formatting is applied, so a script tag or an image with an event handler appears as harmless text. A link written with a javascript address is not turned into a link at all.\n\nThat makes the output safe to preview here, although you should still sanitise whatever you embed on a public site."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Which Markdown features are supported?",
+      "a": "Headings, paragraphs, bold, italic, strikethrough, inline code, links, images, block quotes, bullet lists, numbered lists, tables, fenced code blocks and horizontal rules. Nested lists, footnotes, task lists and reference links are outside what this page handles."
+    },
+    {
+      "q": "Why does my raw HTML show up as text?",
+      "a": "The converter escapes everything you type for safety, so tags like div or span are shown literally and not interpreted. If you need real HTML in the result, write it directly in the destination page after pasting the converted output."
+    },
+    {
+      "q": "Why are underscores inside words left alone?",
+      "a": "Names such as my_variable_name contain underscores that are not meant for emphasis. Italic and bold with underscores only apply when the marks sit at the edge of a word, which matches how most Markdown tools behave."
+    },
+    {
+      "q": "Does the output include styles?",
+      "a": "No. You get plain, unstyled elements. The preview here uses the site's own look, but your page will style the headings, tables and code according to your own CSS."
+    },
+    {
+      "q": "Does my Markdown leave this page?",
+      "a": "No. Conversion happens locally while you type, with no upload step at all. Drafts, internal documentation and unpublished posts remain on your own computer until you copy the result somewhere yourself."
+    }
+  ],
+  "related": [
+    "html-entities",
+    "text-diff",
+    "slugify-string"
+  ]
+}

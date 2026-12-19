@@ -1,0 +1,62 @@
+{
+  "intro": "Convert JSON to YAML in the first panel and YAML to JSON in the second, each with its own input, output and copy button. The converters use a standard YAML library, so lists, nested maps, quoted strings, comments and block text are read the way other tools read them.",
+  "steps": [
+    {
+      "title": "Convert JSON to YAML",
+      "text": "Paste JSON into the top box of the left panel. The YAML form appears underneath, using two spaces per level, and a copy button below places it on the clipboard."
+    },
+    {
+      "title": "Convert YAML to JSON",
+      "text": "Paste YAML into the top box of the right panel. The JSON result appears below, pretty-printed with two-space indentation and ready to copy."
+    },
+    {
+      "title": "Handle errors",
+      "text": "When the input cannot be parsed, the output box stays empty instead of showing partial data. Look for inconsistent indentation in YAML or a missing quote or bracket in JSON."
+    },
+    {
+      "title": "Check the result before use",
+      "text": "Read the converted text once, in particular values that look like other types, such as dates, version numbers or yes and no. Then paste it into your configuration."
+    }
+  ],
+  "details": [
+    {
+      "heading": "Where each format is used",
+      "text": "JSON dominates web APIs and package files, because it is strict and easy for programs to read. YAML is common in configuration, such as Kubernetes manifests, CI pipelines and Docker Compose files, because it is lighter on punctuation and allows comments.\n\nBoth describe the same basic structures: objects or maps, lists and plain values. That shared model is why conversion in both directions works for ordinary data."
+    },
+    {
+      "heading": "What can be lost",
+      "text": "YAML has features that JSON lacks. Comments are discarded on conversion, since JSON has nowhere to keep them. Anchors and aliases are expanded into repeated copies. Multi-line text becomes a single string with line breaks inside.\n\nConverting back to YAML will therefore not restore your comments or the original layout, so keep the source file."
+    },
+    {
+      "heading": "Strings that look like numbers",
+      "text": "A JSON string such as \"123\" must stay a string after conversion. The converter writes it with quotes in YAML so that a later reader does not turn it into a number. The YAML to JSON direction reads only the basic JSON types, which prevents surprises like a country code of NO becoming false."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Are comments preserved?",
+      "a": "No. JSON has no comment syntax, so comments in YAML are dropped when you convert to JSON. Converting the JSON back to YAML will not bring them back, so keep your original YAML as the source of truth."
+    },
+    {
+      "q": "Why does my YAML give an empty result?",
+      "a": "The text could not be parsed. The usual causes are tabs used for indentation, inconsistent spacing between levels, or a colon inside an unquoted value. Re-indent with spaces and quote values that contain special characters."
+    },
+    {
+      "q": "Does it support multiple YAML documents in one file?",
+      "a": "No, the converter reads one document at a time. If a file has several sections separated by three dashes, convert each section separately and combine the results yourself."
+    },
+    {
+      "q": "Is the conversion done on a server?",
+      "a": "No. Both directions run in your browser through a YAML library bundled with the page. Configuration files that contain private hostnames or secrets are not uploaded."
+    },
+    {
+      "q": "Will numbers and booleans keep their type?",
+      "a": "Yes. Numbers, true and false, and null are recognised and written as such in JSON, while quoted text stays text. Only the basic JSON types are read, so YAML 1.1 oddities such as yes meaning true are left as plain strings."
+    }
+  ],
+  "related": [
+    "json-formatter-minifier",
+    "json-diff",
+    "yaml-to-json-toml"
+  ]
+}

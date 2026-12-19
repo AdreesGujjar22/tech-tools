@@ -1,0 +1,70 @@
+{
+  "intro": "A searchable cheat sheet of 34 Git commands for everyday work: staging and committing, branches, remotes, stashing, tags, inspecting history and undoing mistakes. Type a word into the search box to filter the list, then copy a command with one click and replace the parts in square brackets.",
+  "steps": [
+    {
+      "title": "Search for the task",
+      "text": "Type a word such as stash, undo, branch or commit. The search looks in the category, the command and the description, so you can search by what you want to do."
+    },
+    {
+      "title": "Read the description",
+      "text": "Each card has a one-line explanation of what the command does. Commands that destroy work say so in the description, so read it before you copy."
+    },
+    {
+      "title": "Copy the command",
+      "text": "Press the copy button. The check mark confirms the copy. Paste into your terminal and swap each word in square brackets, such as the branch name, for your own value."
+    },
+    {
+      "title": "Verify before you run",
+      "text": "Run git status first when you are not sure of the state of your work. For anything marked as permanent, make a backup branch with git branch backup before you start."
+    }
+  ],
+  "details": [
+    {
+      "heading": "The three places your changes live",
+      "text": "Git keeps your work in the working tree, the staging area and the repository. Editing a file changes the working tree. Using git add copies chosen changes into the staging area, and git commit records the staged changes as a new snapshot. Most commands move changes between these places, so knowing where a change currently sits tells you which command you need."
+    },
+    {
+      "heading": "Branches, merging and rebasing",
+      "text": "A branch is a movable label for a line of work. Use git switch -c to create one and git merge to bring it back, which keeps the full history with a merge commit. Rebasing instead replays your commits on top of another branch for a straight history. Do not rebase commits that others already pulled, because it rewrites them and forces everyone else to repair their copies."
+    },
+    {
+      "heading": "Undoing things safely",
+      "text": "Pick the gentlest tool that fits. git restore discards edits in a file, and git restore with the staged option only unstages. git revert adds a new commit that cancels an old one and is safe on shared branches. git reset moves the branch pointer, and with the hard option deletes uncommitted work. git clean removes untracked files for good. The last two cannot be undone."
+    },
+    {
+      "heading": "What this list leaves out",
+      "text": "It is a memory aid for the common cases, not a full manual. Commands appear in English only, since they are typed into a terminal exactly as shown. For options not listed, run git help followed by the command name, which opens the full documentation on your computer and works offline."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the difference between git switch and git checkout?",
+      "a": "Both can change branches. The switch command was added to do only that, while checkout also restores files and detaches the head, so it is easier to misuse. This list uses switch and restore for clarity."
+    },
+    {
+      "q": "How do I undo my last commit but keep the changes?",
+      "a": "Run git reset HEAD~1. The commit disappears from the history, and its changes stay in your working tree, so you can edit them and commit again."
+    },
+    {
+      "q": "When should I use revert instead of reset?",
+      "a": "Use revert on a branch that other people have already pulled, because it adds a new commit and leaves history intact. Use reset only on local commits that nobody else has."
+    },
+    {
+      "q": "What does git stash do?",
+      "a": "It saves your uncommitted changes in a hidden list and returns your files to the last commit, so you can switch tasks. git stash pop brings the latest set of changes back and removes it from the list."
+    },
+    {
+      "q": "Which commands can lose my work permanently?",
+      "a": "git reset --hard and git clean -fd delete uncommitted or untracked files with no way back. Check git status first, and commit or stash what you want to keep."
+    },
+    {
+      "q": "Does the search send what I type anywhere?",
+      "a": "No. The command list is part of the page, and filtering happens in your browser as you type, so nothing you enter is transmitted. Only your own browser ever handles the text you type into the box."
+    }
+  ],
+  "related": [
+    "crontab-generator",
+    "chmod-calculator",
+    "text-diff"
+  ]
+}

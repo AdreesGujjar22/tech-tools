@@ -1,0 +1,62 @@
+{
+  "intro": "Encrypt a piece of text with a passphrase using AES-256 in GCM or CBC mode, and decrypt it again later. The result is a single Base64 string that carries everything except the passphrase. All work happens in your browser with its built-in cryptography, so neither the text nor the passphrase is ever transmitted.",
+  "steps": [
+    {
+      "title": "Choose a mode",
+      "text": "GCM is the better default because it detects tampering as well as hiding the text. CBC is offered for compatibility with older setups. Decryption must use the same mode that encrypted the text."
+    },
+    {
+      "title": "Enter a passphrase",
+      "text": "Use a long phrase that only you and the recipient know. The tool stretches it into a 256-bit key, so a weak passphrase is the one thing that can still be guessed."
+    },
+    {
+      "title": "Paste the input and press encrypt",
+      "text": "Type your message in the input box and press Encrypt. A Base64 block appears in the output area, ready to copy into an email or a note."
+    },
+    {
+      "title": "Decrypt when needed",
+      "text": "Paste the Base64 block into the input, supply the same passphrase and mode, then press Decrypt. A wrong passphrase or altered text produces an error and no output."
+    }
+  ],
+  "details": [
+    {
+      "heading": "What happens to your passphrase",
+      "text": "A passphrase is not a key, so the page first converts it with PBKDF2 using SHA-256 and 100,000 rounds, mixed with a fresh random 16-byte salt. The result is a 256-bit AES key that exists only for the moment of the operation.\n\nThe salt changes every time, which is why encrypting the same text twice gives two different outputs. The salt is stored inside the output, so it is available again at decryption."
+    },
+    {
+      "heading": "What the output contains",
+      "text": "The Base64 string holds a two-byte header that records the format version and the mode, then the salt, then the initialisation vector, then the encrypted bytes. GCM uses a 12-byte vector and adds an authentication tag to the end, while CBC uses 16 bytes.\n\nThis layout belongs to this tool. Other programs such as OpenSSL use different layouts, so use the same page to decrypt what it encrypted."
+    },
+    {
+      "heading": "GCM versus CBC",
+      "text": "GCM authenticates the message. If a single bit changes in transit, decryption fails outright. CBC only hides the content and does not prove that it is unchanged, so a tampered message may decrypt to garbage or fail late.\n\nUnless you must match an older system, choose GCM."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Can I recover the text if I forget the passphrase?",
+      "a": "No. The key is derived from the passphrase alone and nothing is stored anywhere, so there is no reset option and no back door. Keep the passphrase in a password manager or accept that the encrypted text is permanently unreadable."
+    },
+    {
+      "q": "Is my text sent to a server?",
+      "a": "No. The page uses the encryption functions built into your browser, so the text, the passphrase and the output stay on your device. Even so, work on a computer you trust, since malware or extensions could see the screen."
+    },
+    {
+      "q": "Why does the same text give a different result each time?",
+      "a": "Every encryption uses a new random salt and a new random vector. That is deliberate, because it stops anyone from spotting repeated messages. Each of the different outputs still decrypts to the same original text."
+    },
+    {
+      "q": "Can I decrypt with another tool?",
+      "a": "Not directly. The output uses this tool's own packing of salt, vector and ciphertext. A developer could unpack it and decrypt with the same algorithms, but standard command-line tools will not recognise the format."
+    },
+    {
+      "q": "How strong is this protection?",
+      "a": "AES-256 itself is considered unbreakable by brute force. The weak point is the passphrase. A phrase of several random words resists guessing for a very long time, while a short or common password can be tried by an attacker very quickly."
+    }
+  ],
+  "related": [
+    "hmac-generator",
+    "password-generator",
+    "rsa-key-pair-generator"
+  ]
+}

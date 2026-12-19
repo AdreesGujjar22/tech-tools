@@ -1,0 +1,70 @@
+{
+  "intro": "A precise online stopwatch that shows hours, minutes, seconds and hundredths. Start and pause it, mark laps while it keeps running, reset when you finish, and copy the recorded lap times as a tab-separated list for a spreadsheet. It keeps accurate time even if the page is busy.",
+  "steps": [
+    {
+      "title": "Press start",
+      "text": "The display begins counting immediately in hours, minutes, seconds and hundredths of a second. Keep the tab open while you time something."
+    },
+    {
+      "title": "Mark laps",
+      "text": "Press lap whenever you want to record a moment. The lap button works only while the clock runs, and every lap is added to the list under the display."
+    },
+    {
+      "title": "Pause and resume",
+      "text": "Pause freezes the time without losing it, and start continues from the same value. Use this when an activity is interrupted."
+    },
+    {
+      "title": "Copy or reset",
+      "text": "Copy the laps to paste them into a spreadsheet, one row per lap with its number and time. Reset clears both the clock and the lap list, so copy first if you want to keep them."
+    }
+  ],
+  "details": [
+    {
+      "heading": "How the timing is measured",
+      "text": "The stopwatch reads the browser's high-resolution performance clock, which only moves forward and is unaffected by changes to the system clock, such as daylight saving or a network time update. Time is stored as the amount accumulated before each pause plus the time since the latest start. The screen is refreshed on every animation frame, so the display stays smooth."
+    },
+    {
+      "heading": "What a lap time shows",
+      "text": "Each lap records the total elapsed time at the moment you pressed the button, as on a classic stopwatch showing running totals. To find the length of one segment, subtract the previous lap from the current one. For example, laps at 1:05.20 and 2:11.70 mean the second segment took 1:06.50. Spreadsheets do this subtraction in one formula."
+    },
+    {
+      "heading": "Accuracy and its limits",
+      "text": "The display shows hundredths of a second, but your reaction time when pressing a button is about a tenth of a second or more, so treat the last digit as decoration for manual timing. If the tab is in the background, browsers slow down the screen updates, yet the elapsed time stays correct because it is computed from the clock and not by counting ticks."
+    },
+    {
+      "heading": "Good uses",
+      "text": "Timing a workout set, a presentation rehearsal, a recipe step, a speed-reading test, a code run you want to measure by hand, or the turns in a game. For countdowns or an alarm, a timer is the better choice. The stopwatch only counts upward, and there is no sound."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Will the stopwatch keep running if I switch tabs?",
+      "a": "Yes. Elapsed time is calculated from the browser clock, so it remains correct while you work in another tab. The display may update less often until you return."
+    },
+    {
+      "q": "How do I get the time of each segment?",
+      "a": "Each lap shows the total time at that moment. Subtract the previous lap from the current one to get the segment, or paste the copied list into a spreadsheet and subtract the cells."
+    },
+    {
+      "q": "Does pausing lose any time?",
+      "a": "No. Time that passed before you paused is stored and added to the time after you resume. The paused period itself is not counted. Only the paused period is left out."
+    },
+    {
+      "q": "What happens if I reload the page?",
+      "a": "The stopwatch and the laps are cleared, because they are kept only in the open page. Copy your laps before leaving if you need them later."
+    },
+    {
+      "q": "How accurate is it compared with a physical stopwatch?",
+      "a": "The clock itself is very precise. In practice the limit is how quickly you press the buttons, which is the same with any stopwatch you operate by hand."
+    },
+    {
+      "q": "Does it record anything about me?",
+      "a": "No. The timing is done by script in your tab, with no account, no upload and no saved history once you leave the page. Close the tab and nothing remains."
+    }
+  ],
+  "related": [
+    "eta-calculator",
+    "benchmark-builder",
+    "typing-speed"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "intro": "Press any key and see exactly what the browser reports: the key value, the physical key code, the legacy numeric keyCode, the key location and which modifier keys are held. It saves guessing when you write keyboard shortcuts, game controls or accessibility handlers in JavaScript.",
+  "steps": [
+    {
+      "title": "Click the page and press a key",
+      "text": "Keep the browser window focused and press any key on your keyboard. The table fills in as soon as the key goes down."
+    },
+    {
+      "title": "Read the key and code",
+      "text": "The key value is the character or name the key produces, such as a, A, Enter or ArrowLeft. The code is the physical position, such as KeyA, and does not change with the keyboard layout."
+    },
+    {
+      "title": "Look at the modifiers",
+      "text": "Shift, Control, Alt and Meta show as true or false, so you can see how a combination like Control plus Shift plus K is reported."
+    },
+    {
+      "title": "Use the values in your code",
+      "text": "Copy the strings into an event handler. Prefer key for text input and code for game style controls where the position of the key matters."
+    }
+  ],
+  "details": [
+    {
+      "heading": "key versus code",
+      "text": "The key property describes what the key means with the current layout and modifiers. Pressing the same physical key gives a lowercase a, a capital A with Shift or a different character on a French keyboard. The code property names the physical key, for example KeyA, no matter what it types. Choose key for shortcuts based on letters and code for controls like the WASD keys in a game, which must stay in place on every layout."
+    },
+    {
+      "heading": "The old keyCode number",
+      "text": "The numeric keyCode property, such as 13 for Enter or 37 for the left arrow, comes from early browsers and is now deprecated. It still appears here because older code and tutorials rely on it. The values are inconsistent for punctuation across layouts and for some keys across browsers, so new code should read key or code instead."
+    },
+    {
+      "heading": "Location and modifier keys",
+      "text": "Location tells apart keys that appear more than once. A value of 0 is a normal key, 1 is the left version of Shift, Control or Alt, 2 is the right one, and 3 is the numeric keypad. Modifier states are reported on every event, so a handler can test them directly. On Mac keyboards the Command key is reported as Meta, and on Windows keyboards the Windows key is Meta."
+    },
+    {
+      "heading": "Things that may not be reported",
+      "text": "The browser and the operating system claim certain shortcuts first, such as Control plus T for a new tab, so a page may never see them. Keys on special keyboards, input method editors for Chinese or Japanese, and dead keys that build accents may produce a Process or Dead value instead of a character. Test on the devices of your users when exact keys matter."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Which should I use, key or code?",
+      "a": "Use key when the typed character matters, for example a shortcut that is the letter S. Use code when the physical position matters, such as movement keys in a game that must work on any layout."
+    },
+    {
+      "q": "Is keyCode still safe to use?",
+      "a": "It is deprecated and its values are not consistent across browsers and layouts. Existing code keeps working, but for new work you should use key or code, which are clearer."
+    },
+    {
+      "q": "Why does pressing Shift show a key event?",
+      "a": "Modifier keys produce their own events. Pressing Shift reports a key value of Shift, and the Shift flag is true. When you then press a letter, the flag stays true for that event."
+    },
+    {
+      "q": "What does location mean?",
+      "a": "It tells you which copy of a key was pressed. Zero is a standard key, one is the left Shift, Control, Alt or Meta, two is the right one, and three is a key on the numeric keypad."
+    },
+    {
+      "q": "Why can't I see some shortcuts?",
+      "a": "Browsers and operating systems reserve certain combinations, like Control plus W, and handle them before the page receives anything. Those can't be detected or overridden by a web page."
+    },
+    {
+      "q": "Does the page record what I type?",
+      "a": "It only shows the most recent key event on screen. Nothing is stored or sent to a server, and pressing another key replaces the previous values."
+    }
+  ],
+  "related": [
+    "device-information",
+    "text-to-unicode",
+    "user-agent-parser"
+  ]
+}

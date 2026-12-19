@@ -1,0 +1,70 @@
+{
+  "intro": "Read a barcode or QR code from a photo or with your camera. Upload or drop an image, or point the camera at a code, and the decoded text appears with its format. It supports QR, Data Matrix, Aztec, PDF417 and the common one-dimensional codes such as EAN, UPC, CODE128, CODE39 and ITF.",
+  "steps": [
+    {
+      "title": "Choose how to read",
+      "text": "Select an image file, drop it onto the page, or start the camera. Use an image when you have a screenshot or photo, and the camera for a code in front of you."
+    },
+    {
+      "title": "Allow the camera if you use it",
+      "text": "Your browser asks for permission before the camera is switched on. If you decline, the page explains how to allow it, and you can still upload an image instead."
+    },
+    {
+      "title": "Read the result",
+      "text": "The decoded text is shown together with the detected format, for example qr_code or ean_13. If nothing is found, a message tells you, and you can try a sharper image."
+    },
+    {
+      "title": "Copy the content",
+      "text": "Use the copy button to take the text. For a link, check the address carefully before you open it, since a code can hide any destination."
+    }
+  ],
+  "details": [
+    {
+      "heading": "Two engines, one result",
+      "text": "Some browsers have a built-in barcode detector, which is fast and works on the device. When it is missing, the page falls back to the ZXing library, a widely used open-source decoder that runs as script in the page. Both read the same formats, so the experience is the same, although the built-in detector copes better with blurry shots."
+    },
+    {
+      "heading": "Getting a good scan",
+      "text": "Photograph the code straight on, in even light, with the whole symbol and a blank border inside the frame. Avoid reflections and glare, especially on glossy packaging. For tiny or damaged codes, move closer and let the camera focus. A screenshot of an on-screen code usually reads better than a photo of the screen."
+    },
+    {
+      "heading": "What a code actually contains",
+      "text": "A barcode is just text. A product code holds a number that you look up elsewhere. A QR code can hold a web address, a Wi-Fi sign-in, a contact card or any message. The reader shows that text without acting on it, which is the safest way to check what a code does before you follow it."
+    },
+    {
+      "heading": "Limits",
+      "text": "Heavily damaged, very small or low contrast codes may not decode, and codes in a format outside the supported list are ignored. A photo with several codes returns the first one found. If a code fails here but works in a shop scanner, try a larger, sharper picture, because shop scanners use a laser or special lighting."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Does the camera feed leave my device?",
+      "a": "No. Video frames are examined by code on the page, and nothing is recorded or uploaded. Stop the camera when you finish, and the browser's camera indicator switches off."
+    },
+    {
+      "q": "Which codes can it read?",
+      "a": "QR codes, Data Matrix, Aztec, PDF417, and one-dimensional codes including EAN-13, EAN-8, UPC-A, UPC-E, CODE128, CODE39, CODE93, Codabar and ITF. Support can differ slightly between browsers and engines."
+    },
+    {
+      "q": "Why does my photo not decode?",
+      "a": "The picture is probably blurry, tilted, too small or cropped at the edges. Retake it with the full code in focus and a clear border, or increase the brightness and contrast first."
+    },
+    {
+      "q": "Is it safe to scan unknown QR codes here?",
+      "a": "Reading the text is safe, because the page only displays it. The risk starts when you open a link or follow instructions in it, so inspect the address for odd domains first."
+    },
+    {
+      "q": "Why is the camera not starting?",
+      "a": "The browser may have blocked access, or another app may be using the camera. Allow the camera for this site in the address bar settings and reload. A page opened over plain HTTP cannot use the camera at all."
+    },
+    {
+      "q": "Are uploaded images stored?",
+      "a": "The file is read by your browser and shown as a preview in the tab. It is not sent to a server, and it disappears when you reload or close the page."
+    }
+  ],
+  "related": [
+    "barcode-generator",
+    "qr-generator",
+    "base64-file-converter"
+  ]
+}

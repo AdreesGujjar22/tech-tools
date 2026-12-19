@@ -1,0 +1,62 @@
+{
+  "intro": "Percent-encode text so it can sit safely inside a web address, or decode a percent-encoded string back to readable form. Spaces become %20, ampersands become %26, and non-English letters are turned into their UTF-8 byte sequences. Two side-by-side panels let you do both directions at once.",
+  "steps": [
+    {
+      "title": "Enter text in the encode panel",
+      "text": "Type or paste what you want to place in a query value. The encoded form is updated at once beside it, with no button to press."
+    },
+    {
+      "title": "Copy the encoded value",
+      "text": "Add it after an equals sign in your link, for example after a parameter name. Do not encode the whole address, only the part that varies."
+    },
+    {
+      "title": "Paste an encoded string to decode",
+      "text": "Use the right panel for strings full of percent signs. The plain text shows underneath, and the output stays empty when the input is malformed."
+    },
+    {
+      "title": "Fix broken input",
+      "text": "A stray percent sign not followed by two hex digits cannot be decoded. Remove it or write it as %25 first."
+    }
+  ],
+  "details": [
+    {
+      "heading": "Which characters get changed",
+      "text": "Letters, digits and a few marks such as dash, underscore, dot, tilde, apostrophe, asterisk, parentheses and exclamation point pass through unchanged. Everything else is replaced by a percent sign followed by the byte value in hexadecimal. A space therefore becomes %20, a slash becomes %2F and a question mark becomes %3F.\n\nLetters outside plain English use several bytes, so one character can turn into six or nine encoded characters."
+    },
+    {
+      "heading": "Whole address or single value",
+      "text": "This page encodes every reserved character, including slash, colon, question mark and ampersand. That is exactly what you want for one query value or one path piece, but it will damage a complete link by encoding the https:// part as well.\n\nTo keep a full address readable, encode the pieces separately and join them yourself, or use the URL parser to take an address apart."
+    },
+    {
+      "heading": "Plus signs and spaces",
+      "text": "Form submissions often write a space as a plus sign. This decoder follows the plain percent-encoding rule, so a plus sign stays a plus sign in the output. If a value came from an HTML form or an old-style query string, replace each plus sign with a space before decoding it here."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Why is my decoded text still showing odd characters?",
+      "a": "The text may have been encoded twice. Paste the result into the decode panel once more. Double encoding shows up as sequences such as %2520, where %25 stands for the percent sign itself."
+    },
+    {
+      "q": "Should I encode an entire URL?",
+      "a": "Usually not. Encoding the whole link also converts the colon and slashes after the scheme, so browsers no longer recognise it. Encode single parameter values and place them inside the link."
+    },
+    {
+      "q": "Which characters never need encoding?",
+      "a": "Letters, digits, dash, underscore, dot and tilde are always safe in a link. A few more marks such as apostrophe, asterisk and parentheses survive this particular converter, but encode them if your server is strict."
+    },
+    {
+      "q": "Why can a decode fail?",
+      "a": "A percent sign must be followed by exactly two hexadecimal digits, and the resulting bytes must form valid UTF-8. A truncated sequence such as a trailing %E4 breaks both rules, and the output stays blank."
+    },
+    {
+      "q": "Is the text sent to your server?",
+      "a": "No. The conversion is done by a built-in browser function on your own device, so private links, tokens and parameters never travel to any server while you type or paste them."
+    }
+  ],
+  "related": [
+    "url-parser",
+    "base64-string-converter",
+    "json-formatter-minifier"
+  ]
+}

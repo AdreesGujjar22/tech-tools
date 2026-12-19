@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import ToolSchema from "@/components/ToolSchema";
 import { buildToolMetadata } from "@/lib/server-locale";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -6,5 +7,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function ImageToolsDashboardLayout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
+  return (
+    <>
+      <ToolSchema routePath="/image-tools-dashboard" namespace="DashboardCategories" subKey="image" />
+      {children}
+    </>
+  );
 }

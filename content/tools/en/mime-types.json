@@ -1,0 +1,62 @@
+{
+  "intro": "Look up the MIME type for a file extension, or find the extension for a MIME type. The list holds 58 common web, document, image, audio, video, font and archive types, each with copy buttons. It is useful when you set a Content-Type header, configure a web server or validate an upload.",
+  "steps": [
+    {
+      "title": "Search by extension",
+      "text": "Type something like png, docx or woff2 into the search box. The matching rows appear as you type, with the MIME type beside each extension."
+    },
+    {
+      "title": "Or search by MIME type",
+      "text": "Enter all or part of a type, for example image or spreadsheet, to find which extensions map to it. Several extensions can share one type, such as jpg and jpeg."
+    },
+    {
+      "title": "Copy the value",
+      "text": "Use the copy buttons to take either the extension or the full MIME type. Paste it into a server config, an upload filter or an HTTP response header."
+    },
+    {
+      "title": "Check against your server",
+      "text": "After setting the type, request the file and look at the Content-Type header in the browser's network panel to confirm that the server sends what you intended."
+    }
+  ],
+  "details": [
+    {
+      "heading": "What a MIME type is",
+      "text": "A MIME type has two parts separated by a slash: a broad kind such as text, image, audio, video, font or application, and a specific subtype such as png or json. The server sends it in the Content-Type header, and the browser uses it to decide how to handle the bytes.\n\nA wrong type causes visible problems: scripts that do not run, fonts that fail to load, or downloads shown as text."
+    },
+    {
+      "heading": "Types people often get wrong",
+      "text": "JavaScript uses text/javascript, which the current standard prefers over the older application/javascript. JSON is application/json and does not need a charset. SVG is image/svg+xml, and WebAssembly must be application/wasm or browsers refuse to compile it in streaming mode.\n\nOffice formats have long names, such as the one for docx, so copy them rather than type them."
+    },
+    {
+      "heading": "Do not trust the extension alone",
+      "text": "An extension is just part of a file name, and anyone can rename a file. Upload handlers should check the file's actual content and not rely on the name or on the type the client declares. Serving user files with a type that matches their content, and with a no-sniff header, prevents some attacks."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What MIME type should I use for JavaScript?",
+      "a": "Use text/javascript. Older documents mention application/javascript, which still works, but the current standard names text/javascript as the one to use. The same type applies to files with the .js and .mjs extensions."
+    },
+    {
+      "q": "Why do jpg and jpeg have the same type?",
+      "a": "They are two spellings of the same format. The three-letter form comes from early systems that limited extensions to three characters. Both map to image/jpeg, and a server should send that value whichever spelling the file uses."
+    },
+    {
+      "q": "What happens when the Content-Type is wrong?",
+      "a": "Browsers may refuse to run scripts or apply styles, show a download dialog instead of a page, or guess the type from the content, which can be a security risk. Set the correct type and add the X-Content-Type-Options: nosniff header."
+    },
+    {
+      "q": "Is the list complete?",
+      "a": "No. It covers 58 extensions that appear most often on the web. Thousands of other types exist, and many are registered with IANA. For a rare format, check the official registry or the documentation of the program that creates it."
+    },
+    {
+      "q": "What is application/octet-stream?",
+      "a": "It is the generic type for arbitrary binary data. A server uses it when it does not know the real type, and browsers usually respond by offering the file as a download. Use a specific type whenever you know it."
+    }
+  ],
+  "related": [
+    "http-status-codes",
+    "base64-file-converter",
+    "url-parser"
+  ]
+}

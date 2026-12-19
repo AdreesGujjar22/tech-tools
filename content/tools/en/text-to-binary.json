@@ -1,0 +1,70 @@
+{
+  "intro": "Turn any text into groups of zeros and ones, or turn binary back into readable text. Choose 8-bit groups, which are the real bytes of a UTF-8 file, or 16-bit groups, which are UTF-16 code units. Emoji, accents and non-Latin scripts convert correctly in both directions.",
+  "steps": [
+    {
+      "title": "Type or paste your text",
+      "text": "Use the first box under the text to binary heading. Each character is turned into binary as you type, with a space between the groups so they are easy to read or count."
+    },
+    {
+      "title": "Pick the group size",
+      "text": "Choose 8-bit for the standard byte encoding used on the web and in files, or 16-bit to see each UTF-16 unit. For plain English letters the 8-bit output is the shortest and the one most tutorials show."
+    },
+    {
+      "title": "Decode binary the other way",
+      "text": "Paste zeros and ones into the box on the right. Spaces, line breaks and any other characters are ignored, but the total number of digits has to fill complete groups of the selected size."
+    },
+    {
+      "title": "Copy the result",
+      "text": "Select the output text and copy it. If you see an error about incomplete groups, a digit has been lost or added, so compare the count with a multiple of eight."
+    }
+  ],
+  "details": [
+    {
+      "heading": "What 8-bit really means",
+      "text": "Computers store text as bytes, and in UTF-8 the letter A is the single byte 01000001. Characters outside basic English need more than one byte: the euro sign takes three, written as 11100010 10000010 10101100. This tool follows that rule, so the binary you get here matches what a text file contains. Older converters pad the character number to eight digits, which produces groups of the wrong length for anything beyond plain ASCII."
+    },
+    {
+      "heading": "When to choose 16-bit",
+      "text": "JavaScript, Java and Windows handle strings as UTF-16, where each unit is sixteen bits. Letters from the Latin and many other alphabets fit in one unit. Emoji and rarer characters need a pair of units, called a surrogate pair. Selecting 16-bit shows those units directly, which is useful when you are debugging a string length or an escape sequence rather than a file on disk."
+    },
+    {
+      "heading": "Reading binary by hand",
+      "text": "Each position in a byte is worth a power of two, counting from the right: 1, 2, 4, 8, 16, 32, 64 and 128. Add the values wherever there is a one. The group 01001000 is 64 plus 8, which is 72, and 72 is the letter H. Capital letters start at 65 and lowercase at 97, so the two forms of a letter differ by a single bit worth 32."
+    },
+    {
+      "heading": "Common reasons decoding fails",
+      "text": "The count of digits must divide evenly into the group size, otherwise a partial group is left over. Eight-bit input must also form valid UTF-8, so a stray byte such as 11111111 is rejected rather than turned into a replacement symbol. If the text was meant as UTF-16, switch to 16-bit. Binary copied from a slide may contain the letter O or l in place of 0 and 1, which count as ignored characters."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Why does the euro sign give 24 digits instead of 8?",
+      "a": "The euro sign is outside basic ASCII, so UTF-8 stores it in three bytes. Three groups of eight digits is correct and matches the bytes in a saved file. A converter showing one short group has simply dropped information."
+    },
+    {
+      "q": "Do I need spaces between the groups when decoding?",
+      "a": "No. Everything that is not a zero or a one is ignored, and the remaining digits are cut into equal groups. Spaces only help a person read the data, so you can paste one long unbroken string."
+    },
+    {
+      "q": "What is the difference between 8-bit and 16-bit output?",
+      "a": "Eight-bit groups are UTF-8 bytes, the format used by web pages and most files. Sixteen-bit groups are UTF-16 code units, the way JavaScript and Windows hold strings in memory. Plain English letters look different only by leading zeros."
+    },
+    {
+      "q": "Can binary hold emoji?",
+      "a": "Yes. In 8-bit mode an emoji becomes four bytes, and in 16-bit mode it becomes two units. Decoding rebuilds the same emoji as long as you decode with the same group size that you used to encode."
+    },
+    {
+      "q": "Is this the same as encryption?",
+      "a": "No. Binary is only another way of writing the same characters, and anyone can reverse it with this page. Use a real cipher, such as the encryption tool on this site, when the content has to stay secret."
+    },
+    {
+      "q": "Does anything I type leave the page?",
+      "a": "Conversion is carried out by script in the open tab. Your text is not part of any request, so messages you encode here are visible only to you."
+    }
+  ],
+  "related": [
+    "text-to-unicode",
+    "integer-base-converter",
+    "base64-string-converter"
+  ]
+}

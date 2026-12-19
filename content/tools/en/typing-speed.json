@@ -1,0 +1,70 @@
+{
+  "intro": "Test how fast and how accurately you type. Choose a timed test, a set of words or a quote, type the text that appears, and get your words per minute, raw speed, accuracy, correct and incorrect words, and a chart of your speed over time. Punctuation and numbers can be switched on for a harder test.",
+  "steps": [
+    {
+      "title": "Pick a mode",
+      "text": "Choose time mode with 15, 30, 60 or 120 seconds, words mode where the clock counts up until you finish a set, or quote mode with a short passage. Optional switches add punctuation and numbers."
+    },
+    {
+      "title": "Start typing",
+      "text": "Click the text area and begin. The test starts with your first key press. Type the words you see, pressing space after each one."
+    },
+    {
+      "title": "Correct or carry on",
+      "text": "Mistakes count against accuracy. Correct them with backspace, or keep going if speed matters more to you. Only correct characters count towards your net speed."
+    },
+    {
+      "title": "Read your results",
+      "text": "When the test ends you see net words per minute, raw words per minute, accuracy, time and counts of correct and wrong words, plus a bar chart of speed during the test. Try again to see whether you improve."
+    }
+  ],
+  "details": [
+    {
+      "heading": "How words per minute is calculated",
+      "text": "By convention, five characters count as one word, including spaces, so speed does not depend on how long the words happen to be. Raw speed counts every character you typed divided by five, per minute. Net speed counts only the correct characters. Accuracy is correct characters divided by all characters typed, shown as a percentage."
+    },
+    {
+      "heading": "What counts as a good result",
+      "text": "Many people type between 35 and 45 words per minute. Office roles often ask for 40 to 60, while professional typists reach 80 or more. Accuracy matters as much as speed, since errors take time to fix in real work. A sensible target is above 95 percent accuracy before you try to push the speed further."
+    },
+    {
+      "heading": "Improving with practice",
+      "text": "Short daily sessions work better than a long weekly one. Look at the screen and not at the keys, keep your hands in the home row position, and type at a pace where you make few mistakes, then raise it gradually. The chart helps you see whether you slow down in the second half of the test because of tiredness."
+    },
+    {
+      "heading": "Fair comparisons",
+      "text": "Results vary with the text, the keyboard and even the time of day, so compare tests of the same length and the same settings. Autocorrect, predictive text and phone keyboards give different numbers than a physical keyboard. Turning punctuation and numbers on lowers most people's speed, so keep those settings the same when you track progress."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the difference between raw and net speed?",
+      "a": "Raw speed counts everything you typed, right or wrong. Net speed counts only correct characters, so it is the lower and fairer figure. Employers usually ask for the net number."
+    },
+    {
+      "q": "Why do five characters equal one word?",
+      "a": "It is a standard that keeps tests comparable. Long words and short words average out, so the result does not depend on which words appear in the test."
+    },
+    {
+      "q": "Does the clock start when I load the page?",
+      "a": "No. The timer starts with your first key press, so you can read the text and get ready. Restart the test any time to try again."
+    },
+    {
+      "q": "Do mistakes that I correct count against me?",
+      "a": "Characters that you typed wrongly before correcting them are still part of the raw count, which lowers accuracy slightly. The final text counts for the net speed."
+    },
+    {
+      "q": "Why is my score lower on a phone?",
+      "a": "Touch keyboards are slower for most people, and autocorrect interferes with a test. For a meaningful result use a physical keyboard, and expect a lower number if you switch punctuation and numbers on."
+    },
+    {
+      "q": "Are my results saved or shared?",
+      "a": "The test runs in your browser. Results are shown to you and are not uploaded or ranked online, so only you see how you did."
+    }
+  ],
+  "related": [
+    "chronometer",
+    "text-statistics",
+    "keycode-info"
+  ]
+}

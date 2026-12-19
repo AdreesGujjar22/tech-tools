@@ -1,0 +1,62 @@
+{
+  "intro": "Paste or type any text to count its characters, words, sentences, lines and paragraphs, see its size in bytes, and get estimated reading and speaking times. A character frequency table shows which symbols appear most. The numbers update with every keystroke and nothing is sent to a server.",
+  "steps": [
+    {
+      "title": "Add your text",
+      "text": "Type directly or paste from a document, an email or a web page. The six count cards start at zero and fill in as soon as there is content."
+    },
+    {
+      "title": "Check the counts",
+      "text": "Characters include spaces and punctuation. Words are groups separated by whitespace. Sentences end at a full stop, question mark or exclamation mark, and paragraphs are separated by a blank line."
+    },
+    {
+      "title": "Use the time estimates",
+      "text": "Reading time assumes 200 words per minute and speaking time assumes 130. They suit a rough plan for a talk or a blog post, not a precise stopwatch."
+    },
+    {
+      "title": "Scan the frequency table",
+      "text": "Every visible character is listed from the most to the least common, with its share of the text. Letters are merged regardless of case, and spaces are left out."
+    }
+  ],
+  "details": [
+    {
+      "heading": "Characters, bytes and why they differ",
+      "text": "A character count measures what a reader sees, while the byte count measures storage in UTF-8, the encoding used on the web. Plain English letters take one byte each. Accented letters take two, most Asian characters take three and emoji take four.\n\nThat is why a short message in another language can use more bytes than its character count suggests. It matters for database column limits and for fields with a size cap."
+    },
+    {
+      "heading": "How words and sentences are decided",
+      "text": "Words are split on spaces, tabs and line breaks, so a hyphenated term counts once and a number counts as a word. Languages that do not separate words with spaces, such as Chinese or Japanese, come out as very few words and are better judged by characters.\n\nSentences are counted at ending punctuation followed by a space or the end of the text. Abbreviations with full stops can therefore add a few extra."
+    },
+    {
+      "heading": "Using the numbers well",
+      "text": "Search snippets are cut by pixel width, but staying near 150 characters for a description is a sound habit. Many forms limit fields by characters, and SMS messages by byte-based segments. Check the figure that matches the rule you must meet, not just the word total."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Are spaces counted as characters?",
+      "a": "Yes. The character total includes spaces, punctuation and line breaks, because it is the length of the text string. The frequency table is different: it lists only visible characters and skips spaces."
+    },
+    {
+      "q": "How accurate is the reading time?",
+      "a": "It divides the word count by 200 words per minute, a typical pace for adults reading on screen. Technical or dense writing takes longer, and skimming is faster. Treat it as an estimate within a minute or two."
+    },
+    {
+      "q": "Why do the byte and character counts differ?",
+      "a": "Bytes show how much storage the text needs in UTF-8. Letters outside basic English, and all emoji, need two to four bytes each. When every character is plain English, the two numbers are equal."
+    },
+    {
+      "q": "How are paragraphs detected?",
+      "a": "A paragraph is a block of text separated from the next by at least one blank line. Pressing Enter once only starts a new line inside the same paragraph, which raises the line count but not the paragraph count."
+    },
+    {
+      "q": "Is my text saved or analysed elsewhere?",
+      "a": "No. The counts are calculated by script inside your browser as you type, and nothing leaves the page. Drafts, contracts and private notes can be checked without uploading them."
+    }
+  ],
+  "related": [
+    "regex-tester",
+    "lorem-ipsum-generator",
+    "sql-prettify"
+  ]
+}

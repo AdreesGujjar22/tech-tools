@@ -1,5 +1,9 @@
 import type { MetadataRoute } from "next";
 import { publicRoutes, supportedLocales } from "../messages";
+import { hreflangFor } from "@/lib/locale-codes";
+import { PDF_TOOLS } from "@/components/pdf-tools/toolsData";
+import { IMAGE_TOOLS } from "@/components/image-tools/toolsData";
+import { IMAGE_TOOL_IDS, PDF_TOOL_IDS } from "@/lib/catalog-ids";
 
 const baseUrl = (
   process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXT_PUBLIC_APP_URL || "https://www.ilovetechtools.com"
@@ -54,8 +58,22 @@ async function getPublishedBlogs(): Promise<BlogEntry[]> {
   return blogs;
 }
 
+/**
+ * Last-modified dates. A date here must change only when the page content
+ * really changes. Pages without their own entry use SITE_CONTENT_DATE, which is
+ * the date of the last review of the whole site. Update the date (or add a
+ * path to PAGE_UPDATED) in the same release that changes a page.
+ */
+const SITE_CONTENT_DATE = "2026-12-11";
+const PAGE_UPDATED: Record<string, string> = {};
+
+function lastModifiedFor(path: string) {
+  return new Date(PAGE_UPDATED[path] ?? SITE_CONTENT_DATE);
+}
+
 function localeUrl(locale: string, path: string) {
-  return path === "/" ? `${baseUrl}/${locale}/` : `${baseUrl}/${locale}${path}`;
+  // Same format as the canonical tags: no trailing slash.
+  return path === "/" ? `${baseUrl}/${locale}` : `${baseUrl}/${locale}${path}`;
 }
 
 /**
@@ -67,19 +85,24 @@ function localeUrl(locale: string, path: string) {
  * hreflang alternates plus a lastModified date.
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const paths = Array.from(new Set(Object.values(publicRoutes) as string[]));
-  const now = new Date();
+  const sameIds = (listed: readonly string[], tools: { id: string }[]) =>
+    listed.length === tools.length && tools.every((tool) => listed.includes(tool.id));
+  if (!sameIds(PDF_TOOL_IDS, PDF_TOOLS) || !sameIds(IMAGE_TOOL_IDS, IMAGE_TOOLS)) {
+    console.warn("client/lib/catalog-ids.ts is out of step with the PDF/image tool lists; update it.");
+  }
+  const catalogPaths = [...PDF_TOOLS, ...IMAGE_TOOLS].map((tool) => tool.route);
+  const paths = Array.from(new Set([...(Object.values(publicRoutes) as string[]), ...catalogPaths]));
 
   const languagesFor = (path: string) =>
-    Object.fromEntries(supportedLocales.map((locale) => [locale, localeUrl(locale, path)]));
+    Object.fromEntries(supportedLocales.map((locale) => [hreflangFor(locale), localeUrl(locale, path)]));
 
   const routes: MetadataRoute.Sitemap = [];
   for (const path of paths) {
     for (const locale of supportedLocales) {
       routes.push({
         url: localeUrl(locale, path),
-        lastModified: now,
-        changeFrequency: path === "/" ? "daily" : "weekly",
+        lastModified: lastModifiedFor(path),
+        changeFrequency: path === "/" ? "weekly" : "monthly",
         priority: path === "/" ? 1 : 0.7,
         alternates: { languages: { ...languagesFor(path), "x-default": localeUrl("en", path) } },
       });
@@ -93,7 +116,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const locale of supportedLocales) {
       blogEntries.push({
         url: localeUrl(locale, path),
-        lastModified: blog.updatedAt ? new Date(blog.updatedAt) : now,
+        lastModified: blog.updatedAt ? new Date(blog.updatedAt) : undefined,
         changeFrequency: "weekly",
         priority: 0.6,
         alternates: { languages: { ...languagesFor(path), "x-default": localeUrl("en", path) } },

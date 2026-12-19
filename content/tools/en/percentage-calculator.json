@@ -1,0 +1,70 @@
+{
+  "intro": "Work out the four percentage questions people ask most: what is X percent of a number, what percent one number is of another, how much a value changed in percent, and what a number becomes after a percentage increase or decrease. Results update as you type, with no rounding to whole numbers.",
+  "steps": [
+    {
+      "title": "Pick the question",
+      "text": "Find the block that matches your problem. One asks for a share of a number, one for the share one number is of another, one for the change between two values, and one applies a rise or fall."
+    },
+    {
+      "title": "Fill in the two numbers",
+      "text": "Type values into both fields of that block. An empty field leaves the answer blank, so you can enter one number first and the other afterwards."
+    },
+    {
+      "title": "Read the answer",
+      "text": "The result appears under the fields and is shown with up to eight decimal places, with the trailing zeros removed. The answer stays blank where the maths is undefined, for example when dividing by zero."
+    },
+    {
+      "title": "Check the direction",
+      "text": "For change, the first number is the starting value and the second is the ending value. A negative answer is a fall, a positive one is a rise. Swap the numbers if the sign looks wrong."
+    }
+  ],
+  "details": [
+    {
+      "heading": "The four calculations",
+      "text": "A percentage of a number multiplies the number by the percentage divided by one hundred, so 15 percent of 200 is 30. The share of one number in another divides the first by the second and multiplies by one hundred, so 30 out of 200 is 15 percent. Percentage change subtracts the old value from the new one, divides by the old one and multiplies by one hundred. A rise or fall multiplies by one plus or minus the percentage."
+    },
+    {
+      "heading": "Why a rise and a fall are not symmetrical",
+      "text": "Raising 100 by 20 percent gives 120. Lowering 120 by 20 percent gives 96, not 100, because the second percentage applies to a larger base. To return from 120 to 100 you need a fall of about 16.67 percent. This asymmetry explains why a share price that falls 50 percent needs a 100 percent gain to recover, and it is a common source of mistakes in budgets and discount stacking."
+    },
+    {
+      "heading": "Percent versus percentage points",
+      "text": "When an interest rate goes from 4 percent to 5 percent, it rose by one percentage point, yet the rate itself grew by 25 percent. The two terms describe different things. The change block here gives the relative change, 25 percent in this example. If you need the point difference, simply subtract one rate from the other."
+    },
+    {
+      "heading": "Edge cases",
+      "text": "A percentage change from zero is undefined, because there is no base to divide by, and the page shows no result for it. Negative starting values are calculated mathematically, but the sign of the answer can be confusing, so think carefully about what a rise means when the base is below zero. Very small or very large results keep their precision up to eight decimals."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I calculate a discount?",
+      "a": "Use the rise or fall block with the price and the discount, choosing decrease. For 80 with a 25 percent discount the result is 60. To find how much you save, use the first block: 25 percent of 80 is 20."
+    },
+    {
+      "q": "Why is the change from zero blank?",
+      "a": "Percentage change divides by the starting value, and dividing by zero has no meaning. When a value starts at zero, describe the change as an absolute amount instead of a percent."
+    },
+    {
+      "q": "What is the difference between percent and percentage points?",
+      "a": "Percentage points are plain subtraction between two percentages. Percent change compares the new rate with the old one. From 4 to 5 percent is one point, but a 25 percent increase."
+    },
+    {
+      "q": "How do I find the original price before a markup?",
+      "a": "Divide the final price by one plus the markup as a decimal. For example, 120 after a 20 percent rise started at 100. The fall block does not do this, since it applies the percentage to the number you enter."
+    },
+    {
+      "q": "Can I enter decimals and negative numbers?",
+      "a": "Yes. Both fields accept decimals such as 12.5 and negative values. Remember that a percentage change between negative numbers can read counter-intuitively because the base is below zero."
+    },
+    {
+      "q": "Are my figures sent anywhere?",
+      "a": "The sums are done in your browser while you type. The numbers are not uploaded, so budgets and price lists stay on your device. Nothing is logged along the way."
+    }
+  ],
+  "related": [
+    "temperature-converter",
+    "integer-base-converter",
+    "text-statistics"
+  ]
+}

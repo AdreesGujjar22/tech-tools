@@ -1,3 +1,4 @@
+import { XMLValidator } from "fast-xml-parser";
 export type Ipv4RangeResult = { start: string; end: string; cidr: string; total: number; addresses: string[]; truncated: boolean };
 
 function ipToNumber(value: string) {
@@ -7,7 +8,7 @@ function ipToNumber(value: string) {
 }
 function numberToIp(value: number) { return [(value >>> 24) & 255, (value >>> 16) & 255, (value >>> 8) & 255, value & 255].join("."); }
 function parseCidr(value: string) { const [rawIp, rawPrefix] = value.trim().split("/"); const ip = ipToNumber(rawIp); const prefix = Number(rawPrefix); if (!Number.isInteger(prefix) || prefix < 0 || prefix > 32) throw new Error("Invalid CIDR prefix"); const mask = prefix === 0 ? 0 : (0xffffffff << (32 - prefix)) >>> 0; const start = (ip & mask) >>> 0; const end = (start | (~mask >>> 0)) >>> 0; return { start, end, prefix }; }
-function cidrForRange(start: number, end: number) { let prefix = 32; for (let bit = 31; bit >= 0; bit -= 1) { if (((start >>> bit) & 1) !== ((end >>> bit) & 1)) { prefix = bit; break; } } const mask = prefix === 0 ? 0 : (0xffffffff << (32 - prefix)) >>> 0; const network = (start & mask) >>> 0; return `${numberToIp(network)}/${prefix}`; }
+function cidrForRange(start: number, end: number) { let prefix = 32; for (let bit = 31; bit >= 0; bit -= 1) { if (((start >>> bit) & 1) !== ((end >>> bit) & 1)) { prefix = 31 - bit; break; } } const mask = prefix === 0 ? 0 : (0xffffffff << (32 - prefix)) >>> 0; const network = (start & mask) >>> 0; return `${numberToIp(network)}/${prefix}`; }
 
 export function expandIpv4Range(startInput: string, endInput: string, limit = 1024): Ipv4RangeResult {
   const startParsed = startInput.includes("/") ? parseCidr(startInput) : { start: ipToNumber(startInput), end: ipToNumber(startInput) };
@@ -22,34 +23,49 @@ export function expandIpv4Range(startInput: string, endInput: string, limit = 10
 }
 
 export type XmlIndent = "2" | "4" | "tab";
+// A piece of XML: a tag, a comment, CDATA, a declaration or text.
+const xmlToken = /<!--[\s\S]*?-->|<!\[CDATA\[[\s\S]*?\]\]>|<\?[\s\S]*?\?>|<![^>]*>|<\/?[^\s>/]+(?:\s+[^\s=>/]+(?:\s*=\s*(?:"[^"]*"|'[^']*'))?)*\s*\/?>|[^<]+/g;
+type XmlNode = { kind: "element"; open: string; close: string; children: XmlNode[] } | { kind: "leaf"; raw: string };
+// Text inside elements is never changed: an element that holds text keeps its content on one line exactly as written.
 export function formatXml(input: string, indent: XmlIndent = "2") {
   const source = input.trim();
   if (!source) return "";
-  if (!/^<[^>]+>/.test(source) || /<[^>]*$/.test(source)) throw new Error("Invalid XML syntax");
-  const tokens = source.replace(/>\s+</g, "><").match(/<[^>]+>|[^<]+/g) ?? [];
-  const stack: string[] = [];
+  const check = XMLValidator.validate(source);
+  if (check !== true) throw new Error(`Invalid XML syntax: ${check.err.msg} (line ${check.err.line})`);
   const unit = indent === "tab" ? "\t" : " ".repeat(Number(indent));
-  const lines: string[] = [];
-  for (const token of tokens) {
-    const value = token.trim();
-    if (!value) continue;
-    if (value.startsWith("<?") || value.startsWith("<!")) { lines.push(`${unit.repeat(stack.length)}${value}`); continue; }
-    if (value.startsWith("</")) { if (!stack.length || stack.pop() !== value.slice(2, -1).trim()) throw new Error("Invalid XML nesting"); lines.push(`${unit.repeat(stack.length)}${value}`); continue; }
-    const selfClosing = value.endsWith("/>");
-    if (value.startsWith("<")) { lines.push(`${unit.repeat(stack.length)}${value}`); if (!selfClosing) stack.push(value.slice(1, -1).trim().split(/\s+/, 1)[0]); }
-    else { if (!stack.length) throw new Error("Invalid XML text"); lines[lines.length - 1] += value; }
+  const root: XmlNode = { kind: "element", open: "", close: "", children: [] };
+  const stack: Array<Extract<XmlNode, { kind: "element" }>> = [root];
+  for (const token of source.match(xmlToken) ?? []) {
+    const top = stack[stack.length - 1];
+    if (token.startsWith("</")) { const node = stack.pop()!; node.close = token; }
+    else if (token.startsWith("<") && !token.startsWith("<!") && !token.startsWith("<?") && !token.endsWith("/>")) { const node: Extract<XmlNode, { kind: "element" }> = { kind: "element", open: token, close: "", children: [] }; top.children.push(node); stack.push(node); }
+    else top.children.push({ kind: "leaf", raw: token });
   }
-  if (stack.length) throw new Error("Invalid XML nesting");
+  const flat = (node: XmlNode): string => node.kind === "leaf" ? node.raw : `${node.open}${node.children.map(flat).join("")}${node.close}`;
+  const lines: string[] = [];
+  const walk = (node: XmlNode, depth: number) => {
+    const pad = unit.repeat(depth);
+    if (node.kind === "leaf") { if (node.raw.trim()) lines.push(pad + node.raw.trim()); return; }
+    const meaningful = node.children.filter((child) => child.kind !== "leaf" || child.raw.trim());
+    const hasText = meaningful.some((child) => child.kind === "leaf" && (!child.raw.trim().startsWith("<") || child.raw.trim().startsWith("<![CDATA[")));
+    if (!meaningful.length || hasText) { lines.push(pad + flat(node).replace(/>\s+$/, ">")); return; }
+    lines.push(pad + node.open);
+    meaningful.forEach((child) => walk(child, depth + 1));
+    lines.push(pad + node.close);
+  };
+  root.children.forEach((child) => walk(child, 0));
   return lines.join("\n");
 }
 
 export function decodeOutlookSafelink(value: string) {
   let url: URL;
-  try { url = new URL(value.trim()); } catch { throw new Error("Invalid URL"); }
+  // A link copied from HTML source has &amp; in place of &; undo that before reading the parameters.
+  try { url = new URL(value.trim().replace(/&amp;/g, "&")); } catch { throw new Error("Invalid URL"); }
   if (!/\.safelinks\.protection\.outlook\.com$/i.test(url.hostname)) throw new Error("This is not an Outlook SafeLink URL");
   const target = url.searchParams.get("url");
   if (!target) throw new Error("The SafeLink does not contain a target URL");
-  try { return decodeURIComponent(target.replace(/&amp;/g, "&")); } catch { return target.replace(/&amp;/g, "&"); }
+  // searchParams has already removed the one layer of encoding Outlook added; decoding again would damage addresses that really contain %20 or %26.
+  return target;
 }
 
 export type GitMemoCommand = { category: string; command: string; description: string };
@@ -69,4 +85,27 @@ export const gitMemoCommands: GitMemoCommand[] = [
   { category: "Undo", command: "git restore [file]", description: "Discard unstaged file changes" },
   { category: "Undo", command: "git reset HEAD~1", description: "Undo the latest commit and keep changes" },
   { category: "Undo", command: "git commit --amend --no-edit", description: "Add changes to the latest commit" },
+  { category: "Everyday", command: "git add [file]", description: "Stage a file for the next commit" },
+  { category: "Everyday", command: "git add -p", description: "Stage changes piece by piece" },
+  { category: "Everyday", command: "git commit -m \"[message]\"", description: "Commit the staged changes" },
+  { category: "Everyday", command: "git push", description: "Upload local commits to the remote" },
+  { category: "Everyday", command: "git pull --rebase", description: "Fetch and replay your commits on top" },
+  { category: "Everyday", command: "git fetch --prune", description: "Download updates and drop deleted remote branches" },
+  { category: "Remotes", command: "git remote -v", description: "List remotes with their URLs" },
+  { category: "Remotes", command: "git push -u origin [branch]", description: "Push a new branch and set its upstream" },
+  { category: "Branching", command: "git switch [branch]", description: "Switch to an existing branch" },
+  { category: "Branching", command: "git branch -d [branch]", description: "Delete a merged branch" },
+  { category: "Branching", command: "git rebase [branch]", description: "Replay your commits on top of another branch" },
+  { category: "Branching", command: "git cherry-pick [commit]", description: "Copy one commit onto the current branch" },
+  { category: "Tags", command: "git tag -a [tag] -m \"[message]\"", description: "Create an annotated tag" },
+  { category: "Tags", command: "git push --tags", description: "Upload all local tags" },
+  { category: "Stashing", command: "git stash list", description: "Show saved stashes" },
+  { category: "Inspection", command: "git log --oneline --graph --all", description: "Draw the branch history as a graph" },
+  { category: "Inspection", command: "git show [commit]", description: "Show one commit and its changes" },
+  { category: "Inspection", command: "git blame [file]", description: "See who last changed each line" },
+  { category: "Inspection", command: "git diff --staged", description: "Show changes that are staged" },
+  { category: "Undo", command: "git restore --staged [file]", description: "Unstage a file and keep its changes" },
+  { category: "Undo", command: "git revert [commit]", description: "Make a new commit that undoes an earlier one" },
+  { category: "Undo", command: "git reset --hard HEAD", description: "Throw away all uncommitted changes (cannot be undone)" },
+  { category: "Undo", command: "git clean -fd", description: "Delete untracked files and folders (cannot be undone)" },
 ];

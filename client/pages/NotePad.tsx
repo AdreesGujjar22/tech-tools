@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import SEO from "@/components/SEO";
 import Modal from "@/components/ui/Modal";
 import { toast } from "sonner";
 import { Download, Upload, Copy, Trash2, Check, Sparkles, Save, Plus, Settings, FileText, Edit2, Eye, HelpCircle, Copy as CopyIcon, Scissors, RotateCcw } from "lucide-react";
@@ -9,6 +8,7 @@ import { useTranslations } from "next-intl";
 
 export default function NotePad() {
   const t = useTranslations("Tools.Notepad");
+  const about = useTranslations("About.tools.notepad");
   const [content, setContent] = useState("");
   const [fileName, setFileName] = useState("untitled.txt");
   const [copied, setCopied] = useState(false);
@@ -19,17 +19,25 @@ export default function NotePad() {
   const [pendingAction, setPendingAction] = useState<"clear" | "new" | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const loadedRef = useRef(false);
 
   // Auto-save functionality
   useEffect(() => {
     if (!autoSaveEnabled) return;
 
     const timer = setTimeout(() => {
-      if (content) {
-        localStorage.setItem("notepad-content", content);
-        localStorage.setItem("notepad-filename", fileName);
-        setLastSaved(new Date());
-      }
+      // Storage can be blocked (private windows, strict settings), so every access is guarded.
+      try {
+        if (content) {
+          localStorage.setItem("notepad-content", content);
+          localStorage.setItem("notepad-filename", fileName);
+          setLastSaved(new Date());
+        } else if (loadedRef.current) {
+          // An emptied note must also be emptied in storage, otherwise it comes back after a reload.
+          localStorage.removeItem("notepad-content");
+          localStorage.removeItem("notepad-filename");
+        }
+      } catch { /* storage unavailable: the note simply is not saved */ }
     }, 1000);
 
     return () => clearTimeout(timer);
@@ -37,10 +45,13 @@ export default function NotePad() {
 
   // Load saved note on mount
   useEffect(() => {
-    const savedContent = localStorage.getItem("notepad-content");
-    const savedFileName = localStorage.getItem("notepad-filename");
-    if (savedContent) setContent(savedContent);
-    if (savedFileName) setFileName(savedFileName);
+    try {
+      const savedContent = localStorage.getItem("notepad-content");
+      const savedFileName = localStorage.getItem("notepad-filename");
+      if (savedContent) setContent(savedContent);
+      if (savedFileName) setFileName(savedFileName);
+    } catch { /* storage unavailable */ }
+    loadedRef.current = true;
   }, []);
 
   const wordCount = content.trim().split(/\s+/).filter((w) => w.length > 0).length;
@@ -61,6 +72,12 @@ export default function NotePad() {
     setColumnNumber(currentColumn);
   };
 
+  const updateCursor = (target: HTMLTextAreaElement) => {
+    const lines = target.value.substring(0, target.selectionStart).split("\n");
+    setLineNumber(lines.length);
+    setColumnNumber(lines[lines.length - 1].length + 1);
+  };
+
   const downloadNote = () => {
     const element = document.createElement("a");
     const file = new Blob([content], { type: "text/plain" });
@@ -69,6 +86,7 @@ export default function NotePad() {
     document.body.appendChild(element);
     element.click();
     document.body.removeChild(element);
+    URL.revokeObjectURL(element.href);
   };
 
   const uploadNote = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -82,6 +100,7 @@ export default function NotePad() {
       setFileName(file.name);
     };
     reader.readAsText(file);
+    event.target.value = ""; // lets the same file be opened again later
   };
 
   const copyToClipboard = async () => {
@@ -123,11 +142,9 @@ export default function NotePad() {
 
   return (
     <div className="min-h-screen bg-white text-[#2D4D35] flex flex-col">
-      <SEO
-        title="Online NotePad"
-        description="Simple, fast online notepad with auto-save, file download/upload, and word counting. Write, edit, and save notes instantly."
-        keywords="notepad, online notepad, text editor, note taking, online text editor"
-      />
+
+      <h1 className="sr-only">{about("name")}</h1>
+      <p className="sr-only">{about("description")}</p>
 
       {/* Toolbar */}
       <div className="bg-[#F0F7F0] border-b border-[#C5DCC9] flex items-center h-12 px-2 gap-0.5">
@@ -207,6 +224,8 @@ export default function NotePad() {
             ref={textareaRef}
             value={content}
             onChange={handleTextChange}
+            onClick={(e) => updateCursor(e.currentTarget)}
+            onKeyUp={(e) => updateCursor(e.currentTarget)}
             placeholder={t("placeholder")}
             className="relative w-full h-full px-4 pb-4 bg-transparent text-[#2D4D35] focus:outline-none resize-none font-mono text-sm border-0"
             spellCheck="false"

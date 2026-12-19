@@ -1,0 +1,70 @@
+{
+  "intro": "Find out whether a PDF contains embedded digital signatures. Drop a file and the page lists every signature it finds with its byte range, the size of the signature data and whether a signature dictionary is present. It looks inside the file in your browser. It reports what is there. It does not verify that a signature is valid or trusted.",
+  "steps": [
+    {
+      "title": "Drop or choose a PDF",
+      "text": "Drag a PDF onto the box, or click to browse. Only PDF files are accepted, and a file that does not start like a PDF is rejected with a message."
+    },
+    {
+      "title": "Read the list",
+      "text": "Each signature found gets a numbered block. If none is found, a notice says that no embedded signatures were detected."
+    },
+    {
+      "title": "Understand each field",
+      "text": "ByteRange lists the parts of the file the signature covers, Contents shows the size of the signature data, and the signature object line tells whether a signature dictionary is present."
+    },
+    {
+      "title": "Verify in a proper viewer",
+      "text": "To learn whether the signature is valid and who signed, open the file in a PDF reader that checks certificates, such as Adobe Acrobat. This page cannot give that answer."
+    }
+  ],
+  "details": [
+    {
+      "heading": "What a PDF signature looks like inside",
+      "text": "A signed PDF holds a signature dictionary with a few key entries. ByteRange gives four numbers: the start of the file, the length of the first part, the position where the second part starts and its length. The gap between the parts is where the signature itself, stored under Contents as a hexadecimal string, sits. The signature protects everything except that gap."
+    },
+    {
+      "heading": "Detection is not validation",
+      "text": "Finding the entries proves that someone embedded signature data. It does not prove that the data matches the document, that the certificate is trustworthy, or that the file was not changed after signing. Validation needs cryptography and trust lists, which belong in a dedicated reader. Treat this tool as a quick inventory and not as proof of authenticity."
+    },
+    {
+      "heading": "Reading the numbers",
+      "text": "A ByteRange whose parts together reach the very end of the file suggests that nothing was added after signing. If the numbers stop short of the file's length, later changes or incremental updates may exist. The Contents size shown is the length of the actual signature data and not the empty padding that is reserved after it, so a small figure is normal for a simple signature."
+    },
+    {
+      "heading": "Privacy",
+      "text": "Signed PDFs are often contracts, invoices or official letters. The file is read into memory by your browser and searched with plain text matching. It is never uploaded, and the page shows only the file name and the structural details, not the contents of the document."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Does this tell me whether a signature is valid?",
+      "a": "No. It detects signature entries and reports their structure. Whether the signature is valid and trusted depends on certificate checks that a PDF reader with a trust store performs."
+    },
+    {
+      "q": "Why does it find no signature in a file that shows a signature picture?",
+      "a": "A drawn or pasted signature image is only a picture and is not a digital signature. A cryptographic signature has a signature dictionary, which is what this tool looks for."
+    },
+    {
+      "q": "What does the ByteRange mean?",
+      "a": "It is four numbers describing which parts of the file the signature covers: the first part's start and length, and the second part's start and length. The excluded gap holds the signature data."
+    },
+    {
+      "q": "Can it find several signatures?",
+      "a": "Yes. Each embedded signature is listed separately and numbered, as in a contract signed by several people one after another. Each one appears as its own numbered block in the results."
+    },
+    {
+      "q": "Why is the Contents size smaller than I expected?",
+      "a": "The file reserves extra space for the signature and fills it with zeros. The tool reports the real length of the signature data, so the figure is lower than the reserved space."
+    },
+    {
+      "q": "Is the PDF uploaded to check it?",
+      "a": "No. The file is read and examined in your browser and is never sent to a server, which suits contracts and other sensitive documents. Nothing about the file is kept."
+    }
+  ],
+  "related": [
+    "base64-file-converter",
+    "hash-text",
+    "jwt-parser"
+  ]
+}

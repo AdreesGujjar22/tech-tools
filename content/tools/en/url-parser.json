@@ -1,0 +1,62 @@
+{
+  "intro": "Paste a web address and see it split into its parts: origin, protocol, host name, port, path, fragment and every query parameter in a table. Repeated parameters are listed one by one. It helps when you debug redirects, tracking links or an API call that fails for no visible reason.",
+  "steps": [
+    {
+      "title": "Paste the address",
+      "text": "Use the single input at the top. An example link with a port, a path, two values for one parameter and a fragment is loaded, so you can see every field filled."
+    },
+    {
+      "title": "Read the components panel",
+      "text": "The left card lists the origin, protocol, host name, port, path and fragment. A dash means that part is missing, for instance no port is shown when the default one is used."
+    },
+    {
+      "title": "Inspect the query table",
+      "text": "Each parameter gets its own row with a name and a decoded value. When a name appears twice, both rows are shown in the order they were written."
+    },
+    {
+      "title": "Fix an invalid address",
+      "text": "An error message appears when the text cannot be read as a full link. Add the scheme, such as https://, and check for spaces or unusual characters."
+    }
+  ],
+  "details": [
+    {
+      "heading": "The parts of an address",
+      "text": "The scheme says which protocol to use. The host names the server, and a port after a colon selects a specific service on it. The path points to a resource, the query after a question mark passes named values, and the fragment after a hash symbol selects a spot inside the page.\n\nThe origin combines scheme, host and port. Browsers use it as the unit for security rules, so two addresses with different origins cannot freely read each other's data."
+    },
+    {
+      "heading": "Why decoded values help",
+      "text": "Query values travel percent-encoded, so a space shows up as %20 and a plus or ampersand needs special handling. The table displays the decoded text, which makes tracking codes, redirect targets and search terms readable.\n\nIf a value itself contains another full address, it was probably encoded once to nest it, and you can paste that inner value back into this page."
+    },
+    {
+      "heading": "Fragments stay in the browser",
+      "text": "The fragment is never sent to the server when a page is requested. Single-page apps use it for routing and anchors, and some login flows return tokens in it. That is why a fragment may be visible here but absent from your server logs."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Why does it say my address is invalid?",
+      "a": "The parser requires a full address that begins with a scheme such as https or ftp. A bare domain like example.com or a relative path such as /page cannot be interpreted. Add the scheme in front and try again."
+    },
+    {
+      "q": "Why is the port empty?",
+      "a": "When an address uses the default port of its scheme, 443 for https or 80 for http, the port is treated as implied and shown as blank. Only a number you wrote explicitly, and that differs from the default, appears."
+    },
+    {
+      "q": "How are repeated parameters displayed?",
+      "a": "Every occurrence gets a separate row, in the order it appears. The example, with foo given twice, shows two rows. Applications differ in whether they keep the first value, the last value or all of them."
+    },
+    {
+      "q": "Does the parser contact the website?",
+      "a": "No. It only analyses the text you typed, using the browser's built-in address reader. Nothing is requested from the site and nothing is sent anywhere, so you can inspect internal or private links safely."
+    },
+    {
+      "q": "Can I decode the values here?",
+      "a": "Values in the query table are already decoded. For other percent-encoded text outside an address, or to encode a value before adding it to a link, use the URL encoder and decoder."
+    }
+  ],
+  "related": [
+    "url-encoder-decoder",
+    "qr-generator",
+    "json-formatter-minifier"
+  ]
+}

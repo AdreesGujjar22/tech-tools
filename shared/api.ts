@@ -1,7 +1,3 @@
-export interface DemoResponse {
-  message: string;
-}
-
 export interface Blog {
   id: string;
   title: string;

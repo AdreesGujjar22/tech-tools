@@ -1,7 +1,8 @@
 "use client";
 
+import { Link } from "@/lib/router-compat";
+import { jsonLd } from "@/lib/json-ld";
 import { useState } from "react";
-import SEO from "@/components/SEO";
 import { HelpCircle, Search, Mail, BookOpen, ChevronDown, Users } from "lucide-react";
 import { StaggerList } from "@/components/StaggerList";
 import { Badge } from "@/components/ui/Badge";
@@ -55,12 +56,7 @@ export default function Help() {
     <div className="min-h-screen bg-transparent text-foreground">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
-      <SEO
-        title={t("meta.title")}
-        description={t("meta.description")}
-        keywords={t("meta.keywords")}
+        dangerouslySetInnerHTML={{ __html: jsonLd(faqSchema) }}
       />
 
       <main className="section-py section-px">
@@ -139,12 +135,12 @@ export default function Help() {
                 <p className="text-xs text-muted-foreground leading-relaxed mb-6">
                   {t("stillQuestionsText")}
                 </p>
-                <a
-                  href="/contact-us"
+                <Link
+                  to="/contact-us"
                   className="inline-flex items-center justify-center w-full px-4 py-2 rounded-lg brand-gradient text-white font-semibold text-sm hover:brightness-110 transition-all"
                 >
                   {t("submitTicket")}
-                </a>
+                </Link>
               </div>
 
               <div className="premium-card p-6 rounded-xl space-y-4 border border-border/40 hover:shadow-lg transition-all">

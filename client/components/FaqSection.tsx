@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { jsonLd } from "@/lib/json-ld";
 import { ChevronDown, HelpCircle } from "lucide-react";
 import { useTranslations } from "next-intl";
 
@@ -44,7 +45,7 @@ export default function FaqSection({
     <section className="mx-auto max-w-5xl px-6 py-12">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(faqSchema) }}
         suppressHydrationWarning
       />
       <div className="mb-8 text-center">

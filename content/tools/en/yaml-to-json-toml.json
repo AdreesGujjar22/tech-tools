@@ -1,0 +1,62 @@
+{
+  "intro": "Paste one YAML document and see it converted to JSON and TOML side by side. Both outputs come from the same parsed data, so you can compare how a configuration looks in each format. A YAML library does the reading, so lists, nested maps, quoted strings and block text are handled properly.",
+  "steps": [
+    {
+      "title": "Paste the YAML",
+      "text": "Use the input box at the top. A small example with a name, a number and a list is loaded. Replace it with your own settings file or manifest."
+    },
+    {
+      "title": "Read the JSON output",
+      "text": "The left result shows the data as pretty-printed JSON, two spaces per level. It is ready for an API request body or a package file."
+    },
+    {
+      "title": "Read the TOML output",
+      "text": "The right result shows the same data in TOML, with sections in square brackets and repeated sections in double brackets. Use it for tools that expect that format."
+    },
+    {
+      "title": "Resolve errors",
+      "text": "A red message appears above the results when the YAML cannot be parsed, or when the top level is a list, since TOML needs key-value pairs at the root. Correct the indentation and try again."
+    }
+  ],
+  "details": [
+    {
+      "heading": "Three formats, one data model",
+      "text": "YAML, JSON and TOML all describe keys, values, lists and nesting. JSON is the strictest and the easiest for programs to exchange. YAML trades braces for indentation and allows comments. TOML reads like an ini file with proper types and is the choice for tools such as Rust's Cargo and Python's packaging files.\n\nBecause the shapes match, a value converts into each format without losing its meaning."
+    },
+    {
+      "heading": "Where conversion has to compromise",
+      "text": "TOML has no null value, so any key set to null in the YAML is left out of the TOML result, and null items inside lists are removed. JSON keeps null as it is. Comments cannot be carried into either target, and YAML anchors are written out as repeated copies.\n\nTOML also needs a mapping at the top level. A YAML document that is just a list cannot be expressed and triggers the root-level error."
+    },
+    {
+      "heading": "Types are kept, not guessed",
+      "text": "Numbers, true and false stay typed, and quoted text stays text. The parser reads only the basic JSON-compatible types, which avoids the older YAML habit of turning words like yes, no or on into booleans and dates into special objects. A version written as 1.10 remains the number 1.1, so quote it in the source when it must stay text."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Why is a key missing from the TOML result?",
+      "a": "Its value was null. TOML has no way to write null, so those keys are skipped rather than output as invalid text. If you need the key present, give it an empty string or a placeholder value in the YAML."
+    },
+    {
+      "q": "Can I convert a YAML list?",
+      "a": "The JSON result works for any YAML. TOML requires key-value pairs at the top level, so a root-level list shows an error. Wrap the list under a key, for example items, and convert again."
+    },
+    {
+      "q": "Are YAML comments kept?",
+      "a": "No. Neither JSON nor this TOML output carries comments from the YAML source. Keep the original file as your reference, and re-add notes to the converted file by hand if you need them."
+    },
+    {
+      "q": "What happens to multi-document YAML files?",
+      "a": "Only one document is read at a time. A file that contains several documents separated by three dashes should be split first, and each part converted on its own."
+    },
+    {
+      "q": "Is the YAML sent to a server?",
+      "a": "No. Parsing and writing both happen inside this browser tab, so deployment files holding hostnames, ports or other internal settings are not transmitted to any server."
+    }
+  ],
+  "related": [
+    "json-yaml-converter",
+    "json-formatter-minifier",
+    "toml-to-yaml-converter"
+  ]
+}

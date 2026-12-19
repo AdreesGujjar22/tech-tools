@@ -1,0 +1,70 @@
+{
+  "intro": "Convert a colour between HEX, RGB, HSL, HSV and CMYK and see all five forms at once. Type a value in any one of them, or choose a colour with the picker. Transparency is supported, and numbers outside the valid ranges are rejected instead of being quietly clamped.",
+  "steps": [
+    {
+      "title": "Choose the input format",
+      "text": "Select the format that matches what you have, such as HEX from a design file or RGB from a style sheet. The field expects that notation only."
+    },
+    {
+      "title": "Enter the colour",
+      "text": "Type a value like #1ea54c, rgb(30, 165, 76) or hsl(140, 69%, 38%). You can also use the colour picker, which fills in a HEX value for you."
+    },
+    {
+      "title": "Read every format",
+      "text": "All five conversions appear together. Values are rounded to whole numbers, and a transparent colour is shown with an alpha part, for example rgba or hsla."
+    },
+    {
+      "title": "Take the value you want",
+      "text": "Use the copy button beside the format your project wants. If a field shows nothing, check the ranges: red, green and blue run from 0 to 255, and percentages from 0 to 100."
+    }
+  ],
+  "details": [
+    {
+      "heading": "What each model describes",
+      "text": "RGB mixes red, green and blue light and is how screens produce colour. HEX is the same three numbers written in base sixteen. HSL describes a colour as hue, an angle on the colour wheel, plus saturation and lightness, which is why it is pleasant for making a darker or lighter version of a shade. HSV is similar but replaces lightness with value. CMYK describes ink coverage for print."
+    },
+    {
+      "heading": "Ranges and validation",
+      "text": "Hex accepts 3, 4, 6 or 8 digits, the short forms being shorthand for doubled digits. RGB channels must be between 0 and 255. Saturation, lightness, value and the four ink amounts go from 0 to 100 percent. Hue wraps around, so 360 equals 0 and minus 120 equals 240. Alpha runs from 0, fully transparent, to 1, fully opaque. Anything outside these limits is reported as invalid so a typo does not produce a wrong swatch."
+    },
+    {
+      "heading": "Rounding and round trips",
+      "text": "Colour models cover different ranges, so converting a value and back can shift a channel by one step because of rounding. A colour such as hsl(140, 69%, 38%) comes back as rgb(30, 165, 76) within a point or two. This is normal. Keep the original value in your design file when exact matching matters, and use the conversion for the target format only."
+    },
+    {
+      "heading": "A warning about CMYK",
+      "text": "The CMYK result here is a simple mathematical conversion from RGB. Real printers use colour profiles that depend on the paper, ink and press, so a printed colour can look duller than on screen. For production work, ask your print shop for the profile they expect and convert inside a design application that supports it."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What does an 8-digit hex code mean?",
+      "a": "The last two digits are the alpha channel. For example #ff000080 is red at about half opacity. Four-digit hex follows the same idea with each digit doubled."
+    },
+    {
+      "q": "Why was my RGB value rejected?",
+      "a": "Red, green and blue must be numbers between 0 and 255. A value like 300 is outside the range, so the converter marks the input as invalid and does not guess what you meant."
+    },
+    {
+      "q": "Is HSL the same as HSV?",
+      "a": "No. Both use a hue angle and saturation, but the third part differs. Lightness in HSL runs from black through the pure colour to white, while value in HSV runs from black to the pure colour."
+    },
+    {
+      "q": "Can I use negative hue values?",
+      "a": "Yes. Hue is an angle, so it wraps: minus 120 is the same as 240, and 480 is the same as 120. Saturation and lightness must stay between 0 and 100."
+    },
+    {
+      "q": "Why does my printed colour not match?",
+      "a": "Screens use light and printers use ink, and ink cannot reproduce every bright screen colour. The CMYK output here is a plain calculation without a colour profile, so use it as a starting point only."
+    },
+    {
+      "q": "Do my colours get stored anywhere?",
+      "a": "The conversions are small calculations carried out in your tab. Nothing is uploaded, so unreleased brand colours stay with you. Only the page in your tab ever sees the colours you work with."
+    }
+  ],
+  "related": [
+    "color-picker",
+    "svg-placeholder-generator",
+    "integer-base-converter"
+  ]
+}

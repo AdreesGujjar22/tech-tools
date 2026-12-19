@@ -1,0 +1,62 @@
+{
+  "intro": "Turn a Base32 secret into the six or eight digit codes used for two-factor login, refreshed every 30 seconds with a countdown. A random secret is created when the page opens, or you can paste your own. It follows the standard time-based method, so the codes match any app using the same secret.",
+  "steps": [
+    {
+      "title": "Use the generated secret or paste yours",
+      "text": "A random 32-character secret is made for you on load. To test an existing setup, replace it with the Base32 text from your service. Spaces, dashes and equals signs are ignored."
+    },
+    {
+      "title": "Select algorithm and digits",
+      "text": "SHA-1 with 6 digits is what almost every authenticator app expects. SHA-256 and 8 digits are also available for systems that were set up with them."
+    },
+    {
+      "title": "Read the current code",
+      "text": "The big number is the code valid right now. The bar and the seconds counter show how long remains before it changes to the next value."
+    },
+    {
+      "title": "Copy the code or start over",
+      "text": "Use the copy button to place the code on the clipboard. The new secret button discards the current secret and makes another, so keep the old one if you still need it."
+    }
+  ],
+  "details": [
+    {
+      "heading": "How the codes are calculated",
+      "text": "The method takes the number of 30-second periods since 1 January 1970, runs it through an HMAC keyed with your secret, and reduces the result to a short number of digits. Two devices that share the secret and have the right time reach the same code without ever talking to each other.\n\nThe implementation here matches the published test values of RFC 6238, the standard that describes it."
+    },
+    {
+      "heading": "Why the clock matters",
+      "text": "Because the code depends on the time, a device whose clock is off by more than a minute or so produces codes the server rejects. If codes from this page fail, check that your computer is set to automatic time.\n\nServers often accept the previous or next code as well, to allow for small drift."
+    },
+    {
+      "heading": "Where this tool belongs",
+      "text": "It is useful for developers who test a login flow, for support staff checking a setup and for learning how the system works. Do not store the secret for your real accounts on a web page. A phone authenticator or a hardware key keeps it in a safer place, away from browser extensions and shared computers."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Will the codes work with Google Authenticator?",
+      "a": "Yes, if the service uses the common setup of SHA-1, 6 digits and a 30-second step, and you load the same Base32 secret. Some apps ignore other settings, so keep the defaults when you need wide compatibility."
+    },
+    {
+      "q": "Why does my code get rejected?",
+      "a": "The most frequent reason is a wrong clock, followed by a mistyped secret or a mismatch in digits or algorithm. Check automatic time on your device, confirm the secret character by character, and try the default settings."
+    },
+    {
+      "q": "Is it safe to enter my real account secret?",
+      "a": "The page computes codes locally and sends nothing out, but a secret displayed in a web page can be seen by extensions and shoulder surfers. Use throwaway secrets for testing, and keep real ones in a dedicated authenticator."
+    },
+    {
+      "q": "What is Base32?",
+      "a": "It is a text encoding that uses only capital letters A to Z and digits 2 to 7, which avoids confusing characters such as 0 and O. Services show the secret in this form, usually next to the QR code."
+    },
+    {
+      "q": "Does the code depend on an internet connection?",
+      "a": "No. The code comes from the secret and your device clock alone. Once the page has loaded, it keeps producing correct codes even when you are offline, which is how hardware and phone authenticators behave too."
+    }
+  ],
+  "related": [
+    "hmac-generator",
+    "token-generator",
+    "password-generator"
+  ]
+}
